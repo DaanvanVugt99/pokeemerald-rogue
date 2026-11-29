@@ -27,6 +27,7 @@
 #define HUD_TAG_PALETTE_0                   0x1100
 #define HUD_TAG_PALETTE_1                   0x1101
 #define HUD_TAG_PALETTE_ACID_RAIN           0x1102
+#define HUD_TAG_PALETTE_ECLIPSE             0x1103
 
 #define HUD_TAG_SPRITE_LIGHT_WALL           0x1200
 #define HUD_TAG_SPRITE_WHIRLWIND            0x1201
@@ -95,6 +96,9 @@ static const struct SpriteSheet sSpriteSheet_Overlay_Rain = { sSpriteGfx_RainDro
 static const struct SpriteSheet sSpriteSheet_Overlay_Sun = { sSpriteGfx_Sunlight, sizeof(sSpriteGfx_Sunlight), HUD_TAG_SPRITE_SUN };
 static const struct SpriteSheet sSpriteSheet_Overlay_Snow = { sSpriteGfx_Snowflakes, sizeof(sSpriteGfx_Snowflakes), HUD_TAG_SPRITE_SNOW };
 static const struct SpriteSheet sSpriteSheet_Overlay_Sandstorm = { sSpriteGfx_Sandstorm, sizeof(sSpriteGfx_Sandstorm), HUD_TAG_SPRITE_SANDSTORM };
+
+static const u16 sSpritePal_Eclipse[16] = { RGB_BLACK };
+static const struct SpritePalette sSpritePalette_Eclipse = { sSpritePal_Eclipse, HUD_TAG_PALETTE_ECLIPSE };
 
 static const struct SpritePalette sSpritePalette_Overlay[] =
 {
@@ -350,7 +354,7 @@ static const struct SpriteTemplate sSunlightRaySpriteTemplate =
 static const struct SpriteTemplate sEclipseRaySpriteTemplate =
 {
     .tileTag = HUD_TAG_SPRITE_SUN,
-    .paletteTag = HUD_TAG_PALETTE_0,
+    .paletteTag = HUD_TAG_PALETTE_ECLIPSE,
     .oam = &gOamData_AffineNormal_ObjBlend_32x32,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
@@ -432,6 +436,7 @@ static void RogueBH_CreateWeatherOverlay(u8 *spriteCount, u16 weather)
     else if(weather & B_WEATHER_ECLIPSE)
     {
         LoadSpriteSheet(&sSpriteSheet_Overlay_Sun);
+        LoadSpritePalette(&sSpritePalette_Eclipse);
 
         for(i = 0; i < 4; ++i)
         {
@@ -730,6 +735,7 @@ void RogueBH_RemoveBattleOverlay(bool32 fromResetSprites)
             FreeSpriteTilesByTag(sSpriteSheet_Overlay_Sandstorm.tag);
             FreeSpriteTilesByTag(sSpriteSheet_Overlay_Sun.tag);
             FreeSpriteTilesByTag(sSpriteSheet_Overlay_Snow.tag);
+            FreeSpritePaletteByTag(HUD_TAG_PALETTE_ECLIPSE);
 
             for(i = 0; sSpriteSheet_Overlay[i].data != NULL; ++i)
             {

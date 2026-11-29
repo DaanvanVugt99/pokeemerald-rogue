@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Restored black Eclipse particles in the battle weather overlay.
+
 - Unified the Market’s public floor in slate, added brick perimeter walls, and opened the foreground edge to match the other hub rooms.
 
 - Reworked the Market kitchen wall, fixtures and floor thresholds. The restaurant has an extended stovetop, three distinct table settings, and the Shiny chef serves pies from his new position.
