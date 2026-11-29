@@ -40,6 +40,7 @@
 #define HUD_TAG_SPRITE_SNOW                 0x1208
 #define HUD_TAG_SPRITE_SANDSTORM            0x1209
 #define HUD_TAG_SPRITE_DEX_PROMPT           0x120A
+#define HUD_TAG_SPRITE_REFLECT              0x120B
 
 #define MAX_OVERLAY_SPRITES 40
 #define MIN_FREE_SPRITES_AFTER_OVERLAY 28
@@ -57,6 +58,7 @@
 
 static const u8 sSpriteGfx_DexPrompt[] = INCBIN_U8("graphics/rogue_battlehud/sprites/dex_prompt.4bpp");
 static const u8 sSpriteGfx_LightWall[] = INCBIN_U8("graphics/rogue_battlehud/sprites/light_wall.4bpp");
+static const u8 sSpriteGfx_Reflect[] = INCBIN_U8("graphics/rogue_battlehud/sprites/blue_light_wall.4bpp");
 static const u8 sSpriteGfx_Whirlwind[] = INCBIN_U8("graphics/rogue_battlehud/sprites/whirlwind.4bpp");
 static const u8 sSpriteGfx_SpiderWeb[] = INCBIN_U8("graphics/rogue_battlehud/sprites/spider_web.4bpp");
 static const u8 sSpriteGfx_Spikes[] = INCBIN_U8("graphics/rogue_battlehud/sprites/spikes.4bpp");
@@ -75,7 +77,8 @@ static const u16 sSpritePal_AcidRain[] =
     RGB(12, 2, 2), RGB(1, 1, 1), RGB(9, 7, 3), RGB(20, 18, 9),
     RGB(16, 14, 6), RGB(6, 5, 2), RGB(13, 7, 16), RGB(20, 20, 20),
     RGB(8, 18, 6), RGB(8, 8, 8), RGB(18, 31, 10), RGB(16, 16, 16),
-    RGB(24, 31, 14), RGB(31, 31, 31), RGB(0, 0, 0), RGB(0, 0, 0),
+    // The shared raindrop sprite uses index 15 for its brightest pixels.
+    RGB(24, 31, 14), RGB(31, 31, 31), RGB(0, 0, 0), RGB(18, 31, 10),
 };
 
 
@@ -83,7 +86,6 @@ static const struct SpriteSheet sSpriteSheet_Overlay[] =
 {
     { sSpriteGfx_DexPrompt, sizeof(sSpriteGfx_DexPrompt), HUD_TAG_SPRITE_DEX_PROMPT },
     { sSpriteGfx_LightWall, sizeof(sSpriteGfx_LightWall), HUD_TAG_SPRITE_LIGHT_WALL },
-    { sSpriteGfx_Whirlwind, sizeof(sSpriteGfx_Whirlwind), HUD_TAG_SPRITE_WHIRLWIND },
     { sSpriteGfx_SpiderWeb, sizeof(sSpriteGfx_SpiderWeb), HUD_TAG_SPRITE_SPIDER_WEB },
     { sSpriteGfx_Spikes, sizeof(sSpriteGfx_Spikes), HUD_TAG_SPRITE_SPIKES },
     { sSpriteGfx_ToxicSpikes, sizeof(sSpriteGfx_ToxicSpikes), HUD_TAG_SPRITE_TOXIC_SPIKES },
@@ -92,6 +94,8 @@ static const struct SpriteSheet sSpriteSheet_Overlay[] =
 };
 
 // Load as required, to avoid taking up too many tiles
+static const struct SpriteSheet sSpriteSheet_Overlay_Reflect = { sSpriteGfx_Reflect, sizeof(sSpriteGfx_Reflect), HUD_TAG_SPRITE_REFLECT };
+static const struct SpriteSheet sSpriteSheet_Overlay_Tailwind = { sSpriteGfx_Whirlwind, sizeof(sSpriteGfx_Whirlwind), HUD_TAG_SPRITE_WHIRLWIND };
 static const struct SpriteSheet sSpriteSheet_Overlay_Rain = { sSpriteGfx_RainDrops, sizeof(sSpriteGfx_RainDrops), HUD_TAG_SPRITE_RAIN };
 static const struct SpriteSheet sSpriteSheet_Overlay_Sun = { sSpriteGfx_Sunlight, sizeof(sSpriteGfx_Sunlight), HUD_TAG_SPRITE_SUN };
 static const struct SpriteSheet sSpriteSheet_Overlay_Snow = { sSpriteGfx_Snowflakes, sizeof(sSpriteGfx_Snowflakes), HUD_TAG_SPRITE_SNOW };
@@ -145,8 +149,8 @@ static void SpriteCallbackTailwind(struct Sprite *sprite);
 
 static const struct SpriteTemplate sReflectWallSpriteTemplate =
 {
-    .tileTag = HUD_TAG_SPRITE_LIGHT_WALL,
-    .paletteTag = HUD_TAG_PALETTE_0,
+    .tileTag = HUD_TAG_SPRITE_REFLECT,
+    .paletteTag = HUD_TAG_PALETTE_1,
     .oam = &gOamData_AffineOff_ObjNormal_64x64,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
@@ -169,7 +173,7 @@ static const struct SpriteTemplate sWhirlwindSpriteTemplate =
 {
     .tileTag = HUD_TAG_SPRITE_WHIRLWIND,
     .paletteTag = HUD_TAG_PALETTE_1,
-    .oam = &gOamData_AffineOff_ObjNormal_32x32,
+    .oam = &gOamData_AffineOff_ObjNormal_64x64,
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = gDummySpriteAffineAnimTable,
@@ -422,6 +426,14 @@ static void RogueBH_StoreOverlaySprite(u8 *spriteCount, u8 spriteId)
     gRogueBattleOverlay->sprites[(*spriteCount)++] = spriteId;
 }
 
+static bool32 RogueBH_LoadOverlaySheet(const struct SpriteSheet *sheet)
+{
+    if (GetSpriteTileStartByTag(sheet->tag) == TAG_NONE)
+        LoadSpriteSheet(sheet);
+
+    return GetSpriteTileStartByTag(sheet->tag) != TAG_NONE;
+}
+
 static void RogueBH_CreateWeatherOverlay(u8 *spriteCount, u16 weather)
 {
     u8 i;
@@ -570,7 +582,7 @@ void RogueBH_CreateBattleOverlay()
 
 
             // Reflect
-            if(hasReflect)
+            if(hasReflect && RogueBH_LoadOverlaySheet(&sSpriteSheet_Overlay_Reflect))
                 RogueBH_StoreOverlaySprite(&spriteCount, CreateSprite(&sReflectWallSpriteTemplate, 62, 72, SUBPRIORITY_PLAYER_BELOW));
 
 
@@ -611,11 +623,8 @@ void RogueBH_CreateBattleOverlay()
 
 
             // Tailwind
-            if(hasTailwind)
-            {
-                RogueBH_StoreOverlaySprite(&spriteCount, CreateSprite(&sWhirlwindSpriteTemplate, -54, 72, SUBPRIORITY_PLAYER_ABOVE));
-                RogueBH_StoreOverlaySprite(&spriteCount, CreateSprite(&sWhirlwindSpriteTemplate, -64, 92, SUBPRIORITY_PLAYER_ABOVE));
-            }
+            if(hasTailwind && RogueBH_LoadOverlaySheet(&sSpriteSheet_Overlay_Tailwind))
+                RogueBH_StoreOverlaySprite(&spriteCount, CreateSprite(&sWhirlwindSpriteTemplate, -64, 82, SUBPRIORITY_PLAYER_ABOVE));
         }
 
         // Opponent
@@ -654,7 +663,7 @@ void RogueBH_CreateBattleOverlay()
 
 
             // Reflect
-            if(hasReflect)
+            if(hasReflect && RogueBH_LoadOverlaySheet(&sSpriteSheet_Overlay_Reflect))
                 RogueBH_StoreOverlaySprite(&spriteCount, CreateSprite(&sReflectWallSpriteTemplate, 168, 35, SUBPRIORITY_ENEMY_ABOVE));
 
 
@@ -695,11 +704,8 @@ void RogueBH_CreateBattleOverlay()
 
 
             // Tailwind
-            if(hasTailwind)
-            {
-                RogueBH_StoreOverlaySprite(&spriteCount, CreateSprite(&sWhirlwindSpriteTemplate, 254, 22, SUBPRIORITY_ENEMY_ABOVE));
-                RogueBH_StoreOverlaySprite(&spriteCount, CreateSprite(&sWhirlwindSpriteTemplate, 264, 42, SUBPRIORITY_ENEMY_ABOVE));
-            }
+            if(hasTailwind && RogueBH_LoadOverlaySheet(&sSpriteSheet_Overlay_Tailwind))
+                RogueBH_StoreOverlaySprite(&spriteCount, CreateSprite(&sWhirlwindSpriteTemplate, 264, 32, SUBPRIORITY_ENEMY_ABOVE));
         }
 
         // Weather particles are decorative and should lose sprite budget before
@@ -731,6 +737,8 @@ void RogueBH_RemoveBattleOverlay(bool32 fromResetSprites)
         // Remove sprites manually, as the scene is not being fully reset
         if(!fromResetSprites)
         {
+            FreeSpriteTilesByTag(sSpriteSheet_Overlay_Reflect.tag);
+            FreeSpriteTilesByTag(sSpriteSheet_Overlay_Tailwind.tag);
             FreeSpriteTilesByTag(sSpriteSheet_Overlay_Rain.tag);
             FreeSpriteTilesByTag(sSpriteSheet_Overlay_Sandstorm.tag);
             FreeSpriteTilesByTag(sSpriteSheet_Overlay_Sun.tag);

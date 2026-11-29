@@ -5,6 +5,10 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Restored the original Stealth Rock shading, Reflect highlights, and Tailwind animation in the battle overlay.
+
+- Restored bright green Acid Rain particles in the battle weather overlay.
+
 - Restored black Eclipse particles in the battle weather overlay.
 
 - Unified the Market’s public floor in slate, added brick perimeter walls, and opened the foreground edge to match the other hub rooms.
