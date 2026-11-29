@@ -253,39 +253,41 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+
+  ],
   "bg_events": [
     {
+      "type": "sign",
       "x": 8,
       "y": 8,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Rogue_Market_CraftSign",
-      "type": "sign"
+      "script": "Rogue_Market_CraftSign"
     },
     {
+      "type": "sign",
       "x": 24,
       "y": 8,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Rogue_Area_Market_BankSign",
-      "type": "sign"
+      "script": "Rogue_Area_Market_BankSign"
     },
     {
+      "type": "sign",
       "x": 8,
       "y": 21,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Rogue_Market_ShopSign",
-      "type": "sign"
+      "script": "Rogue_Market_ShopSign"
     },
     {
+      "type": "sign",
       "x": 24,
       "y": 19,
       "elevation": 3,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Rogue_Market_KitchenSign",
-      "type": "sign"
+      "script": "Rogue_Market_KitchenSign"
     }
   ]
 }
