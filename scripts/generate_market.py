@@ -119,6 +119,12 @@ def main():
 
     patches = runtime_patches()
     objects = market['object_events']
+    chefs = {
+        kind: next(event for event in objects if event['script'] == script)
+        for kind, script in (('Normal', 'Rogue_Market_TalkMainChef'), ('Shiny', 'Rogue_Market_TalkShinyChef'))
+    }
+    shiny_x, shiny_y = point(chefs['Shiny'])
+    shiny_side = (shiny_x + 1, shiny_y)
     # Check the worst case with all authored templates, including the staged pie.
     assert len(objects) + 2 <= 16, 'Object event capacity exceeded'
     always = {'0'}
@@ -146,17 +152,33 @@ def main():
             approaches = {(x + dx, y + dy) for dx, dy in STEPS} & seen
             assert approaches, event
             if event['script'].endswith('Chef'):
-                assert approaches == {(x, y + 1)}, event
+                expected = {(x, y + 1)}
+                if event == chefs['Shiny']:
+                    expected.add(shiny_side)
+                assert approaches == expected, (event, approaches)
         assert (23, 21) in seen, 'Restaurant recovery position is obstructed'
 
     scripts = (ROOT / f'data/maps/{MARKET}/scripts.pory').read_text()
     staff = {point(event) for event in objects[:-1]}
-    for kind, x in (('Normal', 25), ('Shiny', 31)):
-        path = movement(scripts, kind + 'ToTable', (x, 20))
+    for kind, chef in chefs.items():
+        x, y = point(chef)
+        serve = scripts.split(f'script Rogue_Market_Serve{kind}Pie\n{{', 1)[1].split('\n}', 1)[0]
+        assert f'setobjectxy(NPC_OBJ_{kind.upper()}_CHEF, {x}, {y})' in serve
+        path = movement(scripts, kind + 'ToTable', (x, y + 1))
         back = movement(scripts, kind + 'ToCounter', path[-1])
         assert path[-1] == (28, 24) and path[-2] == (28, 23)
         assert back == path[::-1]
         assert not set(path) & (collision | staff | {(31, 24), point(objects[-1])})
+
+    shiny_serve = scripts.split('script Rogue_Market_ServeShinyPie\n{', 1)[1].split('\n}', 1)[0]
+    position_vars = re.search(r'getplayerxy\((VAR_0x\w+), (VAR_0x\w+)\)', shiny_serve)
+    assert position_vars, 'Shiny chef does not read the player approach'
+    assert not set(position_vars.groups()) & {'VAR_0x8008', 'VAR_0x8009', 'VAR_0x800A', 'VAR_0x800B'}, 'Approach overwrites pie recipe'
+    assert f'if (var({position_vars[1]}) == {shiny_side[0]})' in shiny_serve
+    assert shiny_serve.index('Movement_MarketShinyApproach') < shiny_serve.index('Movement_MarketShinyToTable')
+    approach = movement(scripts, 'ShinyApproach', shiny_side)
+    assert approach[-1] == (shiny_x, shiny_y + 1)
+    assert not set(approach) & (collision | staff)
 
     for path, data in outputs.items():
         if args.check:
@@ -171,7 +193,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     preview.save(out / 'room.png')
     # Check the kitchen composition with sprites at the GBA camera size.
-    kitchen = preview.crop((21 * 16, 16 * 16, 36 * 16, 26 * 16))
+    crop_x, crop_y = 19, 18
+    kitchen = preview.crop((crop_x * 16, crop_y * 16, (crop_x + 15) * 16, (crop_y + 10) * 16))
     sprites = [(point(e), 'people/cook', 0) for e in objects if e['script'].endswith('Chef')]
     sprites.append(((25, 20), 'people/brendan/walking', 1))
     for (x, y), name, frame in sorted(sprites, key=lambda entry: entry[0][1]):
@@ -179,7 +202,7 @@ def main():
             sprite = sheet.crop((frame * 16, 0, frame * 16 + 16, 32))
             sprite.info['transparency'] = 0
             rgba = sprite.convert('RGBA')
-            kitchen.paste(rgba, ((x - 21) * 16, (y - 16) * 16 - 16), rgba)
+            kitchen.paste(rgba, ((x - crop_x) * 16, (y - crop_y) * 16 - 16), rgba)
     kitchen.save(out / 'kitchen-240x160.png')
     print('Market PASS: 192 connection and service states, chef routes, facade seams and object budget')
 

@@ -5,6 +5,10 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Unified the Market’s public floor in slate, added brick perimeter walls, and opened the foreground edge to match the other hub rooms.
+
+- Reworked the Market kitchen wall, fixtures and floor thresholds. The restaurant has an extended stovetop, three distinct table settings, and the Shiny chef serves pies from his new position.
+
 - Monsoon now extends rain by one turn on switch-out. Toxic Deluge restores 1/4 of Poison move damage in Acid Rain. Both retain their switch-in weather.
 - Lowered the held item row on the Summary Skills tab to give tall icons clearance below the tabs.
 - Fixed overlapping names and numbers when switching Pokémon with L/R in the Pokédex.

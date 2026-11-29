@@ -1469,9 +1469,9 @@ static void RogueHub_UpdateMarketAreaMetatiles()
     if (RogueHub_GetAreaAtConnection(HUB_AREA_MARKET, HUB_AREA_CONN_NORTH) == HUB_AREA_NONE)
     {
         MetatileFill_Tile(17, 0, 19, 2, METATILE_LabJunction_Void | MAPGRID_COLLISION_MASK);
-        MetatileFill_Tile(17, 3, 19, 3, METATILE_LabJunction_Wall | MAPGRID_COLLISION_MASK);
-        MetatileFill_Tile(17, 4, 19, 4, METATILE_LabJunction_WallBase | MAPGRID_COLLISION_MASK);
-        MetatileFill_Tile(17, 5, 19, 5, METATILE_LabJunction_FloorShadow);
+        MetatileFill_Tile(17, 3, 19, 3, METATILE_HubArchitecture_Market_BrickCoping | MAPGRID_COLLISION_MASK);
+        MetatileFill_Tile(17, 4, 19, 4, METATILE_HubArchitecture_Market_KitchenWall_0_1 | MAPGRID_COLLISION_MASK);
+        MetatileFill_Tile(17, 5, 19, 5, METATILE_HubArchitecture_Market_Slate);
     }
     if (RogueHub_GetAreaAtConnection(HUB_AREA_MARKET, HUB_AREA_CONN_EAST) == HUB_AREA_NONE)
     {
@@ -1480,8 +1480,8 @@ static void RogueHub_UpdateMarketAreaMetatiles()
     }
     if (RogueHub_GetAreaAtConnection(HUB_AREA_MARKET, HUB_AREA_CONN_SOUTH) == HUB_AREA_NONE)
     {
-        MetatileFill_Tile(17, 27, 19, 27, METATILE_LabJunction_Wall | MAPGRID_COLLISION_MASK);
-        MetatileFill_Tile(17, 28, 19, 30, METATILE_LabJunction_Void | MAPGRID_COLLISION_MASK);
+        MetatileFill_Tile(17, 26, 19, 26, METATILE_HubArchitecture_Market_Slate);
+        MetatileFill_Tile(17, 27, 19, 30, METATILE_LabJunction_Void | MAPGRID_COLLISION_MASK);
     }
     if (RogueHub_GetAreaAtConnection(HUB_AREA_MARKET, HUB_AREA_CONN_WEST) == HUB_AREA_NONE)
     {
@@ -1495,9 +1495,7 @@ static void RogueHub_UpdateMarketAreaMetatiles()
         MetatileSet_Tile(10, 21, METATILE_HubArchitecture_Market_Counter_0_0 | MAPGRID_COLLISION_MASK);
     if (!RogueHub_HasUpgrade(HUB_UPGRADE_MARKET_BAKERY))
     {
-        MetatileSet_Tile(25, 19, METATILE_HubArchitecture_Market_KitchenCounter_0_0 | MAPGRID_COLLISION_MASK);
-        MetatileSet_Tile(26, 19, METATILE_HubArchitecture_Market_PrepCounterMiddle | MAPGRID_COLLISION_MASK);
-        MetatileSet_Tile(30, 19, METATILE_HubArchitecture_Market_PrepCounterMiddle | MAPGRID_COLLISION_MASK);
+        MetatileSet_Tile(30, 19, METATILE_HubArchitecture_Market_KitchenCounter_0_0 | MAPGRID_COLLISION_MASK);
         MetatileSet_Tile(31, 19, METATILE_HubArchitecture_Market_KitchenCounter_1_0 | MAPGRID_COLLISION_MASK);
     }
 }

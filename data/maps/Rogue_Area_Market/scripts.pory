@@ -558,11 +558,18 @@ script Rogue_Market_ServeNormalPie
 script Rogue_Market_ServeShinyPie
 {
     call(Rogue_Market_PreparePie)
+    // Players can talk to the chef from his right as well as from below.
+    getplayerxy(VAR_0x8004, VAR_0x8005)
+    if (var(VAR_0x8004) == 31)
+    {
+        applymovement(OBJ_EVENT_ID_PLAYER, Movement_MarketShinyApproach)
+        waitmovement(0)
+    }
     applymovement(OBJ_EVENT_ID_PLAYER, Movement_MarketShinyToTable)
     waitmovement(0)
     setobjectxy(NPC_OBJ_SHINY_CHEF, 31, 24)
     call(Rogue_Market_EatPie)
-    setobjectxy(NPC_OBJ_SHINY_CHEF, 31, 19)
+    setobjectxy(NPC_OBJ_SHINY_CHEF, 30, 19)
     applymovement(OBJ_EVENT_ID_PLAYER, Movement_MarketShinyToCounter)
     waitmovement(0)
     if (!flag(FLAG_SCRIPT_HIDE_FOLLOWER))
@@ -616,10 +623,16 @@ movement Movement_MarketNormalToTable
     face_right
 }
 
+movement Movement_MarketShinyApproach
+{
+    walk_faster_down
+    walk_faster_left
+}
+
 movement Movement_MarketShinyToTable
 {
     walk_faster_down * 2
-    walk_faster_left * 3
+    walk_faster_left * 2
     walk_faster_down * 2
     face_right
 }
@@ -634,7 +647,7 @@ movement Movement_MarketNormalToCounter
 movement Movement_MarketShinyToCounter
 {
     walk_faster_up * 2
-    walk_faster_right * 3
+    walk_faster_right * 2
     walk_faster_up * 2
 }
 script Rogue_Market_TalkPie

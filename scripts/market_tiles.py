@@ -67,8 +67,9 @@ def append_market(cat):
         cat.tiles[index] = raw
         return index
 
-    def metatile(name, tiles, attributes=0x1000):
-        mid = 256 + len(cat.market)
+    def metatile(name, tiles, attributes=0x1000, mid=None):
+        if mid is None:
+            mid = 256 + len(cat.market)
         assert cat.metas[mid] == [0] * 8 and not cat.attrs[mid]
         cat.metas[mid] = tiles
         cat.attrs[mid] = attributes
@@ -264,6 +265,71 @@ def append_market(cat):
         end = service_mat.copy()
         ImageDraw.Draw(end).line((x, 0, x, 15), fill=7)
         add(name, end)
+
+    def market_meta(name):
+        return cat.metas[cat.market[name]]
+
+    def on_floor(name, floor, fixture_meta):
+        metatile(name, floor[:4] + fixture_meta[4:])
+
+    on_floor('SlatePillarCap', market_meta('Slate'), cat.metas[3])
+    on_floor('CorridorPillarCap', cat.metas[0x26], cat.metas[3])
+    metatile('BrickCoping', market_meta('KitchenWall_0_0')[:4] + cat.metas[8][4:6] + [0, 0])
+    for name in ('SinkLowerLeft', 'SinkLowerRight', 'CabinetLowerLeft', 'CabinetLowerRight'):
+        on_floor(f'Grounded{name}', market_meta('KitchenTile'), market_meta(name))
+    for name in ('SinkUpperLeft', 'SinkUpperRight', 'CabinetUpperLeft', 'CabinetUpperRight'):
+        on_floor(f'Lowered{name}', market_meta('KitchenWall_0_1'), market_meta(name))
+    on_floor('ThresholdPillarFoot', market_meta('KitchenThreshold'), cat.metas[0x00C])
+
+    def install_graphic(slot, pixels):
+        if slot >= len(cat.tiles):
+            cat.tiles.extend([bytes(64)] * (slot + 1 - len(cat.tiles)))
+        assert not any(cat.tiles[slot])
+        assert all(word & 1023 != slot for meta in cat.metas for word in meta)
+        cat.tiles[slot] = bytes(pixels)
+        return slot
+
+    def edged_subtile(word, slot):
+        pixels = bytearray(cat.tiles[word & 1023])
+        for row in range(8):
+            pixels[row * 8:row * 8 + 2] = bytes((4, 12))
+        return (word & 0xF000) | install_graphic(slot, pixels)
+
+    oak = market_meta('Oak')
+    oak_top = edged_subtile(oak[0], 1007)
+    oak_bottom = edged_subtile(oak[2], 1021)
+    for name, source in (('OakAisleEdge', 'Oak'), ('ChairAisleEdge', 'ChairWest')):
+        words = market_meta(source).copy()
+        words[0], words[2] = oak_top, oak_bottom
+        metatile(name, words)
+
+    corner = market_meta('DiningThreshold').copy()
+    corner[0] = market_meta('KitchenThreshold')[0]
+    corner[2] = edged_subtile(corner[2], 1022)
+    metatile('DiningThresholdJunction', corner)
+
+    def flipped_pixel(pixels, word, x, y):
+        return pixels[(7 - y if word & 0x800 else y) * 8 + (7 - x if word & 0x400 else x)]
+
+    # Fit the donor stationery into the lower-left quadrant of the table half.
+    # The donor has one empty pixel column between the pen and the sheet.
+    start = (0x22E - 512) * 8 + 4
+    donor_words = restaurant.meta[1][start:start + 4]
+    stationery = market_meta('TableNE').copy()
+    word = stationery[6]
+    raw = cat.tiles[word & 1023]
+    pixels = bytearray(flipped_pixel(raw, word, x, y) for y in range(8) for x in range(8))
+    source_colors = restaurant.pal(donor_words[2] >> 12)
+    for y in range(5):
+        for x, donor_x in enumerate((3, 5, 6, 7, 8, 9, 10, 11)):
+            donor_word = donor_words[2 + donor_x // 8]
+            pixel = flipped_pixel(restaurant.tile(donor_word), donor_word, donor_x % 8, y)
+            if pixel != 12:
+                pixels[y * 8 + x] = min(range(1, 16), key=lambda index: sum(
+                    (a - b) ** 2 for a, b in zip(source_colors[pixel], cat.pals[restaurant_bank][index])))
+    stationery[6] = (restaurant_bank << 12) | install_graphic(1023, pixels)
+    metatile('TableStationery', stationery, mid=0x149)
+    metatile('SlatePillarFoot', market_meta('Slate')[:4] + cat.metas[0x00C][4:], mid=0x14A)
 
     floor_name = cat.config['rooms']['lab_junction']['names']['Floor']
     berry_floor = cat.mapping['lab_junction'][floor_name]
