@@ -4478,7 +4478,7 @@ static s32 AI_CheckViability(u32 battlerAtk, u32 battlerDef, u32 move, s32 score
         IncreaseStatUpScore(battlerAtk, battlerDef, STAT_SPDEF, &score);
         break;
     case EFFECT_SWAGGER:
-        if (HasMoveEffect(battlerAtk, EFFECT_FOUL_PLAY)
+        if (HasMove(battlerAtk, MOVE_FOUL_PLAY)
           || HasMoveEffect(battlerAtk, EFFECT_PSYCH_UP)
           || HasMoveEffect(battlerAtk, EFFECT_SPECTRAL_THIEF))
             ADJUST_SCORE(1);
@@ -4489,7 +4489,8 @@ static s32 AI_CheckViability(u32 battlerAtk, u32 battlerDef, u32 move, s32 score
         IncreaseConfusionScore(battlerAtk, battlerDef, move, &score);
         break;
     case EFFECT_FLATTER:
-        if (HasMoveEffect(battlerAtk, EFFECT_PSYCH_UP)
+        if (HasMove(battlerAtk, MOVE_DEAD_RINGER)
+          || HasMoveEffect(battlerAtk, EFFECT_PSYCH_UP)
           || HasMoveEffect(battlerAtk, EFFECT_SPECTRAL_THIEF))
             ADJUST_SCORE(2);
 

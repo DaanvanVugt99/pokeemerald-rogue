@@ -3843,7 +3843,7 @@ void IncreaseStatUpScore(u32 battlerAtk, u32 battlerDef, u32 statId, s32 *score)
             else if (gBattleMons[battlerAtk].statStages[STAT_ATK] < STAT_UP_STAGE)
                 ADJUST_SCORE_PTR(1);
         }
-        if (HasMoveEffect(battlerAtk, EFFECT_FOUL_PLAY))
+        if (HasMove(battlerAtk, MOVE_FOUL_PLAY))
             ADJUST_SCORE_PTR(1);
         break;
     case STAT_DEF:

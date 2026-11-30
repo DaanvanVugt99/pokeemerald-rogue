@@ -905,6 +905,7 @@ gBattleAnims_Moves::
 	.4byte Move_RAIN_CHECK
 	.4byte Move_FIRE_DRILL
 	.4byte Move_BRAIN_FREEZE
+	.4byte Move_DEAD_RINGER
 @@@@ Z MOVES
 	.4byte Move_BREAKNECK_BLITZ
 	.4byte Move_ALL_OUT_PUMMELING
@@ -24690,6 +24691,22 @@ Move_HIGH_JUMP_KICK:
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
 	blendoff
+	end
+
+Move_DEAD_RINGER:
+	loadspritegfx ANIM_TAG_BELL
+	loadspritegfx ANIM_TAG_METAL_SOUND_WAVES
+	createsprite gBellSpriteTemplate, ANIM_ATTACKER, 2, 0, -24, 0, 1
+	playsewithpan SE_M_HEAL_BELL, SOUND_PAN_ATTACKER
+	delay 12
+	createsprite gMetalSoundSpriteTemplate, ANIM_TARGET, 2, 16, -12, 0, 0, 24, 0
+	delay 5
+	createsprite gMetalSoundSpriteTemplate, ANIM_TARGET, 2, 16, -12, 0, 0, 24, 0
+	delay 19
+	playsewithpan SE_M_LEER, SOUND_PAN_TARGET
+	createvisualtask AnimTask_BlendColorCycle, 2, F_PAL_TARGET, 0, 2, 0, 10, RGB(16, 0, 24)
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 12, 1
+	waitforvisualfinish
 	end
 
 Move_BRAIN_FREEZE:

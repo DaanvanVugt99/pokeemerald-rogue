@@ -156,6 +156,13 @@
   ],
   "batches": [
     {
+      "id": "dead-ringer",
+      "decisions": {},
+      "species": {
+        "SPECIES_SPIRITOMB": {"level_moves": {"MOVE_DEAD_RINGER": 42}}
+      }
+    },
+    {
       "id": "fire-drill",
       "decisions": {},
       "species": {
@@ -1795,8 +1802,8 @@
         "SPECIES_STARMIE_MEGA": {"add_tutors": ["MOVE_PSYCH_UP"]},
         "SPECIES_ROSERADE": {"add_tutors": ["MOVE_PSYCH_UP"]},
         "SPECIES_LIEPARD": {"add_tutors": ["MOVE_PSYCH_UP"]},
-        "SPECIES_AUDINO": {"add_tutors": ["MOVE_PSYCH_UP"]},
-        "SPECIES_AUDINO_MEGA": {"add_tutors": ["MOVE_PSYCH_UP"]},
+        "SPECIES_AUDINO": {"level_moves": {"MOVE_DEAD_RINGER": 46}, "add_tutors": ["MOVE_PSYCH_UP"]},
+        "SPECIES_AUDINO_MEGA": {"level_moves": {"MOVE_DEAD_RINGER": 46}, "add_tutors": ["MOVE_PSYCH_UP"]},
         "SPECIES_GOLISOPOD_MEGA": {
           "abilities": ["ABILITY_TOUGH_CLAWS", "ABILITY_NONE", "ABILITY_NONE"]
         },
@@ -5247,6 +5254,7 @@
           ]
         },
         "SPECIES_BRONZONG": {
+          "level_moves": {"MOVE_DEAD_RINGER": 47},
           "add_tutors": [
             "MOVE_TELEPORT",
             "MOVE_FLY"

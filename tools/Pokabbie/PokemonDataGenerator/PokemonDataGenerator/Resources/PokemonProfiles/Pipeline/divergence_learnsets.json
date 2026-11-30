@@ -6706,6 +6706,24 @@
       "level": 37
     },
     {
+      "id": "level-bronzong-dead-ringer",
+      "species": "SPECIES_BRONZONG",
+      "move": "MOVE_DEAD_RINGER",
+      "level": 47
+    },
+    {
+      "id": "level-audino-dead-ringer",
+      "species": "SPECIES_AUDINO",
+      "move": "MOVE_DEAD_RINGER",
+      "level": 46
+    },
+    {
+      "id": "level-spiritomb-dead-ringer",
+      "species": "SPECIES_SPIRITOMB",
+      "move": "MOVE_DEAD_RINGER",
+      "level": 42
+    },
+    {
       "id": "level-vanilluxe-brain-freeze",
       "species": "SPECIES_VANILLUXE",
       "move": "MOVE_BRAIN_FREEZE",

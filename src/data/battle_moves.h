@@ -14839,6 +14839,19 @@ const struct BattleMove gBattleMoves[MOVES_COUNT_DYNAMAX] =
         .slicingMove = TRUE,
     },
 
+    [MOVE_DEAD_RINGER] =
+    {
+        .effect = EFFECT_FOUL_PLAY,
+        .type = TYPE_GHOST,
+        .power = 70,
+        .accuracy = 100,
+        .pp = 15,
+        .target = MOVE_TARGET_SELECTED,
+        .split = SPLIT_SPECIAL,
+        .soundMove = TRUE,
+        .ignoresSubstitute = B_UPDATED_MOVE_FLAGS >= GEN_6,
+    },
+
     [MOVE_BRAIN_FREEZE] =
     {
         .effect = EFFECT_HIT,
