@@ -23,7 +23,7 @@ bool8 RogueTest_ExerciseIntroConfirmation(const struct RogueAdventureConfig *dra
 bool8 RogueTest_IntroConfirmationTextFits(void);
 bool8 RogueTest_AdventureControlScenario(u8 scenario);
 
-TEST("Adventure controls: A confirms, horizontal input changes, and B returns")
+TEST("Adventure controls: A changes trainer settings and B returns")
 {
     u8 scenario;
     RogueRunStart_Clear();

@@ -28,7 +28,7 @@ static const u8 sAscensionText25[] = _("Choose a level. A opens its rules.");
 static const u8 sAscensionText26[] = _("Only Standard advances ascension.");
 static const u8 sAscensionText27[] = _("Each format has its own ladder.");
 static const u8 sAscensionText28[] = _("Choose which Pokemon can appear.");
-static const u8 sAscensionText29[] = _("A: choose trainer regions and order.");
+static const u8 sAscensionText29[] = _("Choose boss order and trainer pools.");
 static const u8 sAscensionText30[] = _("Overworld Pokemon or traditional grass.");
 static const u8 sAscensionText31[] = _("Use your party or choose a starter.");
 static const u8 sAscensionText32[] = _("Read the fixed adventure rules.");
@@ -47,14 +47,19 @@ static const u8 sAscensionText44[] = _(" - LOCKED");
 static const u8 sAscensionText45[] = _("Unlocked: A");
 static const u8 sAscensionText46[] = _("Left/Right: level  L/R: page  A: OK  B: back");
 static const u8 sAscensionText47[] = _("ADVENTURE RULES");
-static const u8 sAscensionText48[] = _("TRAINERS");
 static const u8 sAscensionText49[] = _("Set Up Adventure");
 static const u8 sAscensionText50[] = _("Order");
 static const u8 sAscensionText51[] = _("On");
 static const u8 sAscensionText52[] = _("Off");
 static const u8 sAscensionText53[] = _("Begin Adventure");
 static const u8 sAscensionText54[] = _("Close");
-static const u8 sAscensionText55[] = _("Left/Right: change  A: OK  B: back");
+static const u8 sTrainerChangeCue[] = _("{A_BUTTON} Change");
+static const u8 sTrainerDefaultHelp[] = _("Gyms first, then Elites, then Champions.");
+static const u8 sTrainerRainbowHelp[] = _("Mix all boss ranks in any order.");
+static const u8 sTrainerOfficialHelp[] = _("Use the original Gym and Elite order.");
+static const u8 sTrainerRegionHelp[] = _("On includes this region's bosses and rivals.");
+static const u8 sTrainerRogueHelp[] = _("On includes Rogue bosses and rivals.");
+static const u8 sTrainerRogueRainbow[] = _("Rainbow order skips Rogue trainers.");
 static const u8 sConfirmControls[] = _("{DPAD_LEFTRIGHT} Choose    {A_BUTTON} OK    {B_BUTTON} Back");
 static const u8 sAscensionText56[] = _("Select at least one trainer region.");
 static const u8 sAscensionText57[] = _("Check starting team and requirements.");
@@ -609,17 +614,27 @@ static void DrawSetupRow(u8 visibleIndex)
     bool8 selected = index == sMenu->row;
     u8 height = SetupRowHeight();
     u8 text[160];
-    const u8 *label = LabelForRow(row);
+    const u8 *label;
     u8 y = 23 + visibleIndex * height;
     u8 valueFont;
     if (selected)
         SelectedRow(6, y, 228, height);
     else
         SetupRect(6, y, 228, height, INK_PANEL);
+    if (sMenu->page == PAGE_TRAINERS)
+    {
+        label = row == 0 ? sAscensionText50 : sRegions[row - 1];
+        StringCopy(text, row == 0 ? sOrders[sMenu->config.trainerOrder]
+            : (sMenu->config.trainerRegions & (1 << (row - 1))) ? sAscensionText51 : sAscensionText52);
+    }
+    else
+    {
+        label = LabelForRow(row);
+        ValueForRow(row, text);
+        if (row == ROW_RULES)
+            StringCopy(text, gText_SelectorArrow);
+    }
     SetupText(18, y, label, selected ? INK_GOLD : INK_PAPER, FONT_SMALL);
-    ValueForRow(row, text);
-    if (row == ROW_RULES)
-        StringCopy(text, gText_SelectorArrow);
     valueFont = GetFontIdToFit(text, FONT_SMALL, 0, 206 - GetStringWidth(FONT_SMALL, label, 0));
     SetupText(229 - GetStringWidth(valueFont, text, 0), y, text,
         selected ? INK_GOLD : INK_MUTED, valueFont);
@@ -629,21 +644,35 @@ static void DrawSetupFooter(void)
 {
     u8 text[160];
     u8 row = sMenu->rows[sMenu->row];
-    const u8 *help = sMenu->message != NULL ? sMenu->message : DescriptionForRow(row);
-    if (RogueAscension_IsRevealed() && MenuTrial() != NULL && sMenu->message == NULL)
+    const u8 *help;
+    if (sMenu->page == PAGE_TRAINERS)
+    {
+        static const u8 *const orderHelp[] = {sTrainerDefaultHelp, sTrainerRainbowHelp, sTrainerOfficialHelp};
+        help = row == 0 ? orderHelp[sMenu->config.trainerOrder] : row != 1 ? sTrainerRegionHelp
+            : sMenu->config.trainerOrder == TRAINER_ORDER_RAINBOW ? sTrainerRogueRainbow : sTrainerRogueHelp;
+        if (sMenu->message != NULL) help = sMenu->message;
+    }
+    else
+        help = sMenu->message != NULL ? sMenu->message : DescriptionForRow(row);
+    if (sMenu->page == PAGE_SETUP && RogueAscension_IsRevealed() && MenuTrial() != NULL && sMenu->message == NULL)
     {
         ConvertIntToDecimalStringN(StringCopy(text, sTrialMinimum), MenuTrial()->minimumAscension, STR_CONV_MODE_LEFT_ALIGN, 2);
         help = text;
     }
     SetupText(8, 128, help, INK_MUTED, GetFontIdToFit(help, FONT_SMALL, 0, 224));
     SetupText(8, 146, sSelectCue, INK_MUTED, FONT_SMALL);
-    if (row == ROW_DEX && !IsPoolEditingLocked())
+    if (sMenu->page == PAGE_TRAINERS || row == ROW_TRAINERS)
+    {
+        if (!sMenu->readOnly || sMenu->page == PAGE_SETUP)
+            SetupText(82, 146, sMenu->readOnly ? sViewCue : sTrainerChangeCue, INK_PAPER, FONT_SMALL);
+    }
+    else if (row == ROW_DEX && !IsPoolEditingLocked())
         SetupText(82, 146, sMenu->intro ? sChangeCue : sMenu->readOnly ? sViewCue : sEditDexCue, INK_PAPER, FONT_SMALL);
-    else if (row == ROW_DONE || row == ROW_RULES || row == ROW_ASCENSION || row == ROW_TRAINERS || row == ROW_TRIAL)
+    else if (row == ROW_DONE || row == ROW_RULES || row == ROW_ASCENSION || row == ROW_TRIAL)
         SetupText(82, 146, sOkCue, INK_PAPER, FONT_SMALL);
     else if (!sMenu->readOnly && row != ROW_DEX)
         SetupText(82, 146, sChangeCue, INK_PAPER, FONT_SMALL);
-    if (!sMenu->intro)
+    if (!sMenu->intro || sMenu->page == PAGE_TRAINERS)
         SetupText(230 - GetStringWidth(FONT_SMALL, sBackCue, 0), 146, sBackCue, INK_MUTED, FONT_SMALL);
 }
 
@@ -820,9 +849,9 @@ static void Draw(void)
     else
     {
         u8 count = sMenu->rowCount;
+        SetupPanel();
         if (sMenu->page == PAGE_SETUP)
         {
-            SetupPanel();
             SetupText(7, 0, sMenu->intro ? sGameSetup : sMenu->readOnly ? sAscensionText47 : sAscensionText49, INK_PAPER, FONT_NORMAL);
             if (MenuTrial() != NULL)
             {
@@ -832,23 +861,11 @@ static void Draw(void)
             }
         }
         else
-            Print(0, 0, sAscensionText48, TRUE);
+            SetupText(7, 0, sAscensionText4, INK_PAPER, FONT_NORMAL);
         if (sMenu->row < sMenu->top) sMenu->top = sMenu->row;
         if (sMenu->row >= sMenu->top + 6) sMenu->top = sMenu->row - 5;
         for (i = 0; i < 6 && i + sMenu->top < count; ++i)
-        {
-            u8 row = sMenu->rows[i + sMenu->top];
-            bool8 selected = i + sMenu->top == sMenu->row;
-            if (sMenu->page == PAGE_TRAINERS)
-            {
-                PrintSelectable(0, 22 + 14*i, row == 0 ? sAscensionText50 : sRegions[row-1], selected);
-                Print(112, 22 + 14*i, row == 0 ? sOrders[sMenu->config.trainerOrder] : (sMenu->config.trainerRegions & (1 << (row-1))) ? sAscensionText51 : sAscensionText52, selected);
-            }
-            else
-            {
-                DrawSetupRow(i);
-            }
-        }
+            DrawSetupRow(i);
         if (sMenu->intro && sMenu->page == PAGE_SETUP)
         {
             u8 *end = ConvertIntToDecimalStringN(text, gPokedexVariants[sMenu->config.pokedexVariant].speciesCount,
@@ -861,12 +878,7 @@ static void Draw(void)
         }
         else if (sMenu->page == PAGE_SETUP && RogueAscension_IsRevealed())
             SetupText(12, 110, TrialRecordsDisabled() ? sTrialDisabled : RogueAscension_EligibilityText(Rogue_IsRunActive() ? gRogueSaveBlock->ascensionEligibilityReason : RogueAscension_GetEligibility(&sMenu->config, RogueRunStart_GetContext() != NULL ? RogueRunStart_GetContext()->source : RUN_START_SOURCE_NORMAL)), INK_MUTED, FONT_SMALL_NARROW);
-        if (sMenu->page == PAGE_TRAINERS)
-            Print(0, 123, sMenu->message != NULL ? sMenu->message : sAscensionText55, FALSE);
-        else
-        {
-            DrawSetupFooter();
-        }
+        DrawSetupFooter();
     }
     PaintDrawing(!sMenu->hasDrawing);
     sMenu->hasDrawing = TRUE;
@@ -966,7 +978,8 @@ bool8 RogueTest_IntroConfirmationTextFits(void)
 {
     const u8 *const lines[] = { sIntroConfirmTitle, sIntroConfirmQuestion,
         sIntroConfirmEffect, sIntroConfirmLock, sIntroPoolHelp, sPoolContextLocked,
-        sAscensionText55, sConfirmControls, sAscensionText46 };
+        sTrainerDefaultHelp, sTrainerRainbowHelp, sTrainerOfficialHelp, sTrainerRegionHelp,
+        sTrainerRogueHelp, sTrainerRogueRainbow, sConfirmControls, sAscensionText46 };
     u8 i;
     for (i = 0; i < ARRAY_COUNT(lines); ++i)
         if (GetStringWidth(FONT_SMALL_NARROW, lines[i], 0) > 224) return FALSE;
@@ -1190,11 +1203,7 @@ static void Task_Input(u8 taskId)
     if (!dir && !JOY_NEW(A_BUTTON)) return;
     if (sMenu->page == PAGE_TRAINERS)
     {
-        if (JOY_NEW(A_BUTTON))
-        {
-            ReturnToSetup(ROW_TRAINERS);
-            Draw(); return;
-        }
+        if (JOY_NEW(A_BUTTON)) dir = 1;
         if (!sMenu->readOnly)
         {
             const struct RogueTrialDefinition *trial = MenuTrial();
@@ -1265,6 +1274,9 @@ bool8 RogueTest_AdventureControlScenario(u8 scenario)
             TestPressMenuKey(DPAD_LEFT);
             ok &= memcmp(&before, &menu.config, sizeof(before)) == 0;
             TestPressMenuKey(A_BUTTON);
+            ok &= menu.page == PAGE_TRAINERS && memcmp(&before, &menu.config, sizeof(before)) != 0;
+            TestPressMenuKey(DPAD_LEFT);
+            TestPressMenuKey(B_BUTTON);
             ok &= menu.page == PAGE_SETUP && memcmp(&before, &menu.config, sizeof(before)) == 0;
         }
     }
