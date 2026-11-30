@@ -5,6 +5,7 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- The macOS test launcher automatically loads the local Divergence toolchain when the ARM compiler is missing from PATH and DEVKITARM is unset.
 - Simisear (level 29) and Rhyperior (level 50) learn Fire Drill, a slow 60-power physical Fire attack that lets both trainers choose their replacements before either is revealed.
 - Simipour (level 29) and Pelipper (level 38) learn Rain Check, a 90-power special Water attack that hits the target’s slot two turns later.
 - Simisage (level 29) and Greedent (level 44) learn Fruit Punch, a 70-power physical Grass punch that gives an empty-handed user a random available Berry on hit.

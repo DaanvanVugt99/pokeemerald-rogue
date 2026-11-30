@@ -89,6 +89,14 @@ if [ "$mode" = "check" ] && [ "$check_all_suites" -eq 0 ] && [ -z "$test_suite" 
     exit 2
 fi
 
+# Fall back to the local macOS setup when make has no configured ARM compiler.
+if [[ "$OSTYPE" == darwin* && -z "${DEVKITARM:-}" ]] && ! command -v arm-none-eabi-gcc >/dev/null 2>&1; then
+    toolchain_env="$HOME/Developer/.tools/divergence-env.sh"
+    if [[ -r "$toolchain_env" ]]; then
+        source "$toolchain_env" || exit 1
+    fi
+fi
+
 # Keep the public suite name useful for unfiltered checks without overflowing
 # the test ROM. Focused checks already compile only matching source files.
 if [ "$mode" = "check" ] && [ "$check_all_suites" -eq 0 ] && [ "$test_suite" = "ability_unique" ] && [ -z "$test_to_run_prefix" ]; then
