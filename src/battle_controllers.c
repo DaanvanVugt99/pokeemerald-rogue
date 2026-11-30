@@ -1114,6 +1114,9 @@ void BtlController_EmitMoveAnimation(u32 battler, u32 bufferId, u16 move, u8 tur
     gBattleResources->transferBuffer[0] = CONTROLLER_MOVEANIMATION;
     gBattleResources->transferBuffer[1] = move;
     gBattleResources->transferBuffer[2] = (move & 0xFF00) >> 8;
+    // Laser Blade uses the animation variant byte for the element of both strikes.
+    if (move == MOVE_LASER_BLADE)
+        GET_MOVE_TYPE(move, turnOfMove);
     gBattleResources->transferBuffer[3] = turnOfMove;
     gBattleResources->transferBuffer[4] = movePower;
     gBattleResources->transferBuffer[5] = (movePower & 0xFF00) >> 8;

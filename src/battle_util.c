@@ -274,6 +274,12 @@ static u16 GetGemItemForType(u32 type)
     }
 }
 
+void RollLaserBladeType(void)
+{
+    u32 type = RandomUniform(RNG_LASER_BLADE_TYPE, 0, 1) ? TYPE_ELECTRIC : TYPE_FIRE;
+    gBattleStruct->dynamicMoveType = type | F_DYNAMIC_TYPE_SET;
+}
+
 // Evaluate variable-type moves without changing the move currently being resolved.
 u32 PreviewBattlerMoveType(u32 battler, u16 move)
 {
@@ -674,6 +680,8 @@ void HandleAction_UseMove(void)
 
     // Set dynamic move type.
     SetTypeBeforeUsingMove(gChosenMove, gBattlerAttacker);
+    if (gCurrentMove == MOVE_LASER_BLADE)
+        RollLaserBladeType();
     GET_MOVE_TYPE(gChosenMove, moveType);
 
     // check max move used

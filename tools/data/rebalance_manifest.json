@@ -156,6 +156,13 @@
   ],
   "batches": [
     {
+      "id": "laser-blade",
+      "decisions": {},
+      "species": {
+        "SPECIES_IRON_VALIANT": {"level_moves": {"MOVE_LASER_BLADE": 54}}
+      }
+    },
+    {
       "id": "flutter-kick",
       "decisions": {},
       "species": {

@@ -303840,6 +303840,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_IRON_VALIANT[] =
 	{ .move=MOVE_PSYCHO_CUT, .level=35 },
 	{ .move=MOVE_NIGHT_SLASH, .level=42 },
 	{ .move=MOVE_LEAF_BLADE, .level=49 },
+	{ .move=MOVE_LASER_BLADE, .level=54 },
 	{ .move=MOVE_MOONBLAST, .level=56 },
 	{ .move=MOVE_PSYBLADE, .level=60 },
 	{ .move=MOVE_CLOSE_COMBAT, .level=63 },
@@ -321300,11 +321301,11 @@ static const u8 sMoveAdditions_SPECIES_ROARING_MOON[] = {
 };
 static const u8 sMoveAdditions_SPECIES_IRON_VALIANT[] = {
 	0x00,
-	0x10,
+	0x28,
 	0x00,
 	0x00,
 	0x00,
-	0x10,
+	0x20,
 	0x00,
 	0x00,
 	0x00,

@@ -11085,6 +11085,9 @@ static void Cmd_jumptocalledmove(void)
     else
         gChosenMove = gCurrentMove = gCalledMove;
 
+    if (gCurrentMove == MOVE_LASER_BLADE)
+        RollLaserBladeType();
+
     gBattlescriptCurrInstr = gBattleScriptsForMoveEffects[gBattleMoves[gCurrentMove].effect];
 }
 

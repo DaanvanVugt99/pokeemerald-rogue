@@ -167,6 +167,7 @@ bool32 CanUseEndlessCoreStatusMove(u32 battler);
 bool32 DoesPartyContainAbility(u32 battler, u32 ability, bool32 excludeBattler);
 u32 CountPartyMonsOfType(u32 battler, u32 type, bool32 excludeBattler);
 u32 CountPartyMonsWithAnyTypes(u32 battler, u32 typeMask, bool32 excludeBattler);
+void RollLaserBladeType(void);
 u32 PreviewBattlerMoveType(u32 battler, u16 move);
 u32 GetBattlerKnownDistinctDamagingMoveTypeCount(u32 battler);
 void GetBattlerKnownMoveCategoryCounts(u32 battler, u32 *damagingMoveCount, u32 *statusMoveCount);

@@ -899,6 +899,7 @@ gBattleAnims_Moves::
 	.4byte Move_JETSTREAM                     @ MOVE_MACH_WING
 	.4byte Move_PETRIFY
 	.4byte Move_FLUTTER_KICK                  @ MOVE_FLUTTER_KICK
+	.4byte Move_LASER_BLADE
 @@@@ Z MOVES
 	.4byte Move_BREAKNECK_BLITZ
 	.4byte Move_ALL_OUT_PUMMELING
@@ -24683,6 +24684,29 @@ Move_HIGH_JUMP_KICK:
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
 	blendoff
+	end
+
+Move_LASER_BLADE:
+	loadspritegfx ANIM_TAG_SLASH
+	jumpifmoveturn TYPE_ELECTRIC, LaserBladeElectric
+	loadspritegfx ANIM_TAG_SMALL_EMBER
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_SLASH, 0, 10, 10, RGB(31, 12, 0)
+	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, -8, 4, -192, -112, 16
+	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, 0, 0, 160, -128, 16
+	createsprite gFireSpreadSpriteTemplate, ANIM_TARGET, 2, 8, -4, 192, 96, 16
+	playsewithpan SE_M_FIRE_PUNCH, SOUND_PAN_TARGET
+	goto LaserBladeSlash
+LaserBladeElectric:
+	loadspritegfx ANIM_TAG_SPARK_2
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_SLASH, 0, 10, 10, RGB_YELLOW
+	createsprite gElectricitySpriteTemplate, ANIM_TARGET, 2, -12, 8, 9, 0, ANIM_TARGET
+	createsprite gElectricitySpriteTemplate, ANIM_TARGET, 2, 0, 0, 12, 1, ANIM_TARGET
+	createsprite gElectricitySpriteTemplate, ANIM_TARGET, 2, 12, -8, 15, 2, ANIM_TARGET
+	playsewithpan SE_M_THUNDERBOLT, SOUND_PAN_TARGET
+LaserBladeSlash:
+	createsprite gSlashSliceSpriteTemplate, ANIM_TARGET, 2, 1, 0, 0
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
+	waitforvisualfinish
 	end
 
 Move_FLUTTER_KICK:

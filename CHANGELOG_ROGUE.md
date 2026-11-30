@@ -5,6 +5,7 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Iron Valiant learns Laser Blade at level 54. Each use randomly picks Fire or Electric for two 40-power physical slashes, with matching flames or sparks.
 - Added Flutter Kick, a +1 priority physical Fighting move that hits 2–5 times at 15 power per kick. The user spins up before the first hit. Hitmontop and Lopunny learn it at level 38.
 
 - Added Petrify, a 50-power special Rock attack that turns its target into a pure Rock type after dealing damage. Cursola learns it at level 42, Runerigus at 53, and Serperior at 62.

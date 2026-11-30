@@ -6664,6 +6664,12 @@
       "level": 39
     },
     {
+      "id": "level-iron-valiant-laser-blade",
+      "species": "SPECIES_IRON_VALIANT",
+      "move": "MOVE_LASER_BLADE",
+      "level": 54
+    },
+    {
       "id": "level-hitmontop-flutter-kick",
       "species": "SPECIES_HITMONTOP",
       "move": "MOVE_FLUTTER_KICK",
