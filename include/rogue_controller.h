@@ -226,6 +226,7 @@ bool8 Rogue_OverrideTrainerItems(u16* items);
 
 void Rogue_ApplyMonCompetitiveSet(struct Pokemon* mon, u8 level, struct RoguePokemonCompetitiveSet const* preset, struct RoguePokemonCompetitiveSetRules const* rules);
 
+void Rogue_RememberFruitPunchBerry(u8 slot, u16 berry);
 void Rogue_ModifyWildMonHeldItem(u16* itemId);
 void Rogue_CreateWildMon(u8 area, u16* species, u8* level, bool8* forceShiny);
 u16 Rogue_SelectRandomWildMon(void);

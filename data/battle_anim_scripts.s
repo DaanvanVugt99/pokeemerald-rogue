@@ -901,6 +901,7 @@ gBattleAnims_Moves::
 	.4byte Move_FLUTTER_KICK                  @ MOVE_FLUTTER_KICK
 	.4byte Move_LASER_BLADE
 	.4byte Move_BAD_OMEN
+	.4byte Move_FRUIT_PUNCH
 @@@@ Z MOVES
 	.4byte Move_BREAKNECK_BLITZ
 	.4byte Move_ALL_OUT_PUMMELING
@@ -24685,6 +24686,20 @@ Move_HIGH_JUMP_KICK:
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
 	blendoff
+	end
+
+Move_FRUIT_PUNCH:
+	loadspritegfx ANIM_TAG_BERRY_NORMAL
+	loadspritegfx ANIM_TAG_HANDS_AND_FEET
+	loadspritegfx ANIM_TAG_IMPACT
+	createsprite gBelchBerryTemplate, ANIM_ATTACKER, 2, 16, -8, 0, 0, 12, -20
+	playsewithpan SE_M_SWIFT, SOUND_PAN_ATTACKER
+	delay 12
+	createsprite gBasicHitSplatSpriteTemplate, ANIM_TARGET, 2, 0, 0, ANIM_TARGET, 1
+	createsprite gFistFootSpriteTemplate, ANIM_TARGET, 4, 0, 0, 8, 1, 0
+	playsewithpan SE_M_COMET_PUNCH, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 4, 0, 6, 1
+	waitforvisualfinish
 	end
 
 Move_BAD_OMEN:

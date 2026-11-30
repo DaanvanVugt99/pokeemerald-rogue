@@ -6664,6 +6664,18 @@
       "level": 39
     },
     {
+      "id": "level-greedent-fruit-punch",
+      "species": "SPECIES_GREEDENT",
+      "move": "MOVE_FRUIT_PUNCH",
+      "level": 44
+    },
+    {
+      "id": "level-simisage-fruit-punch",
+      "species": "SPECIES_SIMISAGE",
+      "move": "MOVE_FRUIT_PUNCH",
+      "level": 29
+    },
+    {
       "id": "level-absol-bad-omen",
       "species": "SPECIES_ABSOL",
       "move": "MOVE_BAD_OMEN",

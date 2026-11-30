@@ -155216,6 +155216,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_SIMISAGE[] =
 	{ .move=MOVE_LICK, .level=1 },
 	{ .move=MOVE_FURY_SWIPES, .level=1 },
 	{ .move=MOVE_SEED_BOMB, .level=1 },
+	{ .move=MOVE_FRUIT_PUNCH, .level=29 },
 	{ .move=MOVE_NONE, .level=0 },
 };
 
@@ -244426,6 +244427,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_GREEDENT[] =
 	{ .move=MOVE_COUNTER, .level=34 },
 	{ .move=MOVE_PLAIN_TERRAIN, .level=36 },
 	{ .move=MOVE_BULLET_SEED, .level=41 },
+	{ .move=MOVE_FRUIT_PUNCH, .level=44 },
 	{ .move=MOVE_SUPER_FANG, .level=48 },
 	{ .move=MOVE_BELCH, .level=55 },
 	{ .move=MOVE_SHORTCHANGE, .level=58 },
@@ -315256,13 +315258,13 @@ static const u8 sMoveAdditions_SPECIES_PANSAGE[] = {
 	0x02,
 };
 static const u8 sMoveAdditions_SPECIES_SIMISAGE[] = {
-	0x00,
-	0x00,
-	0x00,
-	0x90,
+	0x10,
 	0x00,
 	0x00,
 	0x20,
+	0x01,
+	0x00,
+	0x40,
 	0x00,
 };
 static const u8 sMoveAdditions_SPECIES_PANSEAR[] = {
@@ -318266,11 +318268,11 @@ static const u8 sMoveAdditions_SPECIES_SKWOVET[] = {
 };
 static const u8 sMoveAdditions_SPECIES_GREEDENT[] = {
 	0x00,
-	0x88,
-	0x05,
+	0x28,
+	0x0B,
 	0x00,
-	0x08,
-	0x08,
+	0x10,
+	0x10,
 	0x00,
 	0x00,
 };

@@ -14839,6 +14839,19 @@ const struct BattleMove gBattleMoves[MOVES_COUNT_DYNAMAX] =
         .slicingMove = TRUE,
     },
 
+    [MOVE_FRUIT_PUNCH] =
+    {
+        .effect = EFFECT_FRUIT_PUNCH,
+        .type = TYPE_GRASS,
+        .power = 70,
+        .accuracy = 100,
+        .pp = 10,
+        .target = MOVE_TARGET_SELECTED,
+        .split = SPLIT_PHYSICAL,
+        .makesContact = TRUE,
+        .punchingMove = TRUE,
+    },
+
     [MOVE_BAD_OMEN] =
     {
         .effect = EFFECT_HIT,

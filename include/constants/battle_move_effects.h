@@ -459,6 +459,8 @@
 
 #define EFFECT_PETRIFY                      450
 
-#define NUM_BATTLE_MOVE_EFFECTS             451
+#define EFFECT_FRUIT_PUNCH                  451
+
+#define NUM_BATTLE_MOVE_EFFECTS             452
 
 #endif  // GUARD_CONSTANTS_BATTLE_MOVE_EFFECTS_H

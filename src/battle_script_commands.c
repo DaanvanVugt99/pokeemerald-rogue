@@ -21980,6 +21980,31 @@ void BS_TrySetOctolock(void)
     }
 }
 
+static bool32 IsFruitPunchBerryUnavailable(u32 item)
+{
+    return !Rogue_IsItemEnabled(item);
+}
+
+void BS_TryFruitPunchBerry(void)
+{
+    NATIVE_ARGS(const u8 *skip);
+    u32 battler = gBattlerAttacker;
+    if (gBattleMons[battler].item != ITEM_NONE || gBattleStruct->changedItems[battler] != ITEM_NONE)
+    {
+        gBattlescriptCurrInstr = cmd->skip;
+        return;
+    }
+
+    gLastUsedItem = RandomUniformExcept(RNG_FRUIT_PUNCH_BERRY, FIRST_BERRY_INDEX, LAST_BERRY_INDEX, IsFruitPunchBerryUnavailable);
+    gBattleMons[battler].item = gLastUsedItem;
+    ClearBattlerItemEffectHistory(battler);
+    BtlController_EmitSetMonData(battler, BUFFER_A, REQUEST_HELDITEM_BATTLE, 0, sizeof(gLastUsedItem), &gLastUsedItem);
+    MarkBattlerForControllerExec(battler);
+    if (GetBattlerSide(battler) == B_SIDE_PLAYER)
+        Rogue_RememberFruitPunchBerry(gBattlerPartyIndexes[battler], gLastUsedItem);
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
 void BS_ClearPressureWashHazards(void)
 {
     NATIVE_ARGS();

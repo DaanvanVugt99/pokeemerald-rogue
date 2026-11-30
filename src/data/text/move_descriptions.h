@@ -3400,6 +3400,10 @@ static const u8 sSwirlingBladeDescription[] = _(
     "A whirling blade attack with\n"
     "a high critical-hit ratio.");
 
+static const u8 sFruitPunchDescription[] = _(
+    "On hit, the empty-handed user\n"
+    "picks up a random Berry.");
+
 static const u8 sBadOmenDescription[] = _(
     "Crits if the foe knows a move\n"
     "super effective on the user.");
@@ -4301,6 +4305,7 @@ const u8 *const gMoveDescriptionPointers[MOVES_COUNT - 1] =
     [MOVE_BRAINSTORM - 1] = sBrainstormDescription,
     [MOVE_SWIRLING_BLADE - 1] = sSwirlingBladeDescription,
     [MOVE_FLAME_RELAY - 1] = sFlameRelayDescription,
+    [MOVE_FRUIT_PUNCH - 1] = sFruitPunchDescription,
     [MOVE_BAD_OMEN - 1] = sBadOmenDescription,
     [MOVE_LASER_BLADE - 1] = sLaserBladeDescription,
     [MOVE_FLUTTER_KICK - 1] = sFlutterKickDescription,

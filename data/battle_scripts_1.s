@@ -473,6 +473,18 @@ gBattleScriptsForMoveEffects::
 	.4byte BattleScript_EffectShortchange             @ EFFECT_SHORTCHANGE
 	.4byte BattleScript_EffectDredge                  @ EFFECT_DREDGE
 	.4byte BattleScript_EffectPetrify                 @ EFFECT_PETRIFY
+	.4byte BattleScript_EffectFruitPunch              @ EFFECT_FRUIT_PUNCH
+
+BattleScript_EffectFruitPunch:
+	call BattleScript_EffectHitNoEffect_Ret
+	jumpifmovehadnoeffect BattleScript_MoveEnd
+	checkparentalbondcounter PARENTAL_BOND_1ST_HIT, BattleScript_TryFaintMon
+	callnative BS_TryFruitPunchBerry
+	.4byte BattleScript_TryFaintMon
+	waitstate
+	printstring STRINGID_XFOUNDONEY
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_TryFaintMon
 
 BattleScript_EffectPetrify:
 	attackcanceler

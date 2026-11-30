@@ -5,6 +5,7 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Simisage (level 29) and Greedent (level 44) learn Fruit Punch, a 70-power physical Grass punch that gives an empty-handed user a random available Berry on hit.
 - Absol learns Calamity Cut at level 37. This 65-power Dark slash guarantees a critical hit if the foe knows a super-effective attack against the user.
 - Iron Valiant learns Laser Blade at level 54. Each use randomly picks Fire or Electric for two 40-power physical slashes, with matching flames or sparks.
 - Added Flutter Kick, a +1 priority physical Fighting move that hits 2–5 times at 15 power per kick. The user spins up before the first hit. Hitmontop and Lopunny learn it at level 38.

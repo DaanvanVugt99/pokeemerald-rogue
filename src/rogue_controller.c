@@ -173,6 +173,7 @@ struct RogueLocalData
     u32 wildBattleCustomMonId;
     u16 cachedObjIds[OBJ_EVENT_ID_MULTIPLAYER_COUNT];
     u16 partyRememberedHealth[PARTY_SIZE];
+    u16 fruitPunchBerries[PARTY_SIZE];
     u16 wildEncounterHistoryBuffer[3];
     u16 victoryLapHistoryBuffer[8];
     u16 recentObjectEventLoadedLayout;
@@ -10254,8 +10255,15 @@ void Rogue_Safari_EndWildBattle(void)
     }
 }
 
+void Rogue_RememberFruitPunchBerry(u8 slot, u16 berry)
+{
+    if (Rogue_IsRunActive())
+        gRogueLocal.fruitPunchBerries[slot] = berry;
+}
+
 static void RememberPartyHeldItems()
 {
+    memset(gRogueLocal.fruitPunchBerries, 0, sizeof(gRogueLocal.fruitPunchBerries));
     if(Rogue_IsRunActive())
     {
         u8 i;
@@ -10326,6 +10334,17 @@ static void TryRestorePartyHeldItems(bool8 allowThief)
         u32 item;
         u16 successBerryIcon = ITEM_NONE;
         u16 failBerryIcon = ITEM_NONE;
+
+        // Carry out a found Berry only if its holder still has it at battle end.
+        for (i = 0; i < gPlayerPartyCount; ++i)
+        {
+            u16 berry = gRogueLocal.fruitPunchBerries[i];
+            u16 previous = gRogueRun.partyHeldItems[i];
+            if (berry != ITEM_NONE && GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM) == berry
+             && (previous == ITEM_NONE || (previous >= FIRST_BERRY_INDEX && previous <= LAST_BERRY_INDEX))
+             && !Rogue_PartyHasHeldItem(berry, i, PARTY_SIZE))
+                gRogueRun.partyHeldItems[i] = berry;
+        }
 
         if(IsCurseActive(EFFECT_ITEM_SHUFFLE))
         {
