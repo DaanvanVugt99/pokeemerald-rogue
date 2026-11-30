@@ -898,7 +898,7 @@ gBattleAnims_Moves::
 	.4byte Move_DREDGE
 	.4byte Move_JETSTREAM                     @ MOVE_MACH_WING
 	.4byte Move_PETRIFY
-	.4byte Move_DOUBLE_KICK                   @ MOVE_FLUTTER_KICK (per strike)
+	.4byte Move_FLUTTER_KICK                  @ MOVE_FLUTTER_KICK
 @@@@ Z MOVES
 	.4byte Move_BREAKNECK_BLITZ
 	.4byte Move_ALL_OUT_PUMMELING
@@ -24685,6 +24685,16 @@ Move_HIGH_JUMP_KICK:
 	blendoff
 	end
 
+Move_FLUTTER_KICK:
+	jumpifmoveturn 0, FlutterKickWindup
+	goto Move_DOUBLE_KICK
+FlutterKickWindup:
+	loadspritegfx ANIM_TAG_RAPID_SPIN
+	createsprite gRapidSpinSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 26, -20, 16, -2
+	createvisualtask AnimTask_TranslateMonEllipticalRespectSide, 2, ANIM_ATTACKER, 10, 5, 1, 4
+	playsewithpan SE_M_RAZOR_WIND2, SOUND_PAN_ATTACKER
+	waitforvisualfinish
+	@ Fall through to the first kick.
 Move_DOUBLE_KICK:
 	loadspritegfx ANIM_TAG_HANDS_AND_FEET
 	loadspritegfx ANIM_TAG_IMPACT
