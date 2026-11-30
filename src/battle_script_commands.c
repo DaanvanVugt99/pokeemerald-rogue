@@ -7746,7 +7746,8 @@ static void Cmd_moveend(void)
                 gBattlescriptCurrInstr = BattleScript_AbilityHpHeal;
                 effect = TRUE;
             }
-            if (HasBattlerAbility(gBattlerAttacker, ABILITY_MAGICIAN)
+            u16 theftAbility = GetMoveEndTheftAbility(gBattlerAttacker, gBattlerTarget);
+            if (theftAbility != ABILITY_NONE
               && gCurrentMove != MOVE_FLING && gCurrentMove != MOVE_NATURAL_GIFT
               && gBattleMons[gBattlerAttacker].item == ITEM_NONE
               && gBattleMons[gBattlerTarget].item != ITEM_NONE
@@ -7761,7 +7762,7 @@ static void Cmd_moveend(void)
             {
                 StealTargetItem(gBattlerAttacker, gBattlerTarget);
                 gBattleScripting.battler = gBattlerAttacker;
-                SetBattlerTriggeredAbility(gBattlerAttacker, ABILITY_MAGICIAN);
+                SetBattlerTriggeredAbility(gBattlerAttacker, theftAbility);
                 gEffectBattler = gBattlerTarget;
                 BattleScriptPushCursor();
                 gBattlescriptCurrInstr = BattleScript_MagicianActivates;
@@ -9189,6 +9190,8 @@ static void Cmd_moveend(void)
               && (gBattleMons[gBattlerAttacker].status2 & STATUS2_LOCK_CONFUSE) != STATUS2_LOCK_CONFUSE_TURN(1))  // And won't end this turn
                 CancelMultiTurnMoves(gBattlerAttacker); // Cancel it
 
+            if (!IS_MOVE_STATUS(gCurrentMove) && !gProtectStructs[gBattlerAttacker].uniqueAbilityTriggeredThisTurn)
+                gDisableStructs[gBattlerAttacker].quickstepType = 0;
             gBattleStruct->targetsDone[gBattlerAttacker] = 0;
             gProtectStructs[gBattlerAttacker].usesBouncedMove = FALSE;
             gProtectStructs[gBattlerAttacker].targetAffected = FALSE;

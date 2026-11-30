@@ -786,9 +786,9 @@
 #define ABILITY_DREAD_REIGN            798
 #define ABILITY_SPRING_COMMAND         814
 #define ABILITY_BOUNTIFUL_REIGN        802
-#define ABILITY_FALSE_APPLAUSE         815
-#define ABILITY_DIRGE                  816
-#define ABILITY_SHOWSTOPPER            817
+#define ABILITY_MISDIRECTION           815
+#define ABILITY_LULLABY                816
+#define ABILITY_QUICKSTEP              817
 #define ABILITY_FAMILY_FEUD            818
 #define ABILITY_FEVER_DREAM            819
 #define ABILITY_OLIVE_GROVE            855

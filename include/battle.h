@@ -140,7 +140,8 @@ struct DisableStruct
     u8 graffitiTagged:1;
     u8 graffitiTagColor:2;
     u8 frozenTurns:2;
-    bool8 uniquePersistentStateActive;
+    bool8 uniquePersistentStateActive:1;
+    u8 quickstepType:5; // Effective type + 1 of the resisted hit; zero when unarmed.
 };
 
 struct ProtectStruct

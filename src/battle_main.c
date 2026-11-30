@@ -5116,6 +5116,11 @@ s8 GetMovePriority(u32 battler, u16 move)
             priority--;
     }
 
+    if (gDisableStructs[battler].quickstepType && !gProtectStructs[battler].uniqueAbilityTriggeredThisTurn
+     && HasBattlerAbility(battler, ABILITY_QUICKSTEP) && !IS_MOVE_STATUS(move)
+     && PreviewBattlerMoveType(battler, move) + 1 != gDisableStructs[battler].quickstepType)
+        priority++;
+
     if ((gBattleStruct->switchInTransferFlags[battler] & SWITCH_IN_TRANSFER_ROYAL_ADVANCE_ACTIVE_MASK)
      && !IS_MOVE_STATUS(move))
         priority++;
@@ -5576,6 +5581,8 @@ static void TurnValuesCleanUp(bool8 var0)
         }
         else
         {
+            if (!gProtectStructs[i].uniqueAbilityTriggeredThisTurn)
+                gDisableStructs[i].quickstepType = 0;
             memset(&gProtectStructs[i], 0, sizeof(struct ProtectStruct));
             memset(&gQueuedStatBoosts[i], 0, sizeof(struct QueuedStatBoost));
 

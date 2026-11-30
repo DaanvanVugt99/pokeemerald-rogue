@@ -12860,7 +12860,7 @@ BattleScript_SleepDustActivates::
 	swapattackerwithtarget
 	return
 
-BattleScript_DirgeActivates::
+BattleScript_LullabyActivates::
 	waitstate
 	call BattleScript_AbilityPopUp
 	printstring STRINGID_PKMNWASMADEDROWSY

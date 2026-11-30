@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Resisted hits now trigger the Paldea starter abilities: Misdirection steals a held item if empty-handed, Lullaby makes the foe drowsy, and Quickstep grants +1 priority to a different-type attack on the next turn.
+
 - Reworked Heckler for the Galarian Zigzagoon line. Sound moves taunt foes, and damaging contact hits force taunted foes to switch.
 
 - All seven Apricorns now go in Key Items and cannot be tossed or sold. Existing bagged Apricorns keep their quantities.

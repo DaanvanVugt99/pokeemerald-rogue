@@ -9,7 +9,7 @@ ASSUMPTIONS
     ASSUME(gBattleMoves[MOVE_SWIFT].type == TYPE_NORMAL);
 }
 
-SINGLE_BATTLE_TEST("Dirge makes targets drowsy after resisted sound moves")
+SINGLE_BATTLE_TEST("Paldea starters: Lullaby makes targets drowsy after any resisted hit")
 {
     u16 move;
     u16 targetSpecies;
@@ -17,7 +17,7 @@ SINGLE_BATTLE_TEST("Dirge makes targets drowsy after resisted sound moves")
 
     PARAMETRIZE { move = MOVE_HYPER_VOICE; targetSpecies = SPECIES_ARON; shouldDrowse = TRUE; }
     PARAMETRIZE { move = MOVE_HYPER_VOICE; targetSpecies = SPECIES_WOBBUFFET; shouldDrowse = FALSE; }
-    PARAMETRIZE { move = MOVE_SWIFT; targetSpecies = SPECIES_ARON; shouldDrowse = FALSE; }
+    PARAMETRIZE { move = MOVE_SWIFT; targetSpecies = SPECIES_ARON; shouldDrowse = TRUE; }
 
     GIVEN {
         PLAYER(SPECIES_SKELEDIRGE) { Ability(ABILITY_BLAZE); Moves(move); }
@@ -28,9 +28,9 @@ SINGLE_BATTLE_TEST("Dirge makes targets drowsy after resisted sound moves")
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         HP_BAR(opponent);
         if (shouldDrowse)
-            ABILITY_POPUP(player, ABILITY_DIRGE);
+            ABILITY_POPUP(player, ABILITY_LULLABY);
         else
-            NOT ABILITY_POPUP(player, ABILITY_DIRGE);
+            NOT ABILITY_POPUP(player, ABILITY_LULLABY);
     } THEN {
         u32 target = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
 

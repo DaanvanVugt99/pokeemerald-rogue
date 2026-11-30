@@ -135,7 +135,6 @@ static bool32 TryUseTeaServiceCalledMove(u32 battler);
 static bool32 TryUseFossilMemoryCalledMove(u32 battler, u32 target);
 static bool32 TryUseParadoxSignatureCalledMove(u32 battler, u32 target, u32 ability, u32 calledMove);
 static bool32 TryUseShardstormCalledMove(u32 battler, u32 target);
-static bool32 TryUseFalseApplauseCalledMove(u32 battler, u32 target);
 static bool32 TryUseCapsaicinCrazeCalledMove(u32 battler, u32 target);
 static bool32 TryUseFuneralRiteCalledMove(u32 battler);
 static bool32 DidMoveSucceedForMoveEndEffects(u32 battlerAttacker);
@@ -276,14 +275,30 @@ static u16 GetGemItemForType(u32 type)
     }
 }
 
+// Evaluate variable-type moves without changing the move currently being resolved.
+u32 PreviewBattlerMoveType(u32 battler, u16 move)
+{
+    u32 type;
+    u8 savedDynamicMoveType = gBattleStruct->dynamicMoveType;
+    u8 savedAteBoost = gBattleStruct->ateBoost[battler];
+    bool8 savedGemBoost = gSpecialStatuses[battler].gemBoost;
+    u8 savedGemParam = gSpecialStatuses[battler].gemParam;
+
+    gBattleStruct->dynamicMoveType = 0;
+    SetTypeBeforeUsingMove(move, battler);
+    GET_MOVE_TYPE(move, type);
+    gBattleStruct->dynamicMoveType = savedDynamicMoveType;
+    gBattleStruct->ateBoost[battler] = savedAteBoost;
+    gSpecialStatuses[battler].gemBoost = savedGemBoost;
+    gSpecialStatuses[battler].gemParam = savedGemParam;
+    return type;
+}
+
 static u16 GetRandomGemstashItemForBattler(u32 battler)
 {
     u32 i;
     u32 validMoveCount = 0;
     u16 gemItems[MAX_MON_MOVES];
-    u8 savedDynamicMoveType = gBattleStruct->dynamicMoveType;
-    u8 savedAteBoost = gBattleStruct->ateBoost[battler];
-    bool8 savedGemBoost = gSpecialStatuses[battler].gemBoost;
 
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
@@ -294,18 +309,13 @@ static u16 GetRandomGemstashItemForBattler(u32 battler)
         if (move == MOVE_NONE || move == MOVE_UNAVAILABLE)
             continue;
 
-        SetTypeBeforeUsingMove(move, battler);
-        GET_MOVE_TYPE(move, moveType);
+        moveType = PreviewBattlerMoveType(battler, move);
         gemItem = GetGemItemForType(moveType);
         if (gemItem == ITEM_NONE)
             continue;
 
         gemItems[validMoveCount++] = gemItem;
     }
-
-    gBattleStruct->dynamicMoveType = savedDynamicMoveType;
-    gBattleStruct->ateBoost[battler] = savedAteBoost;
-    gSpecialStatuses[battler].gemBoost = savedGemBoost;
 
     if (validMoveCount == 0)
         return ITEM_NONE;
@@ -5414,9 +5424,6 @@ u32 GetBattlerKnownDistinctDamagingMoveTypeCount(u32 battler)
     u32 i;
     u32 distinctTypeCount = 0;
     bool32 seenTypes[NUMBER_OF_MON_TYPES] = {0};
-    u8 savedDynamicMoveType = gBattleStruct->dynamicMoveType;
-    u8 savedAteBoost = gBattleStruct->ateBoost[battler];
-    bool8 savedGemBoost = gSpecialStatuses[battler].gemBoost;
 
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
@@ -5426,18 +5433,13 @@ u32 GetBattlerKnownDistinctDamagingMoveTypeCount(u32 battler)
         if (move == MOVE_NONE || move == MOVE_UNAVAILABLE || IS_MOVE_STATUS(move))
             continue;
 
-        SetTypeBeforeUsingMove(move, battler);
-        GET_MOVE_TYPE(move, moveType);
+        moveType = PreviewBattlerMoveType(battler, move);
         if (moveType >= NUMBER_OF_MON_TYPES || seenTypes[moveType])
             continue;
 
         seenTypes[moveType] = TRUE;
         distinctTypeCount++;
     }
-
-    gBattleStruct->dynamicMoveType = savedDynamicMoveType;
-    gBattleStruct->ateBoost[battler] = savedAteBoost;
-    gSpecialStatuses[battler].gemBoost = savedGemBoost;
 
     return distinctTypeCount;
 }
@@ -8754,31 +8756,6 @@ static bool32 TryUseEchoInstinctCalledMove(u32 battler, u32 target, u32 move)
     gProtectStructs[battler].extraMoveUsed = TRUE;
     gBattleStruct->uniqueAbilityUsed[GetBattlerSide(battler)] |= gBitTable[gBattlerPartyIndexes[battler]];
     VarSet(VAR_EXTRA_MOVE_DAMAGE, 40);
-    StartAbilityCalledMoveScript();
-    return TRUE;
-}
-
-static bool32 TryUseFalseApplauseCalledMove(u32 battler, u32 target)
-{
-    if (target >= gBattlersCount
-     || !IsBattlerAlive(target)
-     || target == battler
-     || GetBattlerSide(target) == GetBattlerSide(battler))
-    {
-        if (!TryGetOpposingExtraMoveTarget(battler, &target))
-            return FALSE;
-    }
-
-    if (!CanUseExtraMove(battler, target))
-        return FALSE;
-
-    SetBattlerTriggeredAbility(battler, ABILITY_FALSE_APPLAUSE);
-    SetAtkCancellerForCalledMove();
-    gBattlerAttacker = gBattlerAbility = battler;
-    gBattlerTarget = target;
-    gCalledMove = MOVE_TORMENT;
-    gHitMarker &= ~HITMARKER_ATTACKSTRING_PRINTED;
-    gProtectStructs[battler].extraMoveUsed = TRUE;
     StartAbilityCalledMoveScript();
     return TRUE;
 }
@@ -16714,31 +16691,10 @@ if (triggeringAbility != ABILITY_NONE)
             effect++;
         }
 
-        if (HasBattlerAbility(battler, ABILITY_FALSE_APPLAUSE)
+        if (HasBattlerAbility(battler, ABILITY_LULLABY)
          && IsBattlerAlive(battler)
          && IsBattlerAlive(gBattlerTarget)
          && GetBattlerSide(battler) != GetBattlerSide(gBattlerTarget)
-         && IsMoveMakingContact(move, battler)
-         && DidMoveSucceedForMoveEndEffects(battler)
-         && !(gMoveResultFlags & (MOVE_RESULT_NO_EFFECT | MOVE_RESULT_MISSED | MOVE_RESULT_FAILED | MOVE_RESULT_DOESNT_AFFECT_FOE))
-         && (gMoveResultFlags & MOVE_RESULT_NOT_VERY_EFFECTIVE)
-         && !(gBattleStruct->lastMoveFailed & gBitTable[battler])
-         && !(gHitMarker & HITMARKER_UNABLE_TO_USE_MOVE)
-         && !gProtectStructs[gBattlerAttacker].confusionSelfDmg
-         && TARGET_TURN_DAMAGED
-         && gBattleScripting.savedDmg != 0
-         && IsFinalMultiHitStrike()
-         && !(gBattleMons[gBattlerTarget].status2 & STATUS2_TORMENT)
-         && !IsDynamaxed(gBattlerTarget)
-         && CanUseSelfExtraMoveAfterMoveEndDamage(battler, move)
-         && TryUseFalseApplauseCalledMove(battler, gBattlerTarget))
-            effect++;
-
-        if (HasBattlerAbility(battler, ABILITY_DIRGE)
-         && IsBattlerAlive(battler)
-         && IsBattlerAlive(gBattlerTarget)
-         && GetBattlerSide(battler) != GetBattlerSide(gBattlerTarget)
-         && gBattleMoves[move].soundMove
          && DidMoveSucceedForMoveEndEffects(battler)
          && !(gMoveResultFlags & (MOVE_RESULT_NO_EFFECT | MOVE_RESULT_MISSED | MOVE_RESULT_FAILED | MOVE_RESULT_DOESNT_AFFECT_FOE))
          && (gMoveResultFlags & MOVE_RESULT_NOT_VERY_EFFECTIVE)
@@ -16753,10 +16709,10 @@ if (triggeringAbility != ABILITY_NONE)
          && !UproarWakeUpCheck(gBattlerTarget)
          && !IsBattlerTerrainAffected(gBattlerTarget, STATUS_FIELD_ELECTRIC_TERRAIN | STATUS_FIELD_MISTY_TERRAIN))
         {
-            SetBattlerTriggeredAbility(battler, ABILITY_DIRGE);
+            SetBattlerTriggeredAbility(battler, ABILITY_LULLABY);
             gStatuses3[gBattlerTarget] |= STATUS3_YAWN_TURN(2);
             BattleScriptPushCursor();
-            gBattlescriptCurrInstr = BattleScript_DirgeActivates;
+            gBattlescriptCurrInstr = BattleScript_LullabyActivates;
             effect++;
         }
 
@@ -16781,11 +16737,9 @@ if (triggeringAbility != ABILITY_NONE)
             effect++;
         }
 
-        if (HasBattlerAbility(battler, ABILITY_SHOWSTOPPER)
+        if (HasBattlerAbility(battler, ABILITY_QUICKSTEP)
          && IsBattlerAlive(battler)
-         && IsBattlerAlive(gBattlerTarget)
          && GetBattlerSide(battler) != GetBattlerSide(gBattlerTarget)
-         && gBattleMoves[move].danceMove
          && DidMoveSucceedForMoveEndEffects(battler)
          && !(gMoveResultFlags & (MOVE_RESULT_NO_EFFECT | MOVE_RESULT_MISSED | MOVE_RESULT_FAILED | MOVE_RESULT_DOESNT_AFFECT_FOE))
          && (gMoveResultFlags & MOVE_RESULT_NOT_VERY_EFFECTIVE)
@@ -16794,15 +16748,15 @@ if (triggeringAbility != ABILITY_NONE)
          && !gProtectStructs[gBattlerAttacker].confusionSelfDmg
          && TARGET_TURN_DAMAGED
          && gBattleScripting.savedDmg != 0
-         && IsFinalMultiHitStrike()
-         && (CompareStat(gBattlerTarget, STAT_SPEED, MIN_STAT_STAGE, CMP_GREATER_THAN)
-          || GetBattlerAbility(gBattlerTarget) == ABILITY_MIRROR_ARMOR))
+         && IsFinalMultiHitStrike())
         {
-            SetBattlerTriggeredAbility(battler, ABILITY_SHOWSTOPPER);
-            gBattleScripting.moveEffect = MOVE_EFFECT_SPD_MINUS_1;
+            u32 type;
+            GET_MOVE_TYPE(move, type);
+            gDisableStructs[battler].quickstepType = type + 1;
+            gProtectStructs[battler].uniqueAbilityTriggeredThisTurn = TRUE;
+            SetBattlerTriggeredAbility(battler, ABILITY_QUICKSTEP);
             BattleScriptPushCursor();
-            gBattlescriptCurrInstr = BattleScript_AbilityStatusEffect;
-            gHitMarker |= HITMARKER_STATUS_ABILITY_EFFECT;
+            gBattlescriptCurrInstr = BattleScript_AbilityPopupReturn;
             effect++;
         }
 
@@ -22552,6 +22506,17 @@ static u8 TryConsumeMirrorHerb(u32 battler, bool32 execute)
     return effect;
 }
 
+u16 GetMoveEndTheftAbility(u32 attacker, u32 target)
+{
+    if (HasBattlerAbility(attacker, ABILITY_MAGICIAN))
+        return ABILITY_MAGICIAN;
+    if ((gMoveResultFlags & MOVE_RESULT_NOT_VERY_EFFECTIVE)
+     && GetBattlerSide(attacker) != GetBattlerSide(target)
+     && HasBattlerAbility(attacker, ABILITY_MISDIRECTION))
+        return ABILITY_MISDIRECTION;
+    return ABILITY_NONE;
+}
+
 static bool32 ShouldDelayWhiteHerbAtMoveEnd(u32 battler)
 {
     u32 i;
@@ -22559,7 +22524,7 @@ static bool32 ShouldDelayWhiteHerbAtMoveEnd(u32 battler)
     // Magician resolves after ITEMEFFECT_MOVE_END. If it'll steal this battler's
     // item, White Herb should not consume first.
     if (battler == gBattlerTarget
-     && HasBattlerAbility(gBattlerAttacker, ABILITY_MAGICIAN)
+     && GetMoveEndTheftAbility(gBattlerAttacker, battler) != ABILITY_NONE
      && gCurrentMove != MOVE_FLING && gCurrentMove != MOVE_NATURAL_GIFT
      && gBattleMons[gBattlerAttacker].item == ITEM_NONE
      && gBattleMons[battler].item != ITEM_NONE
