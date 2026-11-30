@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- All seven Apricorns now go in Key Items and cannot be tossed or sold. Existing bagged Apricorns keep their quantities.
+
 - Updated the Trainers setup screen with per-setting help and an A button shortcut to change the selected value.
 
 - Pyromancy doubles move secondary-effect chances and restores HP equal to the burn damage foes take each turn. Litwick and Lampent learn Ominous Wind at level 22. Chandelure can relearn it and learns Infernal Parade on evolution.

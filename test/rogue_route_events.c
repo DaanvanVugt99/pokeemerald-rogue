@@ -3271,6 +3271,26 @@ TEST("Forbidden Stone binds three souls before its Spiritomb payoff")
     ClearBag();
 }
 
+TEST("Apricorn key items retain their quantities when loading an old pocket order")
+{
+    u16 item;
+    ClearBag();
+    for(item = ITEM_RED_APRICORN; item <= ITEM_BLACK_APRICORN; ++item)
+    {
+        EXPECT_EQ(ItemId_GetPocket(item), POCKET_KEY_ITEMS);
+        EXPECT(ItemId_GetImportance(item));
+        EXPECT_EQ(ItemId_GetPrice(item), 0);
+    }
+    gSaveBlock1Ptr->bagPockets[0].itemId = ITEM_RED_APRICORN;
+    SetBagItemQuantity(&gSaveBlock1Ptr->bagPockets[0].quantity, 2);
+    gSaveBlock1Ptr->bagPockets[1].itemId = ITEM_POTION;
+    SetBagItemQuantity(&gSaveBlock1Ptr->bagPockets[1].quantity, 3);
+    UpdateBagItemsPointers();
+    EXPECT(CheckBagHasItem(ITEM_RED_APRICORN, 2));
+    EXPECT(CheckBagHasItem(ITEM_POTION, 3));
+    ClearBag();
+}
+
 TEST("Apricorn Crafting can finish locally or follow the player to a later route")
 {
     struct RogueAdvPath originalPath;

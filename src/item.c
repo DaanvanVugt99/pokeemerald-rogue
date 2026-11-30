@@ -76,9 +76,10 @@ void UpdateBagItemsPointers(void)
     u8 bagPocket;
     u8 itemPocket;
     u16 itemId;
-    u16 itemIdx = 0;
+    u16 itemIdx;
 
-    // Expects items to always be sorted
+rebuild:
+    itemIdx = 0;
     for(bagPocket = 0; bagPocket < POCKETS_COUNT; ++bagPocket)
     {
         u16 startIdx = itemIdx;
@@ -92,6 +93,24 @@ void UpdateBagItemsPointers(void)
                 break;
 
             itemPocket = ItemId_GetPocket(gSaveBlock1Ptr->bagPockets[itemIdx].itemId);
+
+            // Older saves can contain an item in its former pocket's position.
+            // Move the first out-of-order slot back into its pocket, keeping its quantity.
+            if(itemPocket != POCKET_NONE && itemPocket < bagPocket + 1)
+            {
+                struct ItemSlot slot = gSaveBlock1Ptr->bagPockets[itemIdx];
+                u16 pos = itemIdx;
+                while(pos && ItemId_GetPocket(gSaveBlock1Ptr->bagPockets[pos - 1].itemId) > itemPocket)
+                {
+                    gSaveBlock1Ptr->bagPockets[pos] = gSaveBlock1Ptr->bagPockets[pos - 1];
+                    --pos;
+                }
+                if(pos != itemIdx)
+                {
+                    gSaveBlock1Ptr->bagPockets[pos] = slot;
+                    goto rebuild;
+                }
+            }
 
             // Convert from POCKET_XYZ to XYZ_POCKET which is offset by 1
             if(itemPocket == POCKET_NONE || itemPocket != (bagPocket + 1))
@@ -157,7 +176,7 @@ u16 GetBagReservedFreeSlots()
     for(bagPocket = 0; bagPocket < POCKETS_COUNT; ++bagPocket)
     {
         if(BagPocketUsesReservedSlots(bagPocket))
-            freeSlots -= gBagPockets[bagPocket].capacity;
+            freeSlots -= min(freeSlots, gBagPockets[bagPocket].capacity);
     }
 
     return freeSlots;
