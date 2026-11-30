@@ -384,6 +384,7 @@ extern const u32 gTrainerPalette_Paldea_Ryme[];
 extern const u32 gTrainerPalette_Paldea_Tulip[];
 
 extern const u32 gTrainerFrontPic_Pokabbie[];
+extern const u32 gTrainerFrontPic_Geef[];
 extern const u32 gTrainerFrontPic_PokabbieAndDitto[];
 extern const u32 gTrainerFrontPic_PokabbieJustDitto[];
 extern const u32 gTrainerFrontPic_GlitchKate[];
@@ -597,6 +598,7 @@ extern const u32 gTrainerPalette_EliteFourKaren[];
 extern const u32 gTrainerPalette_ChampionRed[];
 
 extern const u32 gTrainerPalette_Pokabbie[];
+extern const u32 gTrainerPalette_Geef[];
 extern const u32 gTrainerPalette_PokabbieAndDitto[];
 extern const u32 gTrainerPalette_PokabbieJustDitto[];
 extern const u32 gTrainerPalette_GlitchKate[];

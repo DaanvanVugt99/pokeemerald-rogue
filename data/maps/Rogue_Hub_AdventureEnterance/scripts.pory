@@ -110,7 +110,7 @@ script Rogue_Adventure_ScottGift
     waitmovement(0)
 
     // Give extra key items
-    msgbox(format("SCOTT: Oh hey {PLAYER}!\nPOKABBIE has gone and added some extra modes here for you to try!"), MSGBOX_DEFAULT)
+    msgbox(format("SCOTT: Oh hey {PLAYER}!\nGEEF has gone and added some extra modes here for you to try!"), MSGBOX_DEFAULT)
 
     checkitem(ITEM_QUEST_LOG)
     if(var(VAR_RESULT) == NO)

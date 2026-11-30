@@ -451,7 +451,7 @@ script Rogue_ConfigRoom_MeetPokabbie
 
     if(flag(FLAG_IS_CHAMPION))
     {
-        msgbox(format("POKABBIE: Ah {PLAYER}!\pWelcome to my LAB!\nOr what I like to dub...\pThe EXPANSION ROOM!"))
+        msgbox(format("GEEF: Hey, {PLAYER}. Welcome back to the lab."))
         msgbox(format("You can use this ROOM to enable SPECIAL MODES and although there's not too many now, I'll be sure to add more in future!\pFeel free to look around!"))
     }
     else
@@ -471,9 +471,9 @@ script Rogue_ConfigRoom_MeetPokabbie
         applymovement(OBJ_POKABBIE_ID, ConfigRoom_Pokabbie_Spin)
         waitmovement(0)
 
-        msgbox(format("The name's Abbie!\nBut you can call me Pokabbie!"))
+        msgbox(format("I'm Geef. I made Divergence."))
 
-        msgbox(format("POKABBIE: I'm the DEV behind EMERALD ROGUE!\pWelcome to my LAB!\nOr what I like to dub...\pThe EXPANSION ROOM!"))
+        msgbox(format("GEEF: Pokabbie made the original Emerald Rogue. This is where I work on Divergence. Come on in."))
         msgbox(format("You can use this ROOM to enable SPECIAL MODES and although there's not too many now, I'll be sure to add more in future!\pFeel free to look around!"))
     }
 
@@ -489,7 +489,7 @@ script Rogue_ConfigRoom_TalkPokabbie
     lockall
 
     faceplayer
-    msgbox(format("POKABBIE: I hope you're enjoying EMERALD ROGUE!\pFeel free to enable any SPECIAL MODES from this room!\pI'll be sure to add some more in future!"), MSGBOX_DEFAULT)
+    msgbox(format("GEEF: Trying a different setup? You can change the rules for your next run here."), MSGBOX_DEFAULT)
 
     applymovement(OBJ_POKABBIE_ID, ConfigRoom_Pokabbie_Spin)
     waitmovement(0)

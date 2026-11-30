@@ -536,6 +536,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Glitch_Tails = {TA
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Glitch_LS7 = {TAG_NONE, OBJ_EVENT_PAL_TAG_GLITCH_NPC_LS7, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 10, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_LightningStrike7Normal, gDummySpriteAffineAnimTable};
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Glitch_Nacho = {TAG_NONE, OBJ_EVENT_PAL_TAG_GLITCH_NPC_NACHO, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 10, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_NacholordNormal, gDummySpriteAffineAnimTable};
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Glitch_Pokabbie = {TAG_NONE, OBJ_EVENT_PAL_TAG_GLITCH_NPC_POKABBIE, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 10, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Pokabbie, gDummySpriteAffineAnimTable};
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Geef = {TAG_NONE, OBJ_EVENT_PAL_TAG_NPC_GEEF, OBJ_EVENT_PAL_TAG_NONE, 256, 16, 32, 10, SHADOW_SIZE_M, FALSE, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Standard, sPicTable_Geef, gDummySpriteAffineAnimTable};
 
 
 

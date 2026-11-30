@@ -459,7 +459,7 @@ script Rogue_Interior_TrialFrontier_ScottIntroCommon
 {
     addvar(VAR_ROGUE_POST_GAME_TUTORIAL, 1)
 
-    msgbox(format("SCOTT: The name's Scott!\pPokabbie told me to keep an eye out for a Champion in the making.\pI'm guessing that's you, right?"))
+    msgbox(format("SCOTT: The name's Scott!\pGeef told me to keep an eye out for a Champion in the making.\pI'm guessing that's you, right?"))
 
     if(flag(FLAG_IS_CHAMPION))
     {

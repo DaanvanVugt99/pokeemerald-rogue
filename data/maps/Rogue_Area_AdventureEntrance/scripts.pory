@@ -50,10 +50,10 @@ const OBJ_EVENT_POKABBIE = 9
 const MOVEMENT_TYPE_FLAG_ENABLED = MOVEMENT_TYPE_WALK_IN_PLACE_LEFT
 const MOVEMENT_TYPE_FLAG_DISABLED = MOVEMENT_TYPE_FACE_UP
 
-mapscripts Rogue_Area_AdventureEntrance_MapScripts 
+mapscripts Rogue_Area_AdventureEntrance_MapScripts
 {
     MAP_SCRIPT_ON_LOAD: Rogue_Area_AdventureEntrance_MapLoad
-    MAP_SCRIPT_ON_FRAME_TABLE 
+    MAP_SCRIPT_ON_FRAME_TABLE
     [
         VAR_FRAME_STATE, 0: Rogue_Area_AdventureEntrance_WarpState0
     ]
@@ -97,7 +97,7 @@ script Rogue_Area_AdventureEntrance_MapLoad
     if(flag(FLAG_IS_CHAMPION) && !flag(FLAG_ROGUE_MET_POKABBIE))
     {
         clearflag(FLAG_HIDE_POKABBIE)
-        
+
         setvar(VAR_0x8004, HUB_AREA_LABS)
         special(Rogue_CheckHubConnectionDir)
 
@@ -190,7 +190,7 @@ script Rogue_Area_AdventureEntrance_TriggerRuinManiacEast
     waitmovement(0)
 
     msgbox(format("Hold on there!\pI've heard some strange noises from over there!\pYou should stand back and let me go first!\p… … …"))
-    
+
     applymovement(OBJ_EVENT_RUIN_MANIAC, Common_Movement_FaceRight)
     waitmovement(0)
     msgbox(format("Just give me a moment to build up some courage…"))
@@ -209,7 +209,7 @@ script Rogue_Area_AdventureEntrance_TriggerRuinManiacSouth
     waitmovement(0)
 
     msgbox(format("Hold on there!\pI've heard some strange noises from over there!\pYou should stand back and let me go first!\p… … …"))
-    
+
     applymovement(OBJ_EVENT_RUIN_MANIAC, Common_Movement_FaceDown)
     waitmovement(0)
     msgbox(format("Just give me a moment to build up some courage…"))
@@ -228,7 +228,7 @@ script Rogue_Area_AdventureEntrance_TriggerRuinManiacWest
     waitmovement(0)
 
     msgbox(format("Hold on there!\pI've heard some strange noises from over there!\pYou should stand back and let me go first!\p… … …"))
-    
+
     applymovement(OBJ_EVENT_RUIN_MANIAC, Common_Movement_FaceLeft)
     waitmovement(0)
     msgbox(format("Just give me a moment to build up some courage…"))
@@ -560,7 +560,7 @@ script Rogue_Area_AdventureEntrance_SelectConsoleTrial
 script Rogue_ResetAdventureVars
 {
     clearflag(FLAG_ROGUE_GAUNTLET_MODE)
-    
+
     setvar(VAR_ROGUE_SKIP_TO_DIFFICULTY, 0)
 }
 
@@ -855,7 +855,7 @@ script Rogue_ReturnAdventureInternal
         //    //buffernumberstring(STR_VAR_2, VAR_ROGUE_DIFFICULTY)
         //
         //    msgbox(format("Hmm…\pYou managed to complete{PAUSE 15}.{PAUSE 15}.{PAUSE 15}.\n{STR_VAR_1} routes…{PAUSE 15}"), MSGBOX_DEFAULT)
-        //    
+        //
         //    //turnobject(NPC_INTRO_SCOTT, DIR_EAST)
         //    msgbox(format("So…\nYour rewards should be{PAUSE 15}.{PAUSE 15}.{PAUSE 15}."), MSGBOX_DEFAULT)
         //    //turnobject(NPC_INTRO_SCOTT, DIR_SOUTH)
@@ -886,7 +886,7 @@ script Rogue_ReturnAdventureInternal
             playfanfare(FANFARE_LEVEL_UP)
             waitmessage
             waitfanfare
-            
+
             //if(!flag(FLAG_ROGUE_LVL_TUTORIAL))
             //{
             //    msgbox(format("Ah!\nIs this the first time your party has leveled in {POKEMON_HUB}?\pThese LVLs don't work entirely the same as they do whilst out on Adventures.\pPOKéMON will not naturally learn moves or evolve whilst in the HUB.\pYou will need to find specialist NPCs who will be able to help out, once your Pokémon has reached the correct level.\pAny levels you gain in the HUB will be temporarily reset when you embark on Adventures.\pThe HUB level will be restored once you return."))
@@ -925,7 +925,7 @@ script Rogue_ReturnAdventureInternal
     //        clearflag(FLAG_SET_SEED_ENABLED)
     //    }
     //}
-    
+
     msgbox(format("Would you like to Save your progress?"), MSGBOX_YESNO)
     if(var(VAR_RESULT) == YES)
     {
@@ -1013,7 +1013,7 @@ script Rogue_Area_AdventureEntrance_TalkFlag
     if(var(VAR_RESULT) == NO)
     {
         special(Rogue_IsValidAdventureToReplay)
-    
+
         if(var(VAR_RESULT) == YES)
         {
             if(flag(FLAG_ROGUE_ADVENTURE_REPLAY_ACTIVE))
@@ -1082,12 +1082,12 @@ script Rogue_Area_AdventureEntrance_MeetPokabbie
     call(Rogue_Area_AdventureEntrance_PokabbieEnterMovement)
     waitmovement(0)
 
-    msgbox(format("{PLAYER}, that was amazing!\pThat last battle was just- WOW!\pOh… sorry, I'm getting ahead of myself.\pMy name's Pokabbie.\nI'm the Developer of Emerald Rogue!"))
+    msgbox(format("Hey, congrats, {PLAYER}. I'm Geef. I made Divergence.\pI've been wondering what team would make it all the way. Can I take a look?"))
 
     applymovement(OBJ_EVENT_POKABBIE, Pokabbie_Spin_FaceUp)
     waitmovement(0)
 
-    msgbox(format("POKABBIE: Ta-da!\pNow that you're the Champion, there's sooooo much more fun stuff for you!\pSpeaking of…\nCan you lend me your Pokédex for one second, please."))
+    msgbox(format("GEEF: Could I borrow your Pokédex for a second? I've got something for your next run."))
     closemessage
 
     call(Rogue_Area_AdventureEntrance_PokabbieExitMovement)
@@ -1116,39 +1116,39 @@ script Rogue_Area_AdventureEntrance_MeetPokabbie
     call(Rogue_Area_AdventureEntrance_PokabbieEnterMovement)
     waitmovement(0)
 
-    msgbox(format("POKABBIE: Phew…\nAll done!\pI've got a few upgrades for you!\pFirstly, your Pokédex can now change it's mode to different Regions.\pHere, take a look."))
+    msgbox(format("GEEF: There. You can pick a regional Pokédex now. Take a look."))
 
     waitse
     special(Special_ViewRoguePokedex)
     waitstate
 
-    msgbox(format("If you change your Pokédex mode, when you next set off on an Adventure, you'll encounter Pokémon only present in that Pokédex mode!\pThe next thing I did was upgrade the Config Lab for you!"))
+    msgbox(format("The dex you pick sets the Pokémon pool for your next run. I opened up some settings in the lab, too."))
 
     checkitem(ITEM_C_GEAR)
     if(var(VAR_RESULT) == NO)
     {
         bufferitemname(STR_VAR_1, ITEM_C_GEAR)
 
-        msgbox(format("What!?\nYou don't even have a {STR_VAR_1} of your own?\pWe can't have that!\nHere!"))
+        msgbox(format("Here, take this {STR_VAR_1}."))
         giveitem(ITEM_C_GEAR)
 
-        msgbox(format("The {STR_VAR_1} allows you to remotely access the Config Lab from wherever you are!\pYou can change your settings from wherever you are in {POKEMON_HUB}, or you can even check your settings, in the middle of an Adventure.\pAnyhow, I'm getting distracted!\pThat's not actually the thing I upgraded for you…"))
+        msgbox(format("You can use it to change settings in the hub, or check them during a run."))
     }
 
-    msgbox(format("I upgraded the Config Lab to have new settings for you.\pHere, take a look."))
+    msgbox(format("Here's what you can change."))
 
     waitse
     special(Special_ViewAdventureSetup)
     waitstate
 
-    msgbox(format("Annnnddddd!\pFinally, I've added a new upgrade you may build for {POKEMON_HUB}, the Trial Area!"))
+    msgbox(format("One more thing. You can build the Trial Area now."))
 
     if(var(VAR_ROGUE_INTRO_STATE) <= ROGUE_INTRO_STATE_LEARN_TO_BUILD)
     {
-        msgbox(format("Oh, wow!\nYou haven't even learnt about upgrades yet?\pYou were really quick to enter the Hall of Fame, huh!\pNo matter. I'm sure you'll learn about it very soon."))
+        msgbox(format("Already Champion and you haven't started building yet? You've got a whole hub to play with."))
     }
 
-    msgbox(format("I won't spoil it for you, but in the Trial Area there is a lot of stuff that I'm sure you'll find super fun!\pNow, I must be off.\pI actually have a secret area in the Config Lab where I manage everything from.\pI'll leave the door open for you, for if you ever want to give me a visit."))
+    msgbox(format("Try a trial when you get a chance. I'd like to see what you do with a different set of rules.\pI'll be in the Config Lab. I'll leave the hidden door open."))
     closemessage
 
     applymovement(OBJ_EVENT_POKABBIE, Pokabbie_Spin_FaceUp)
@@ -1245,7 +1245,7 @@ movement Pokabbie_Spin_FaceUp
 
     face_down
     delay_1
-    
+
     face_right
     delay_1
 

@@ -8,6 +8,9 @@
 #include "constants/rogue.h"
 #include "constants/rogue_pokedex.h"
 #include "constants/species.h"
+#include "constants/trainers.h"
+#include "malloc.h"
+#include "rogue_quest.h"
 #include "event_data.h"
 #include "pokemon.h"
 #include "random.h"
@@ -745,4 +748,64 @@ TEST("Run-start rival planning stays within its performance ceiling")
     RestoreTrainerConfigToggles(previousTrainerToggles);
     if(!wasRunActive)
         FlagClear(FLAG_ROGUE_RUN_ACTIVE);
+}
+
+TEST("Developer Geef shares the Rogue rival pool and carries the chosen rival through the finale")
+{
+    struct RogueAdventureConfig config = gRogueSaveBlock->activeAdventureConfig;
+    struct RogueRunData *savedRun = Alloc(sizeof(*savedRun));
+    RAND_TYPE rng = gRngRogueValue;
+    bool8 active = FlagGet(FLAG_ROGUE_RUN_ACTIVE);
+    bool8 unlocked = RogueQuest_GetStateFlag(QUEST_ID_THE_FINAL_RUN, QUEST_STATE_UNLOCKED);
+    bool8 foundGeef = FALSE, foundPokabbie = FALSE;
+    u16 seed;
+
+    *savedRun = gRogueRun;
+    FlagSet(FLAG_ROGUE_RUN_ACTIVE);
+    gRogueSaveBlock->activeAdventureConfig.mode = ROGUE_GAME_MODE_STANDARD;
+    gRogueSaveBlock->activeAdventureConfig.trainerOrder = TRAINER_ORDER_OFFICIAL;
+    gRogueSaveBlock->activeAdventureConfig.pokedexVariant = POKEDEX_VARIANT_NATIONAL_MAX;
+    gRogueSaveBlock->activeAdventureConfig.trainerRegions = 0;
+    Rogue_SetConfigToggleFor(&gRogueSaveBlock->activeAdventureConfig, CONFIG_TOGGLE_TRAINER_ROGUE, TRUE);
+    RogueTest_UseContentTrainers(TRUE);
+
+    for (seed = 0; seed < 64 && !(foundGeef && foundPokabbie); ++seed)
+    {
+        u16 rival;
+        SeedRogueRng(seed);
+        Rogue_ChooseRivalTrainerForNewAdventure();
+        rival = gRogueRun.rivalTrainerNum;
+        if (gRogueTrainers[rival].trainerPic == TRAINER_PIC_GEEF)
+        {
+            foundGeef = TRUE;
+            EXPECT(Rogue_IsValidTrainerShinySpecies(rival, SPECIES_LITWICK));
+            EXPECT(Rogue_IsValidTrainerShinySpecies(rival, SPECIES_CHANDELURE));
+            EXPECT(!Rogue_IsValidTrainerShinySpecies(rival, SPECIES_MAREEP));
+        }
+        else
+        {
+            EXPECT_EQ(gRogueTrainers[rival].trainerPic, TRAINER_PIC_POKABBIE);
+            foundPokabbie = TRUE;
+        }
+        RogueQuest_SetStateFlag(QUEST_ID_THE_FINAL_RUN, QUEST_STATE_UNLOCKED, FALSE);
+        Rogue_ChooseBossTrainersForNewAdventure();
+        EXPECT_EQ(gRogueRun.bossTrainerNums[ROGUE_FINAL_CHAMP_DIFFICULTY], rival);
+        RogueQuest_SetStateFlag(QUEST_ID_THE_FINAL_RUN, QUEST_STATE_UNLOCKED, TRUE);
+        Rogue_ChooseBossTrainersForNewAdventure();
+        EXPECT_EQ(gRogueRun.bossTrainerNums[ROGUE_CHAMP_START_DIFFICULTY], rival);
+        EXPECT_EQ(gRogueTrainers[gRogueRun.bossTrainerNums[ROGUE_FINAL_CHAMP_DIFFICULTY]].trainerPic, TRAINER_PIC_GLITCH_RANDOMAN);
+    }
+    EXPECT(foundGeef && foundPokabbie);
+    gRogueSaveBlock->activeAdventureConfig.trainerOrder = TRAINER_ORDER_RAINBOW;
+    Rogue_ChooseRivalTrainerForNewAdventure();
+    EXPECT(!(gRogueTrainers[gRogueRun.rivalTrainerNum].trainerFlags & TRAINER_FLAG_REGION_ROGUE));
+
+    RogueTest_UseContentTrainers(FALSE);
+    RogueQuest_SetStateFlag(QUEST_ID_THE_FINAL_RUN, QUEST_STATE_UNLOCKED, unlocked);
+    gRogueSaveBlock->activeAdventureConfig = config;
+    if (!active)
+        FlagClear(FLAG_ROGUE_RUN_ACTIVE);
+    gRngRogueValue = rng;
+    gRogueRun = *savedRun;
+    Free(savedRun);
 }

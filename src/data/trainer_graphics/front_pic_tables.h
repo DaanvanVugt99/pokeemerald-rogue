@@ -230,6 +230,7 @@ const struct MonCoords gTrainerFrontPicCoords[] =
     [TRAINER_PIC_PALDEA_TULIP] = {.size = 8, .y_offset = 1},
 
     [TRAINER_PIC_POKABBIE] = {.size = 8, .y_offset = 1},
+    [TRAINER_PIC_GEEF] = {.size = 8, .y_offset = 1},
     [TRAINER_PIC_POKABBIE_JUST_DITTO] = {.size = 8, .y_offset = 1},
     [TRAINER_PIC_POKABBIE_AND_DITTO] = {.size = 8, .y_offset = 1},
 
@@ -536,6 +537,7 @@ const struct CompressedSpriteSheet gTrainerFrontPicTable[] =
     TRAINER_SPRITE(PALDEA_TULIP, gTrainerFrontPic_Paldea_Tulip),
 
     TRAINER_SPRITE(POKABBIE, gTrainerFrontPic_Pokabbie),
+    TRAINER_SPRITE(GEEF, gTrainerFrontPic_Geef),
     TRAINER_SPRITE(POKABBIE_JUST_DITTO, gTrainerFrontPic_PokabbieJustDitto),
     TRAINER_SPRITE(POKABBIE_AND_DITTO, gTrainerFrontPic_PokabbieAndDitto),
     TRAINER_SPRITE(GLITCH_KATE, gTrainerFrontPic_GlitchKate),
@@ -840,6 +842,7 @@ const struct CompressedSpritePalette gTrainerFrontPicPaletteTable[] =
     TRAINER_PAL(PALDEA_TULIP, gTrainerPalette_Paldea_Tulip),
 
     TRAINER_PAL(POKABBIE, gTrainerPalette_Pokabbie),
+    TRAINER_PAL(GEEF, gTrainerPalette_Geef),
     TRAINER_PAL(POKABBIE_JUST_DITTO, gTrainerPalette_PokabbieJustDitto),
     TRAINER_PAL(POKABBIE_AND_DITTO, gTrainerPalette_PokabbieAndDitto),
     TRAINER_PAL(GLITCH_KATE, gTrainerPalette_GlitchKate),

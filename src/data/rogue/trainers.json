@@ -106,6 +106,86 @@
                     ]
                 }
             }
+        ],
+        "rogue_rivals":
+        [
+            {
+                "name": "GEEF",
+                "object_event": "OBJ_EVENT_GFX_GEEF",
+                "trainer_pic": "TRAINER_PIC_GEEF",
+                "trainer_class": "TRAINER_CLASS_DEVELOPER",
+                "trainer_flags": [
+                    "REGION_ROGUE",
+                    "CLASS_RIVAL",
+                    "MISC_RAINBOW_EXCLUDE"
+                ],
+                "class_flags": [],
+                "shiny_species": "SPECIES_LITWICK",
+                "pokeball": "DUSK_BALL",
+                "encounter_text": [
+                    {
+                        "PRE_BATTLE_TAUNT": "{STR_VAR_1}: Hey, {PLAYER}. Mind if I tag along this run? I brought a team I want to try.",
+                        "POST_BATTLE_TAUNT": "Yeah, that tracks. Good battle.",
+                        "POST_BATTLE_CLOSER": "I've got an idea for the rematch. See you up ahead."
+                    },
+                    {
+                        "PRE_BATTLE_TAUNT": "{STR_VAR_1}: There you are. I changed a couple things. Let's see if you can tell which ones.",
+                        "POST_BATTLE_TAUNT": "Okay, I didn't see that coming.",
+                        "POST_BATTLE_CLOSER": "I want to try that on a team of my own sometime."
+                    },
+                    {
+                        "PRE_BATTLE_TAUNT": "{STR_VAR_1}: Still here? Good. I've been saving this team for you.",
+                        "POST_BATTLE_TAUNT": "Yeah, you're ready.",
+                        "POST_BATTLE_CLOSER": "Go on. I'd like to see how far this team gets."
+                    },
+                    {
+                        "PRE_BATTLE_OPENNING": "Hey, {PLAYER}. Figured I'd see you here.",
+                        "PRE_BATTLE_TAUNT": "{STR_VAR_1}: One more? I've been thinking about this matchup since our first battle.",
+                        "POST_BATTLE_TAUNT": "That's a team worth remembering. Congrats, {PLAYER}.",
+                        "POST_BATTLE_CLOSER": "See you back at the lab."
+                    }
+                ],
+                "preferred_mon_gender": "MALE",
+                "team_generator": {
+                    "subsets": [
+                        {
+                            "max_samples": 12
+                        }
+                    ],
+                    "weight_script": [
+                        "EQUAL_TO",
+                        "VAR_MON_EGG_SPECIES",
+                        "SPECIES_LITWICK",
+                        "INC_FAVOUR",
+                        "GREATER_THAN",
+                        "VAR_MON_BST",
+                        "600",
+                        "INC_FAVOUR",
+                        "GREATER_THAN",
+                        "VAR_MON_BST",
+                        "500",
+                        "INC_FAVOUR",
+                        "LESS_THAN",
+                        "VAR_MON_BST",
+                        "400",
+                        "DEC_FAVOUR",
+                        "DEC_FAVOUR",
+                        "DEC_FAVOUR",
+                        "DEC_FAVOUR",
+                        "HAS_UNIQUE_TYPE_IN_TEAM",
+                        "INC_FAVOUR",
+                        "ELSE",
+                        "DEC_FAVOUR",
+                        "ALREADY_HAS_TYPE_IN_TEAM",
+                        "DEC_FAVOUR",
+                        "ELSE",
+                        "INC_FAVOUR",
+                        "IS_BANNED_SPECIES",
+                        "IMPOSSIBLE_FAVOUR"
+                    ]
+                },
+                "music_player": "rogue_boss"
+            }
         ]
     }
 }

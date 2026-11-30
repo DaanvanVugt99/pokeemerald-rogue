@@ -17,7 +17,7 @@ mapscripts Rogue_Interior_ConfigLab_MapScripts
 
 script Rogue_Interior_ConfigLab_OnLoad
 {
-    setvar(VAR_FOLLOW_MON_0, SPECIES_MAREEP)
+    setvar(VAR_FOLLOW_MON_0, SPECIES_CHANDELURE)
     if(flag(FLAG_ROGUE_UNCOVERRED_POKABBIE))
     {
         call(Rogue_Interior_ConfigLab_DrawBasementDoor)
@@ -140,23 +140,23 @@ script Rogue_Interior_ConfigLab_TriggerMeetPokabbie
 
     playbgm(MUS_PL_MYSTERY_GIFT, TRUE)
 
-    msgbox(format("{PLAYER}?!\pWhat are you doing here, I didn't expect you to come so soon?\pWho am I?\pMy name's Pokabbie.\nI'm the Developer of Emerald Rogue!"))
+    msgbox(format("Oh, hey. You found the switch.\pI'm Geef. I made Divergence. Figured we'd meet after you beat the Champion."))
     closemessage
 
     applymovement(OBJ_EVENT_POKABBIE, Pokabbie_Spin_FaceLeft)
     waitmovement(0)
 
-    msgbox(format("POKABBIE: Ta-da!\pI must admit, I didn't expect to be speaking to you until after you had become Champion and entered the Hall of Fame.\pBut I guess we can sequence break a bit…\nLet me remember my speech.\pEhem.\pNow that you're the, {FONT_NARROW}hopefully soon to be{FONT_NORMAL}, Champion, there's sooooo much more fun stuff for you!\pSpeaking of…\nCan you lend me your Pokédex for one second, please."))
+    msgbox(format("GEEF: Could I borrow your Pokédex for a second? I've got something for your next run."))
 
     if(!flag(FLAG_SYS_POKEDEX_GET))
     {
-        msgbox(format("What?\pYou haven't even gotten a Pokédex yet!?\pWow… you are reaaaaallly keen, huh?\pWell, here I guess you can have this one."))
+        msgbox(format("You made it here before you even got a Pokédex? Okay, you can have this one."))
         
         callnative(Rogue_PushPopup_UnlockPokedex)
         call(Rogue_Common_DisplayPopups)
         setflag(FLAG_SYS_POKEDEX_GET)
 
-        msgbox(format("{FONT_NARROW}Now that's sorted, I can continue with my script…{FONT_NORMAL}\pCan you lend me your Pokédex for one second, please."))
+        msgbox(format("Give me a second to set it up."))
     }
 
     closemessage
@@ -186,39 +186,39 @@ script Rogue_Interior_ConfigLab_TriggerMeetPokabbie
     applymovement(OBJ_EVENT_POKABBIE, Rogue_Interior_ConfigLab_Pokabbie2)
     waitmovement(0)
 
-    msgbox(format("POKABBIE: Phew…\nAll done!\pI've got a few upgrades for you!\pFirstly, your Pokédex can now change it's mode to different Regions.\pHere, take a look."))
+    msgbox(format("GEEF: There. You can pick a regional Pokédex now. Take a look."))
 
     waitse
     special(Special_ViewRoguePokedex)
     waitstate
 
-    msgbox(format("If you change your Pokédex mode, when you next set off on an Adventure, you'll encounter Pokémon only present in that Pokédex mode!\pThe next thing I did was upgrade the Config Lab for you!"))
+    msgbox(format("The dex you pick sets the Pokémon pool for your next run. I opened up some settings in the lab, too."))
 
     checkitem(ITEM_C_GEAR)
     if(var(VAR_RESULT) == NO)
     {
         bufferitemname(STR_VAR_1, ITEM_C_GEAR)
 
-        msgbox(format("What!?\nYou don't even have a {STR_VAR_1} of your own?\pWe can't have that!\nHere!"))
+        msgbox(format("Here, take this {STR_VAR_1}."))
         giveitem(ITEM_C_GEAR)
 
-        msgbox(format("The {STR_VAR_1} allows you to remotely access the Config Lab from wherever you are!\pYou can change your settings from wherever you are in {POKEMON_HUB}, or you can even check your settings, in the middle of an Adventure.\pAnyhow, I'm getting distracted!\pThat's not actually the thing I upgraded for you…"))
+        msgbox(format("You can use it to change settings in the hub, or check them during a run."))
     }
 
-    msgbox(format("I upgraded the Config Lab to have new settings for you.\pHere, take a look."))
+    msgbox(format("Here's what you can change."))
 
     waitse
     special(Special_ViewAdventureSetup)
     waitstate
 
-    msgbox(format("Annnnddddd!\pFinally, I've added a new upgrade you may build for {POKEMON_HUB}, the Trial Area!"))
+    msgbox(format("One more thing. You can build the Trial Area now."))
 
     if(var(VAR_ROGUE_INTRO_STATE) <= ROGUE_INTRO_STATE_LEARN_TO_BUILD)
     {
-        msgbox(format("Oh, shoot!\nYou haven't even learnt about upgrades yet?\pYou spoke to me so fast, that you hadn't even finished the Tutorial yet!\pNo matter.\nYou'll learn about it, as soon as you return from your first Adventure."))
+        msgbox(format("If you haven't started building yet, come back after your first adventure. They'll show you how."))
     }
 
-    msgbox(format("I won't spoil it for you, but in the Trial Area there is a lot of stuff that I'm sure you'll find super fun!\pNow, you get going and complete yourself some Adventures!"))
+    msgbox(format("Try a trial when you get a chance. I'd like to see what you do with a different set of rules."))
 
     fadedefaultbgm
     release
@@ -238,23 +238,23 @@ script Rogue_Interior_ConfigLab_TalkPokabbie
     if(var(VAR_RESULT) == YES)
     {
         setflag(FLAG_ROGUE_UNLOCKED_PIKIN_EASTER_EGG)
-        msgbox(format("POKABBIE: Hi {PLAYER}!\pIs that-\pThat is!\nIt's one of my Mareep!\pSo it ended up with you, huh?\pI guess you'll at least be able to show it some exciting Adventures!"))
+        msgbox(format("GEEF: Hang on. Is that Pikin? I'd recognize Pokabbie's Mareep anywhere."))
 
         poryswitch(ROGUE_VERSION)
         {
             ROGUE_VERSION_VANILLA
             {
-                msgbox(format("You know Pikin can also learn Blizzard too?\pHere, you should be able to teach Pikin it now from the Learn Moves menu!\pI hope you show Pikin some exciting Adventures!"))
+                msgbox(format("Try Blizzard. I've added it to Pikin's Learn Moves menu."))
             }
             ROGUE_VERSION_EXPANSION
             {
-                msgbox(format("You know I once made a challenge hack for a friend of mine where I gave Pikin it's very own Mega!\pA Mega Mareep!\pIt was a bit insane in that ROM hack though…\pOh I forgot, doh!\pYou can Mega Evolve Pikin in Emerald Rogue too!\pYou need to teach it Hurricane and then it will be able to Mega Evolve.\p… … …\pYes… like Mega Rayquaza…\pLook… I love Mareep alright!\pThere!\pYou should be able to teach Pikin Hurricane now from the Learn Moves menu.\pWhy not give Mega Mareep a try for yourself!\pJust be careful not to evolve it, otherwise you're going to have to hunt down yet another Pikin…\pTo be fair…\nThere are many Pikins…\pI hope you show Pikin some exciting Adventures!"))
+                msgbox(format("Pokabbie gave Pikin a Mega Evolution. The trick is teaching it Hurricane.\pYou'll find it in Learn Moves now. Keep Pikin as a Mareep if you want to try it."))
             }
         }
     }
     else
     {
-        msgbox(format("POKABBIE: Hi {PLAYER}!\pI hope you're enjoying Emerald Rogue!\pIf not…\nI dunno?\lSorry I guess?"))
+        msgbox(format("GEEF: Hey, {PLAYER}. Trying a new setup? I keep coming back to Chandelure, whatever team I start building."))
     }
 
     release

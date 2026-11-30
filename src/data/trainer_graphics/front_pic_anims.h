@@ -606,6 +606,7 @@ const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[] =
     [TRAINER_PIC_PALDEA_TULIP] = sAnims_Kanto,
 
     [TRAINER_PIC_POKABBIE] = sAnims_Kanto,
+    [TRAINER_PIC_GEEF] = sAnims_Kanto,
     [TRAINER_PIC_POKABBIE_JUST_DITTO] = sAnims_Kanto,
     [TRAINER_PIC_POKABBIE_AND_DITTO] = sAnims_Kanto,
     [TRAINER_PIC_GLITCH_KATE] = sAnims_Kanto,

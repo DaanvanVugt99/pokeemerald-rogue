@@ -321,6 +321,7 @@
 // Special cases
 #define TRAINER_PIC_PLAYER_AVATAR           (TRAINER_PIC_FLARE_LYSANDRE + 1)
 #define TRAINER_PIC_PLAYER_OPPOSITE_AVATAR  (TRAINER_PIC_FLARE_LYSANDRE + 2)
+#define TRAINER_PIC_GEEF                    (TRAINER_PIC_PLAYER_OPPOSITE_AVATAR + 1)
 
 // The player back pics are assumed to alternate according to the gender values (MALE/FEMALE)
 #define TRAINER_BACK_PIC_NONE                   0

@@ -457,6 +457,7 @@ const u16 gObjectEventPal_LaterMannerNormal[] = INCBIN_U16("graphics/object_even
 const u16 gObjectEventPal_DolphinNormal[] = INCBIN_U16("graphics/object_events/pics/people/dolphin/walking.gbapal");
 
 const u16 gObjectEventPal_PokabbieNormal[] = INCBIN_U16("graphics/object_events/pics/people/pokabbie/walking.gbapal");
+const u16 gObjectEventPal_Geef[] = INCBIN_U16("graphics/object_events/pics/people/geef/walking.gbapal");
 
 const u32 gObjectEventPic_LyraNormal[] = INCBIN_U32("graphics/object_events/pics/people/lyra/walking.4bpp");
 const u32 gObjectEventPic_LyraRunning[] = INCBIN_U32("graphics/object_events/pics/people/lyra/running.4bpp");
@@ -528,6 +529,7 @@ const u32 gObjectEventPic_LaterMannerRiding[] = INCBIN_U32("graphics/object_even
 const u32 gObjectEventPic_DolphinNormal[] = INCBIN_U32("graphics/object_events/pics/people/dolphin/walking.4bpp");
 
 const u32 gObjectEventPic_Pokabbie[] = INCBIN_U32("graphics/object_events/pics/people/pokabbie/walking.4bpp");
+const u32 gObjectEventPic_Geef[] = INCBIN_U32("graphics/object_events/pics/people/geef/walking.4bpp");
 const u32 gObjectEventPic_PokabbieRiding[] = INCBIN_U32("graphics/object_events/pics/people/pokabbie/riding.4bpp");
 
 const u16 gObjectEventPal_BirthIslandStone[] = INCBIN_U16("graphics/object_events/palettes/birth_island_stone.gbapal");

@@ -34,7 +34,7 @@ const METATILE_DirtTopRight = 0x089
 //const METATILE_DirtTopRight = 0x11A
 
 const NPC_INTRO_SCOTT = 2
-const NPC_POKABBIE = 14
+const NPC_POKABBIE = 13
 
 mapscripts Rogue_Hub_MapScripts
 {
@@ -346,13 +346,13 @@ script RogueHub_IntroPokabbie
         applymovement(NPC_POKABBIE, RogueHub_Pokabbie_Enter)
         waitmovement(0)
 
-        msgbox(format("???: Congratulations {PLAYER}!\nI can't believe you managed to defeat the CHAMPION!\pOh of course.\nWhere are my manners!\nAllow me to introduce myself!"), MSGBOX_NPC)
+        msgbox(format("Hey, congrats, {PLAYER}. Got a minute?"), MSGBOX_NPC)
     
         applymovement(NPC_POKABBIE, RogueHub_Pokabbie_Spin)
         waitmovement(0)
 
-        msgbox(format("The name's Abbie!\nBut you can call me Pokabbie!"), MSGBOX_NPC)
-        msgbox(format("POKABBIE: I'm the DEV behind EMERALD ROGUE!\pAs a reward for beating the CHAMPION I would like to welcome you to my LAB!\pI've uncovered the secret entrance inside the CONFIG LAB, so feel free to come take a look at some point."), MSGBOX_NPC)
+        msgbox(format("I'm Geef. I made Divergence."), MSGBOX_NPC)
+        msgbox(format("GEEF: Pokabbie made the original Emerald Rogue. This is where I work on Divergence. Come on in."), MSGBOX_NPC)
     
         applymovement(NPC_POKABBIE, RogueHub_Pokabbie_Spin)
         waitmovement(0)

@@ -68,7 +68,7 @@ script Rogue_Interior_ProfLab_FrameState0
 
     if(flag(FLAG_SYS_POKEDEX_GET))
     {
-        msgbox(format("Oh? Pokabbie gave you one already?\pHmhm! One step ahead of me!"))
+        msgbox(format("Oh? Geef gave you one already?\pHmhm! One step ahead of me!"))
     }
     else
     {

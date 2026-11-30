@@ -644,6 +644,7 @@ const u8 gInitialMovementTypeFacingDirections[] = {
 
 #define OBJ_EVENT_PAL_TAG_GLITCH_NPC_POKABBIE    0x11C4
 #define OBJ_EVENT_PAL_TAG_MACHINE_PART           0x11C5
+#define OBJ_EVENT_PAL_TAG_NPC_GEEF               0x11C6
 
 #define OBJ_EVENT_PAL_TAG_NONE                   0x11FF
 
@@ -823,6 +824,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_PlayerLightningStrike7Base, OBJ_EVENT_PAL_TAG_GLITCH_NPC_LS7},
     {gObjectEventPal_PlayerNacholordBase,       OBJ_EVENT_PAL_TAG_GLITCH_NPC_NACHO},
     {gObjectEventPal_PokabbieNormal,       OBJ_EVENT_PAL_TAG_GLITCH_NPC_POKABBIE},
+    {gObjectEventPal_Geef,       OBJ_EVENT_PAL_TAG_NPC_GEEF},
     {gObjectEventPal_MachinePart,          OBJ_EVENT_PAL_TAG_MACHINE_PART},
     //{gObjectEventPal_Glitch_NPC_Raven,      OBJ_EVENT_PAL_TAG_GLITCH_NPC_RAVEN},
     {gObjectEventPal_PlayerPlaceholder,     OBJ_EVENT_PAL_TAG_PLAYER},

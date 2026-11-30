@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Developer Geef welcomes the Champion, runs the settings lab, and joins Pokabbie in the Rogue rival pool with a preference for the Litwick family.
+
 - The Skills tab now shows nature-raised stats in red and nature-lowered stats in blue.
 
 - Eggs, including the Mystery Egg Courier delivery, are skipped by move tutors and the Move Relearner.

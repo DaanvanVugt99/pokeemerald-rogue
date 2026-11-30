@@ -4461,6 +4461,17 @@ static const struct SpriteFrameImage sPicTable_Pokabbie[] = {
     overworld_frame(gObjectEventPic_Pokabbie, 2, 4, 7),
     overworld_frame(gObjectEventPic_Pokabbie, 2, 4, 8),
 };
+static const struct SpriteFrameImage sPicTable_Geef[] = {
+    overworld_frame(gObjectEventPic_Geef, 2, 4, 0),
+    overworld_frame(gObjectEventPic_Geef, 2, 4, 1),
+    overworld_frame(gObjectEventPic_Geef, 2, 4, 2),
+    overworld_frame(gObjectEventPic_Geef, 2, 4, 3),
+    overworld_frame(gObjectEventPic_Geef, 2, 4, 4),
+    overworld_frame(gObjectEventPic_Geef, 2, 4, 5),
+    overworld_frame(gObjectEventPic_Geef, 2, 4, 6),
+    overworld_frame(gObjectEventPic_Geef, 2, 4, 7),
+    overworld_frame(gObjectEventPic_Geef, 2, 4, 8),
+};
 static const struct SpriteFrameImage sPicTable_PokabbieRiding[] = {
     overworld_frame(gObjectEventPic_PokabbieRiding, 2, 4, 0),
     overworld_frame(gObjectEventPic_PokabbieRiding, 2, 4, 1),
