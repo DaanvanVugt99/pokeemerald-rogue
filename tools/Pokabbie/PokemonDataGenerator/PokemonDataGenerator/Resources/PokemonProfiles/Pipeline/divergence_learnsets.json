@@ -6664,6 +6664,18 @@
       "level": 39
     },
     {
+      "id": "level-swellow-mach-wing",
+      "species": "SPECIES_SWELLOW",
+      "move": "MOVE_MACH_WING",
+      "level": 51
+    },
+    {
+      "id": "level-unfezant-mach-wing",
+      "species": "SPECIES_UNFEZANT",
+      "move": "MOVE_MACH_WING",
+      "level": 54
+    },
+    {
       "id": "level-garbodor-dredge",
       "species": "SPECIES_GARBODOR",
       "move": "MOVE_DREDGE",

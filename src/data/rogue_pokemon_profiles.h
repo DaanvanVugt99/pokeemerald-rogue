@@ -82134,6 +82134,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_SWELLOW[] =
 	{ .move=MOVE_QUICK_GUARD, .level=27 },
 	{ .move=MOVE_AGILITY, .level=33 },
 	{ .move=MOVE_ENDEAVOR, .level=45 },
+	{ .move=MOVE_MACH_WING, .level=51 },
 	{ .move=MOVE_REVERSAL, .level=57 },
 	{ .move=MOVE_NONE, .level=0 },
 };
@@ -156590,6 +156591,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_UNFEZANT[] =
 	{ .move=MOVE_DETECT, .level=36 },
 	{ .move=MOVE_AIR_SLASH, .level=42 },
 	{ .move=MOVE_ROOST, .level=50 },
+	{ .move=MOVE_MACH_WING, .level=54 },
 	{ .move=MOVE_TAILWIND, .level=58 },
 	{ .move=MOVE_SKY_ATTACK, .level=66 },
 	{ .move=MOVE_NONE, .level=0 },
@@ -312679,11 +312681,11 @@ static const u8 sMoveAdditions_SPECIES_TAILLOW[] = {
 };
 static const u8 sMoveAdditions_SPECIES_SWELLOW[] = {
 	0x00,
-	0x00,
-	0x01,
 	0x20,
+	0x02,
+	0x40,
 	0x00,
-	0x20,
+	0x40,
 	0x00,
 };
 static const u8 sMoveAdditions_SPECIES_WINGULL[] = {
@@ -315336,10 +315338,10 @@ static const u8 sMoveAdditions_SPECIES_TRANQUILL[] = {
 };
 static const u8 sMoveAdditions_SPECIES_UNFEZANT[] = {
 	0x80,
+	0x10,
 	0x00,
-	0x00,
-	0x38,
-	0x02,
+	0x70,
+	0x04,
 	0x00,
 };
 static const u8 sMoveAdditions_SPECIES_BLITZLE[] = {

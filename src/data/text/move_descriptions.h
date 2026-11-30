@@ -3400,6 +3400,10 @@ static const u8 sSwirlingBladeDescription[] = _(
     "A whirling blade attack with\n"
     "a high critical-hit ratio.");
 
+static const u8 sMachWingDescription[] = _(
+    "A blindingly fast wing strike\n"
+    "with heightened priority.");
+
 static const u8 sDredgeDescription[] = _(
     "Flings sediment and adds one\n"
     "to the user's Stockpile count.");
@@ -4281,6 +4285,7 @@ const u8 *const gMoveDescriptionPointers[MOVES_COUNT - 1] =
     [MOVE_BRAINSTORM - 1] = sBrainstormDescription,
     [MOVE_SWIRLING_BLADE - 1] = sSwirlingBladeDescription,
     [MOVE_FLAME_RELAY - 1] = sFlameRelayDescription,
+    [MOVE_MACH_WING - 1] = sMachWingDescription,
     [MOVE_DREDGE - 1] = sDredgeDescription,
     [MOVE_SHORTCHANGE - 1] = sShortchangeDescription,
     [MOVE_FOLD_SPACE - 1] = sFoldSpaceDescription,

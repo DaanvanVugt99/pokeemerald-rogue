@@ -14839,6 +14839,19 @@ const struct BattleMove gBattleMoves[MOVES_COUNT_DYNAMAX] =
         .slicingMove = TRUE,
     },
 
+    [MOVE_MACH_WING] =
+    {
+        .effect = EFFECT_HIT,
+        .type = TYPE_FLYING,
+        .power = 60,
+        .accuracy = 100,
+        .pp = 5,
+        .priority = 2,
+        .target = MOVE_TARGET_SELECTED,
+        .split = SPLIT_PHYSICAL,
+        .makesContact = TRUE,
+    },
+
     [MOVE_DREDGE] =
     {
         .effect = EFFECT_DREDGE,

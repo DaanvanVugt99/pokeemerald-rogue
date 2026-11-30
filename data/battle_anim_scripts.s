@@ -896,6 +896,7 @@ gBattleAnims_Moves::
 	.4byte Move_FOLD_SPACE
 	.4byte Move_SHORTCHANGE
 	.4byte Move_DREDGE
+	.4byte Move_JETSTREAM                     @ MOVE_MACH_WING
 @@@@ Z MOVES
 	.4byte Move_BREAKNECK_BLITZ
 	.4byte Move_ALL_OUT_PUMMELING

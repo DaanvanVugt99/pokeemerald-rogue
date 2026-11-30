@@ -1530,6 +1530,7 @@
             "ABILITY_UNAWARE"
           ],
           "level_moves": {
+            "MOVE_MACH_WING": 54,
             "MOVE_SWIFT": 22
           },
           "stat_delta": [
@@ -3602,6 +3603,7 @@
           ]
         },
         "SPECIES_SWELLOW": {
+          "level_moves": {"MOVE_MACH_WING": 51},
           "stat_delta": [
             0,
             0,

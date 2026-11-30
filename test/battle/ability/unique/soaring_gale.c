@@ -30,20 +30,23 @@ SINGLE_BATTLE_TEST("Soaring Gale boosts wind move damage by 1.3x", s16 damage)
 
 SINGLE_BATTLE_TEST("Soaring Gale boosts wing move damage by 1.3x", s16 damage)
 {
-    u16 uniqueAbility;
+    u16 uniqueAbility, move;
 
-    PARAMETRIZE { uniqueAbility = ABILITY_NONE; }
-    PARAMETRIZE { uniqueAbility = ABILITY_SOARING_GALE; }
+    PARAMETRIZE { move = MOVE_WING_ATTACK; uniqueAbility = ABILITY_NONE; }
+    PARAMETRIZE { move = MOVE_WING_ATTACK; uniqueAbility = ABILITY_SOARING_GALE; }
+    PARAMETRIZE { move = MOVE_MACH_WING; uniqueAbility = ABILITY_NONE; }
+    PARAMETRIZE { move = MOVE_MACH_WING; uniqueAbility = ABILITY_SOARING_GALE; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_SHADOW_TAG); UniqueAbility(uniqueAbility); Moves(MOVE_WING_ATTACK); }
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ABILITY_SHADOW_TAG); UniqueAbility(uniqueAbility); Moves(move); }
         OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SHADOW_TAG); }
     } WHEN {
-        TURN { MOVE(player, MOVE_WING_ATTACK); }
+        TURN { MOVE(player, move); }
     } SCENE {
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
         EXPECT_MUL_EQ(results[0].damage, UQ_4_12(1.3), results[1].damage);
+        EXPECT_MUL_EQ(results[2].damage, UQ_4_12(1.3), results[3].damage);
     }
 }
 

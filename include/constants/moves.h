@@ -933,7 +933,9 @@
 
 #define MOVE_DREDGE 868
 
-#define MOVES_COUNT_GEN9 869
+#define MOVE_MACH_WING 869
+
+#define MOVES_COUNT_GEN9 870
 
 #define MOVES_COUNT         MOVES_COUNT_GEN9
 

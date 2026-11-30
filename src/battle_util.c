@@ -26713,6 +26713,7 @@ static bool32 IsWingMove(u32 move)
     case MOVE_STEEL_WING:
     case MOVE_OBLIVION_WING:
     case MOVE_DUAL_WINGBEAT:
+    case MOVE_MACH_WING:
     case MOVE_ESPER_WING:
         return TRUE;
     default:

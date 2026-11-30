@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Added Mach Wing, a 60-power physical Flying contact move with +2 priority. It counts as a wing move. Swellow learns it at level 51 and Unfezant at 54.
+
 - Added Dredge, a 45-power physical Ground attack that builds one Stockpile count on hit. Garbodor learns it at level 36 and Cradily at 46.
 
 - Added Shortchange, a 55-power physical Dark attack that exchanges held items after hitting. Ambipom learns it at level 41, Gliscor at 48, and Greedent at 58.
