@@ -652,7 +652,7 @@ TEST("Route event fallback registry is deterministic and RNG neutral")
     u16 originalTeamNum = gRogueRun.teamEncounterNum;
     u16 originalTempCurse = gRogueRun.temporaryDarkDealCurseItem;
     u16 originalDifficulty = Rogue_GetCurrentDifficulty();
-    u8 originalDexVariant = RoguePokedex_GetDexVariant();
+    u8 originalDexVariant = gRogueSaveBlock->activeAdventureConfig.pokedexVariant;
     u16 originalState = VarGet(VAR_ROGUE_ROUTE_EVENT_STATE);
     u16 originalHistory = VarGet(VAR_ROGUE_ROUTE_EVENT_HISTORY);
     u16 originalHistory2 = VarGet(VAR_ROGUE_ROUTE_EVENT_HISTORY_2);
@@ -691,7 +691,8 @@ TEST("Route event fallback registry is deterministic and RNG neutral")
     gRogueRun.wildEncounters.species[0] = SPECIES_MIGHTYENA;
     gRogueRun.routeSceneRoomId = 1;
     Rogue_SetCurrentDifficulty(2);
-    RoguePokedex_SetDexVariant(POKEDEX_VARIANT_NATIONAL_MAX);
+    gRogueSaveBlock->activeAdventureConfig.pokedexVariant = POKEDEX_VARIANT_NATIONAL_MAX;
+    RogueMonQuery_InvalidateSpeciesActiveCache();
     baseRun = gRogueRun;
 
     for(seed = 1; seed <= 96; ++seed)
@@ -815,6 +816,15 @@ TEST("Route event fallback registry is deterministic and RNG neutral")
                 EXPECT_NE(request.rewardItem, ITEM_NONE);
                 EXPECT_NE(request.trainerNum, SPECIES_NONE);
             }
+            else if(request.recipeId == ROGUE_ROUTE_SCENE_RECIPE_ON_THE_TRAIL)
+            {
+                EXPECT_EQ((u8)request.source, ROGUE_ROUTE_SCENE_SOURCE_ONE_OFF);
+                EXPECT_EQ(request.primaryGraphicsId, OBJ_EVENT_GFX_HIKER);
+                EXPECT_EQ(request.secondaryGraphicsId, OBJ_EVENT_GFX_ROUTE_PROP_DIG_MOUND);
+                EXPECT_NE(request.rewardItem, SPECIES_NONE);
+                EXPECT(RoguePokedex_IsBaseSpeciesEnabled(request.rewardItem));
+                EXPECT(!RoguePokedex_IsSpeciesLegendary(request.rewardItem));
+            }
             else if(request.recipeId == ROGUE_ROUTE_SCENE_RECIPE_TIDE_SALVAGE)
             {
                 EXPECT_EQ((u8)request.source, ROGUE_ROUTE_SCENE_SOURCE_ONE_OFF);
@@ -854,7 +864,8 @@ TEST("Route event fallback registry is deterministic and RNG neutral")
     gRogueRun.teamEncounterNum = originalTeamNum;
     gRogueRun.temporaryDarkDealCurseItem = originalTempCurse;
     Rogue_SetCurrentDifficulty(originalDifficulty);
-    RoguePokedex_SetDexVariant(originalDexVariant);
+    gRogueSaveBlock->activeAdventureConfig.pokedexVariant = originalDexVariant;
+    RogueMonQuery_InvalidateSpeciesActiveCache();
     gRogueRun.routeSceneRoomId = originalSceneRoomId;
     VarSet(VAR_ROGUE_ROUTE_EVENT_STATE, originalState);
     VarSet(VAR_ROGUE_ROUTE_EVENT_HISTORY, originalHistory);
@@ -4080,7 +4091,7 @@ TEST("Bloodmoon Trail advances after both tracks and reserves only an accepted c
     u16 originalState = VarGet(VAR_ROGUE_ROUTE_EVENT_STATE);
     u16 originalHistory = VarGet(VAR_ROGUE_ROUTE_EVENT_HISTORY);
     u16 originalHistory2 = VarGet(VAR_ROGUE_ROUTE_EVENT_HISTORY_2);
-    u8 originalDex = RoguePokedex_GetDexVariant();
+    u8 originalDex = gRogueSaveBlock->activeAdventureConfig.pokedexVariant;
     u8 questId;
     u8 i;
     u8 reservedCount = 0;
@@ -4099,7 +4110,8 @@ TEST("Bloodmoon Trail advances after both tracks and reserves only an accepted c
     VarSet(VAR_ROGUE_ROUTE_EVENT_HISTORY_2, 0);
     FlagSet(FLAG_ROGUE_RUN_ACTIVE);
     FlagClear(FLAG_ROGUE_BLOODMOON_SECURED);
-    RoguePokedex_SetDexVariant(POKEDEX_VARIANT_DEFAULT);
+    gRogueSaveBlock->activeAdventureConfig.pokedexVariant = POKEDEX_VARIANT_DEFAULT;
+    RogueMonQuery_InvalidateSpeciesActiveCache();
     Rogue_SetCurrentDifficulty(6);
     EXPECT_EQ(RoguePokedex_GetDexVariant(), POKEDEX_VARIANT_DEFAULT);
 
@@ -4172,7 +4184,8 @@ TEST("Bloodmoon Trail advances after both tracks and reserves only an accepted c
     memcpy(gRogueSaveBlock->safariMons, backup->safari, sizeof(backup->safari));
     RestoreFlag(FLAG_ROGUE_BLOODMOON_SECURED, originalSecured);
     RestoreFlag(FLAG_ROGUE_RUN_ACTIVE, originalRunActive);
-    RoguePokedex_SetDexVariant(originalDex);
+    gRogueSaveBlock->activeAdventureConfig.pokedexVariant = originalDex;
+    RogueMonQuery_InvalidateSpeciesActiveCache();
     VarSet(VAR_ROGUE_ROUTE_EVENT_STATE, originalState);
     VarSet(VAR_ROGUE_ROUTE_EVENT_HISTORY, originalHistory);
     VarSet(VAR_ROGUE_ROUTE_EVENT_HISTORY_2, originalHistory2);
