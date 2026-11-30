@@ -14839,6 +14839,18 @@ const struct BattleMove gBattleMoves[MOVES_COUNT_DYNAMAX] =
         .slicingMove = TRUE,
     },
 
+    [MOVE_SHORTCHANGE] =
+    {
+        .effect = EFFECT_SHORTCHANGE,
+        .type = TYPE_DARK,
+        .power = 55,
+        .accuracy = 100,
+        .pp = 15,
+        .target = MOVE_TARGET_SELECTED,
+        .split = SPLIT_PHYSICAL,
+        .makesContact = TRUE,
+    },
+
     [MOVE_FOLD_SPACE] =
     {
         .effect = EFFECT_TRICK_ROOM,

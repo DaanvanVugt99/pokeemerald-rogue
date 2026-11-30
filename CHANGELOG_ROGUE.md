@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Added Shortchange, a 55-power physical Dark attack that exchanges held items after hitting. Ambipom learns it at level 41, Gliscor at 48, and Greedent at 58.
+
 - Added Fold Space, a Psychic status move that toggles Trick Room and switches the user out. The departing Pokémon uses Teleport’s exit animation. Its three turns include setup. Claydol learns it at 46, Chimecho at 52, and Oranguru at 55.
 
 - Added Pressure Wash, a 100-power special Water attack that clears entry hazards on the target's side. Clawitzer learns it at level 46, Blastoise at 52, and Octillery at 62. Octillery now learns Snipe Shot at 39.

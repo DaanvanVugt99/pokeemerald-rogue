@@ -453,6 +453,8 @@
 
 #define EFFECT_PRESSURE_WASH                447
 
-#define NUM_BATTLE_MOVE_EFFECTS             448
+#define EFFECT_SHORTCHANGE                  448
+
+#define NUM_BATTLE_MOVE_EFFECTS             449
 
 #endif  // GUARD_CONSTANTS_BATTLE_MOVE_EFFECTS_H

@@ -8196,6 +8196,7 @@ static void Cmd_moveend(void)
                 }
             }
             if (!effect
+             && gCurrentMove != MOVE_SHORTCHANGE
              && HasBattlerAbility(gBattlerAttacker, ABILITY_SLEIGHT_OF_HAND)
              && IsBattlerAlive(gBattlerAttacker)
              && IsBattlerAlive(gBattlerTarget)
@@ -19200,14 +19201,23 @@ static void Cmd_tryswapitems(void)
 {
     CMD_ARGS(const u8 *failInstr);
 
-    if (!CanBattlersSwapItems(gBattlerAttacker, gBattlerTarget))
+    if ((gCurrentMove == MOVE_SHORTCHANGE && !TARGET_TURN_DAMAGED)
+     || !CanBattlersSwapItems(gBattlerAttacker, gBattlerTarget))
     {
         gBattlescriptCurrInstr = cmd->failInstr;
     }
     // check if ability prevents swapping
     else if (HasBattlerAbility(gBattlerTarget, ABILITY_STICKY_HOLD))
     {
-        gBattlescriptCurrInstr = BattleScript_StickyHoldActivates;
+        if (gCurrentMove == MOVE_SHORTCHANGE)
+        {
+            BattleScriptPush(cmd->failInstr);
+            gBattlescriptCurrInstr = BattleScript_StickyHoldActivatesRet;
+        }
+        else
+        {
+            gBattlescriptCurrInstr = BattleScript_StickyHoldActivates;
+        }
         SetBattlerTriggeredAbility(gBattlerTarget, ABILITY_STICKY_HOLD);
         RecordAbilityBattle(gBattlerTarget, ABILITY_STICKY_HOLD);
     }
@@ -19215,6 +19225,12 @@ static void Cmd_tryswapitems(void)
     else
     {
         SwapBattlerItems(gBattlerAttacker, gBattlerTarget);
+        if (gCurrentMove == MOVE_SHORTCHANGE)
+        {
+            // Contact abilities can call another move before MOVEEND_CHANGED_ITEMS.
+            gBattleMons[gBattlerAttacker].item = gBattleStruct->changedItems[gBattlerAttacker];
+            gBattleStruct->changedItems[gBattlerAttacker] = ITEM_NONE;
+        }
         gBattlescriptCurrInstr = cmd->nextInstr;
     }
 }

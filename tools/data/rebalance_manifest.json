@@ -156,6 +156,13 @@
   ],
   "batches": [
     {
+      "id": "shortchange",
+      "decisions": {},
+      "species": {
+        "SPECIES_GLISCOR": {"level_moves": {"MOVE_SHORTCHANGE": 48}}
+      }
+    },
+    {
       "id": "fold-space",
       "decisions": {},
       "species": {
@@ -2131,6 +2138,7 @@
         },
         "SPECIES_GREEDENT": {
           "level_moves": {
+            "MOVE_SHORTCHANGE": 58,
             "MOVE_RECYCLE": 62
           }
         },
@@ -5143,6 +5151,7 @@
         },
         "SPECIES_AMBIPOM": {
           "level_moves": {
+            "MOVE_SHORTCHANGE": 41,
             "MOVE_QUICK_ATTACK": 1,
             "MOVE_DUAL_CHOP": 1,
             "MOVE_ARM_THRUST": 46

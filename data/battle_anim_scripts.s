@@ -894,6 +894,7 @@ gBattleAnims_Moves::
 	.4byte Move_FLAME_RELAY
 	.4byte Move_PRESSURE_WASH
 	.4byte Move_FOLD_SPACE
+	.4byte Move_SHORTCHANGE
 @@@@ Z MOVES
 	.4byte Move_BREAKNECK_BLITZ
 	.4byte Move_ALL_OUT_PUMMELING
@@ -20099,6 +20100,25 @@ RockSlideRocks:
 	playsewithpan SE_M_ROCK_THROW, SOUND_PAN_TARGET
 	delay 2
 	return
+
+Move_SHORTCHANGE:
+	loadspritegfx ANIM_TAG_IMPACT
+	loadspritegfx ANIM_TAG_COIN
+	monbg ANIM_TARGET
+	setalpha 12, 8
+	playsewithpan SE_M_DOUBLE_TEAM, SOUND_PAN_ATTACKER
+	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 6, 4
+	delay 6
+	playsewithpan SE_M_VITAL_THROW, SOUND_PAN_TARGET
+	createsprite gBasicHitSplatSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, ANIM_TARGET, 2
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 6, 1
+	delay 4
+	playsewithpan SE_M_PAY_DAY, SOUND_PAN_TARGET
+	createsprite gFallingCoinSpriteTemplate, ANIM_ATTACKER, 2
+	waitforvisualfinish
+	clearmonbg ANIM_TARGET
+	blendoff
+	end
 
 Move_THIEF:
 	loadspritegfx ANIM_TAG_IMPACT

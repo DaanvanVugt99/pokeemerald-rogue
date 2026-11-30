@@ -122767,6 +122767,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_AMBIPOM[] =
 	{ .move=MOVE_DOUBLE_HIT, .level=32 },
 	{ .move=MOVE_FLING, .level=36 },
 	{ .move=MOVE_NASTY_PLOT, .level=39 },
+	{ .move=MOVE_SHORTCHANGE, .level=41 },
 	{ .move=MOVE_LAST_RESORT, .level=43 },
 	{ .move=MOVE_ARM_THRUST, .level=46 },
 	{ .move=MOVE_NONE, .level=0 },
@@ -139182,6 +139183,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_GLISCOR[] =
 	{ .move=MOVE_SCREECH, .level=35 },
 	{ .move=MOVE_X_SCISSOR, .level=40 },
 	{ .move=MOVE_CRABHAMMER, .level=45 },
+	{ .move=MOVE_SHORTCHANGE, .level=48 },
 	{ .move=MOVE_SWORDS_DANCE, .level=50 },
 	{ .move=MOVE_NONE, .level=0 },
 };
@@ -244418,6 +244420,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_GREEDENT[] =
 	{ .move=MOVE_BULLET_SEED, .level=41 },
 	{ .move=MOVE_SUPER_FANG, .level=48 },
 	{ .move=MOVE_BELCH, .level=55 },
+	{ .move=MOVE_SHORTCHANGE, .level=58 },
 	{ .move=MOVE_RECYCLE, .level=62 },
 	{ .move=MOVE_NONE, .level=0 },
 };
@@ -314249,15 +314252,15 @@ static const u8 sMoveAdditions_SPECIES_GASTRODON[] = {
 };
 static const u8 sMoveAdditions_SPECIES_AMBIPOM[] = {
 	0x30,
+	0x80,
+	0x02,
 	0x00,
-	0x01,
 	0x00,
+	0x04,
+	0x60,
+	0x11,
 	0x00,
 	0x02,
-	0xB0,
-	0x08,
-	0x00,
-	0x01,
 	0x00,
 };
 static const u8 sMoveAdditions_SPECIES_DRIFLOON[] = {
@@ -314789,13 +314792,13 @@ static const u8 sMoveAdditions_SPECIES_GLACEON[] = {
 };
 static const u8 sMoveAdditions_SPECIES_GLISCOR[] = {
 	0x00,
+	0x80,
 	0x00,
-	0x00,
-	0x08,
-	0x01,
-	0x05,
+	0x10,
+	0x02,
+	0x0A,
+	0x80,
 	0x40,
-	0x20,
 	0x00,
 	0x00,
 	0x00,
@@ -318253,10 +318256,10 @@ static const u8 sMoveAdditions_SPECIES_SKWOVET[] = {
 static const u8 sMoveAdditions_SPECIES_GREEDENT[] = {
 	0x00,
 	0x88,
-	0x02,
+	0x05,
 	0x00,
-	0x04,
-	0x04,
+	0x08,
+	0x08,
 	0x00,
 	0x00,
 };

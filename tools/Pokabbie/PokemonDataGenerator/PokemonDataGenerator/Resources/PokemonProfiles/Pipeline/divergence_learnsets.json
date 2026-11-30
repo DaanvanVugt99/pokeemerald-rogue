@@ -6664,6 +6664,24 @@
       "level": 39
     },
     {
+      "id": "level-ambipom-shortchange",
+      "species": "SPECIES_AMBIPOM",
+      "move": "MOVE_SHORTCHANGE",
+      "level": 41
+    },
+    {
+      "id": "level-gliscor-shortchange",
+      "species": "SPECIES_GLISCOR",
+      "move": "MOVE_SHORTCHANGE",
+      "level": 48
+    },
+    {
+      "id": "level-greedent-shortchange",
+      "species": "SPECIES_GREEDENT",
+      "move": "MOVE_SHORTCHANGE",
+      "level": 58
+    },
+    {
       "id": "level-claydol-fold-space",
       "species": "SPECIES_CLAYDOL",
       "move": "MOVE_FOLD_SPACE",

@@ -470,6 +470,18 @@ gBattleScriptsForMoveEffects::
 	.4byte BattleScript_EffectPsychicNoiseHit         @ EFFECT_PSYCHIC_NOISE
 	.4byte BattleScript_EffectHit                     @ EFFECT_DRAGON_DARTS
 	.4byte BattleScript_EffectPressureWash            @ EFFECT_PRESSURE_WASH
+	.4byte BattleScript_EffectShortchange             @ EFFECT_SHORTCHANGE
+
+BattleScript_EffectShortchange:
+	attackcanceler
+	jumpifsubstituteblocks BattleScript_HitFromAccCheck
+	call BattleScript_HitNoEffectFromAccCheck_Ret
+	jumpifmovehadnoeffect BattleScript_MoveEnd
+	checkparentalbondcounter PARENTAL_BOND_1ST_HIT, BattleScript_TryFaintMon
+	tryswapitems BattleScript_TryFaintMon
+	waitstate
+	call BattleScript_ShowItemSwap
+	goto BattleScript_TryFaintMon
 
 BattleScript_EffectGlaiveRush::
 	call BattleScript_EffectHit_Ret
@@ -3780,6 +3792,7 @@ BattleScript_EffectHit_Ret::
 
 BattleScript_EffectHitNoEffect_Ret::
 	attackcanceler
+BattleScript_HitNoEffectFromAccCheck_Ret:
 	accuracycheck BattleScript_PrintMoveMissed, ACC_CURR_MOVE
 	attackstring
 	ppreduce
@@ -6874,11 +6887,7 @@ BattleScript_EffectTrick::
 	waitstate
 	attackanimation
 	waitanimation
-	printstring STRINGID_PKMNSWITCHEDITEMS
-	waitmessage B_WAIT_TIME_LONG
-	printfromtable gItemSwapStringIds
-	waitmessage B_WAIT_TIME_LONG
-	call BattleScript_ScrapJobActivates
+	call BattleScript_ShowItemSwap
 	goto BattleScript_MoveEnd
 
 BattleScript_EffectRolePlay::
@@ -14513,6 +14522,7 @@ BattleScript_PickpocketPrevented:
 BattleScript_SleightOfHandActivates::
 	call BattleScript_AbilityPopUp
 	tryswapitems BattleScript_SleightOfHandReturn
+BattleScript_ShowItemSwap:
 	printstring STRINGID_PKMNSWITCHEDITEMS
 	waitmessage B_WAIT_TIME_LONG
 	printfromtable gItemSwapStringIds
