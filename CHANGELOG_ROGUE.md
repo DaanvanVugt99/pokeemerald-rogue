@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Gave Bloodmoon Ursaluna the unique Ability Totality, which makes Blood Moon Dark-type during Eclipse.
+
 - Restored the original Stealth Rock shading, Reflect highlights, and Tailwind animation in the battle overlay.
 
 - Restored bright green Acid Rain particles in the battle weather overlay.

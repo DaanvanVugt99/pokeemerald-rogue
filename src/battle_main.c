@@ -6640,7 +6640,11 @@ void SetTypeBeforeUsingMove(u32 move, u32 battlerAtk)
 
     attackerAbility = GetBattlerAbility(battlerAtk);
     u32 pairedType = GetBattlerCrossTrainingType(battlerAtk, move);
-    if (pairedType != NUMBER_OF_MON_TYPES)
+    if (move == MOVE_BLOOD_MOON
+     && HasBattlerAbility(battlerAtk, ABILITY_TOTALITY)
+     && IsBattlerWeatherAffected(battlerAtk, B_WEATHER_ECLIPSE))
+        gBattleStruct->dynamicMoveType = TYPE_DARK | F_DYNAMIC_TYPE_SET;
+    else if (pairedType != NUMBER_OF_MON_TYPES)
         gBattleStruct->dynamicMoveType = pairedType | F_DYNAMIC_TYPE_SET;
     else if (gBattleMoves[move].type == TYPE_NORMAL
              && MoveCanReceiveNormalTypeAbilityOverride(move)
