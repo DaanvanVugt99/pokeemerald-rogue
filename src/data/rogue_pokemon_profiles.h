@@ -179148,6 +179148,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_LITWICK[] =
 	{ .move=MOVE_CONFUSE_RAY, .level=12 },
 	{ .move=MOVE_HEX, .level=16 },
 	{ .move=MOVE_WILL_O_WISP, .level=20 },
+	{ .move=MOVE_OMINOUS_WIND, .level=22 },
 	{ .move=MOVE_FIRE_SPIN, .level=24 },
 	{ .move=MOVE_NIGHT_SHADE, .level=28 },
 	{ .move=MOVE_CURSE, .level=32 },
@@ -179293,6 +179294,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_LAMPENT[] =
 	{ .move=MOVE_CONFUSE_RAY, .level=12 },
 	{ .move=MOVE_HEX, .level=16 },
 	{ .move=MOVE_WILL_O_WISP, .level=20 },
+	{ .move=MOVE_OMINOUS_WIND, .level=22 },
 	{ .move=MOVE_FIRE_SPIN, .level=24 },
 	{ .move=MOVE_NIGHT_SHADE, .level=28 },
 	{ .move=MOVE_CURSE, .level=32 },
@@ -179402,6 +179404,7 @@ static struct RoguePokemonCompetitiveSet const sCompetitiveSets_SPECIES_LAMPENT[
 
 static struct LevelUpMove const sLevelUpMoves_SPECIES_CHANDELURE[] =
 {
+	{ .move=MOVE_INFERNAL_PARADE, .level=0 },
 	{ .move=MOVE_EMBER, .level=1 },
 	{ .move=MOVE_FIRE_SPIN, .level=1 },
 	{ .move=MOVE_NIGHT_SHADE, .level=1 },
@@ -179418,6 +179421,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_CHANDELURE[] =
 	{ .move=MOVE_OVERHEAT, .level=1 },
 	{ .move=MOVE_HEX, .level=1 },
 	{ .move=MOVE_INFERNO, .level=1 },
+	{ .move=MOVE_OMINOUS_WIND, .level=1 },
 	{ .move=MOVE_ECLIPSE, .level=1 },
 	{ .move=MOVE_EERIE_SPELL, .level=1 },
 	{ .move=MOVE_NONE, .level=0 },
@@ -316100,34 +316104,34 @@ static const u8 sMoveAdditions_SPECIES_BEHEEYEM[] = {
 	0x00,
 };
 static const u8 sMoveAdditions_SPECIES_LITWICK[] = {
-	0x00,
-	0x00,
-	0x03,
-	0x06,
-	0x40,
-	0x05,
-	0x00,
-	0x00,
-	0x00,
-};
-static const u8 sMoveAdditions_SPECIES_LAMPENT[] = {
-	0x00,
 	0x80,
-	0x01,
+	0x00,
 	0x06,
-	0x40,
+	0x0C,
+	0x80,
 	0x0A,
 	0x00,
 	0x00,
 	0x00,
 };
-static const u8 sMoveAdditions_SPECIES_CHANDELURE[] = {
-	0x00,
+static const u8 sMoveAdditions_SPECIES_LAMPENT[] = {
+	0x80,
 	0x00,
 	0x03,
-	0x06,
+	0x0C,
 	0x80,
-	0x28,
+	0x14,
+	0x00,
+	0x00,
+	0x00,
+};
+static const u8 sMoveAdditions_SPECIES_CHANDELURE[] = {
+	0x01,
+	0x00,
+	0x0E,
+	0x18,
+	0x00,
+	0xA2,
 	0x00,
 	0x00,
 	0x00,

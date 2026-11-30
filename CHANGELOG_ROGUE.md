@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Pyromancy doubles move secondary-effect chances and restores HP equal to the burn damage foes take each turn. Litwick and Lampent learn Ominous Wind at level 22. Chandelure can relearn it and learns Infernal Parade on evolution.
+
 - Developer Geef welcomes the Champion, runs the settings lab, and joins Pokabbie in the Rogue rival pool with a preference for the Litwick family.
 
 - The Skills tab now shows nature-raised stats in red and nature-lowered stats in blue.

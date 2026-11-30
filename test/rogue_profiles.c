@@ -448,6 +448,39 @@ static bool8 HasMarkedPokedexMove(u16 species, u16 move, bool8 tutor)
     return FALSE;
 }
 
+TEST("Pyromancy line learns Ominous Wind and gains Infernal Parade on Dusk Stone evolution")
+{
+    struct Pokemon mon;
+    u16 species, reminderMoves[255], i;
+    u8 count;
+    bool32 foundWind = FALSE, foundParade = FALSE;
+    u16 emptyMove = MOVE_NONE;
+
+    for (species = SPECIES_LITWICK; species <= SPECIES_LAMPENT; ++species)
+    {
+        CreateMon(&mon, species, 22, 0, TRUE, 0, OT_ID_PRESET, 0);
+        SetMonData(&mon, MON_DATA_MOVE1, &emptyMove);
+        EXPECT_EQ(MonTryLearningNewMove(&mon, TRUE), MOVE_OMINOUS_WIND);
+    }
+
+    CreateMon(&mon, SPECIES_LAMPENT, 45, 0, TRUE, 0, OT_ID_PRESET, 0);
+    species = GetEvolutionTargetSpecies(&mon, EVO_MODE_ITEM_USE, ITEM_DUSK_STONE, NULL);
+    EXPECT_EQ(species, SPECIES_CHANDELURE);
+    SetMonData(&mon, MON_DATA_SPECIES, &species);
+    SetMonData(&mon, MON_DATA_MOVE1, &emptyMove);
+    EXPECT_EQ(MonTryLearningNewMoveEvolution(&mon, TRUE), MOVE_INFERNAL_PARADE);
+    EXPECT_EQ(MonTryLearningNewMoveEvolution(&mon, FALSE), MOVE_NONE);
+
+    SetMonData(&mon, MON_DATA_MOVE1, &emptyMove);
+    count = GetMoveRelearnerMoves(&mon, reminderMoves);
+    for (i = 0; i < count; ++i)
+    {
+        foundWind |= reminderMoves[i] == MOVE_OMINOUS_WIND;
+        foundParade |= reminderMoves[i] == MOVE_INFERNAL_PARADE;
+    }
+    EXPECT(foundWind && foundParade);
+}
+
 TEST("Pokedex move markers identify added level access and tutors, not original moves")
 {
     EXPECT(HasMarkedPokedexMove(SPECIES_PONYTA, MOVE_FLAME_RELAY, FALSE));

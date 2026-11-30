@@ -3396,6 +3396,7 @@ u8 DoBattlerEndTurnEffects(void)
                     if (gBattleMoveDamage == 0)
                         gBattleMoveDamage = 1;
                     HandleAlphaMonStatusEndure(battler);
+                    gBattleScripting.savedDmg = gBattleMons[battler].hp;
                     BattleScriptExecute(BattleScript_BurnTurnDmg);
                     effect++;
                 }
@@ -29864,12 +29865,10 @@ bool32 AreBattlersOfSameGender(u32 battler1, u32 battler2)
 u32 CalcSecondaryEffectChance(u32 battler, u8 baseEffectChance, u16 moveEffect)
 {
     u32 secondaryEffectChance = baseEffectChance;
-    bool8 hasSereneGrace = (GetBattlerAbility(battler) == ABILITY_SERENE_GRACE);
-    bool8 hasPyromancy = HasBattlerAbility(battler, ABILITY_PYROMANCY);
+    bool8 doublesMoveEffects = GetBattlerAbility(battler) == ABILITY_SERENE_GRACE || HasBattlerAbility(battler, ABILITY_PYROMANCY);
     bool8 hasRainbow = (gSideStatuses[GetBattlerSide(battler)] & SIDE_STATUS_RAINBOW) != 0;
-    u8 moveType = TYPE_MYSTERY;
 
-    if (hasRainbow && hasSereneGrace && moveEffect == EFFECT_FLINCH_HIT)
+    if (hasRainbow && doublesMoveEffects && moveEffect == EFFECT_FLINCH_HIT)
     {
         u32 chance = (u32)secondaryEffectChance * 2;
         if (GetBattlerHoldEffect(battler, TRUE) == HOLD_EFFECT_PIXIE_DUST)
@@ -29877,16 +29876,10 @@ u32 CalcSecondaryEffectChance(u32 battler, u8 baseEffectChance, u16 moveEffect)
         return min(chance, 100);
     }
 
-    if (hasSereneGrace)
+    if (doublesMoveEffects)
         secondaryEffectChance *= 2;
     if (hasRainbow && moveEffect != EFFECT_SECRET_POWER)
         secondaryEffectChance *= 2;
-    if (hasPyromancy && moveEffect == EFFECT_BURN_HIT)
-    {
-        GET_MOVE_TYPE(gCurrentMove, moveType);
-        if (moveType == TYPE_FIRE)
-            secondaryEffectChance = min((u32)secondaryEffectChance * 5, 100);
-    }
 
     // Charm applies a multiplier to the chance i.e. 5% chance X 1.75
     {

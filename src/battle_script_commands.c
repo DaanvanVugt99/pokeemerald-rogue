@@ -12705,6 +12705,23 @@ static void Cmd_various(void)
         }
         return;
     }
+    case VARIOUS_TRY_PYROMANCY_HEAL:
+    {
+        VARIOUS_ARGS(u8 flank, const u8 *failInstr);
+        u32 holder = GetBattlerAtPosition(BATTLE_OPPOSITE(GetBattlerPosition(battler)) ^ cmd->flank);
+        s32 hpLost = gBattleScripting.savedDmg - gBattleMons[battler].hp;
+        if (holder >= gBattlersCount || !IsBattlerAlive(holder) || hpLost <= 0
+         || BATTLER_MAX_HP(holder) || !HasBattlerAbility(holder, ABILITY_PYROMANCY)
+         || IsBattlerHealBlocked(holder))
+        {
+            gBattlescriptCurrInstr = cmd->failInstr;
+            return;
+        }
+        SetBattlerTriggeredAbility(holder, ABILITY_PYROMANCY);
+        gBattleMoveDamage = -hpLost;
+        gBattlescriptCurrInstr = cmd->nextInstr;
+        return;
+    }
     case VARIOUS_TRY_SHELTER_HEAL:
     {
         VARIOUS_ARGS(const u8 *failInstr);

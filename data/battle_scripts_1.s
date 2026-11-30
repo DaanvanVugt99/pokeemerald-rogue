@@ -9525,6 +9525,7 @@ BattleScript_DoTurnDmg:
 	orword gHitMarker, HITMARKER_IGNORE_SUBSTITUTE | HITMARKER_PASSIVE_DAMAGE
 	healthbarupdate BS_ATTACKER
 	datahpupdate BS_ATTACKER
+BattleScript_DoTurnDmgFaint:
 	tryfaintmon BS_ATTACKER
 	checkteamslost BattleScript_DoTurnDmgEnd
 BattleScript_DoTurnDmgEnd:
@@ -9593,7 +9594,28 @@ BattleScript_TragicBeautyParalyzesSelfEnd3::
 BattleScript_BurnTurnDmg::
 	printstring STRINGID_PKMNHURTBYBURN
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_DoStatusTurnDmg
+	statusanimation BS_ATTACKER
+	orword gHitMarker, HITMARKER_IGNORE_SUBSTITUTE | HITMARKER_PASSIVE_DAMAGE
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER
+	various BS_ATTACKER, VARIOUS_TRY_PYROMANCY_HEAL
+	.byte 0
+	.4byte BattleScript_BurnTryOtherFoe
+	call BattleScript_PyromancyHeal
+BattleScript_BurnTryOtherFoe:
+	various BS_ATTACKER, VARIOUS_TRY_PYROMANCY_HEAL
+	.byte BIT_FLANK
+	.4byte BattleScript_DoTurnDmgFaint
+	call BattleScript_PyromancyHeal
+	goto BattleScript_DoTurnDmgFaint
+
+BattleScript_PyromancyHeal:
+	call BattleScript_AbilityPopUp
+	playanimation BS_ABILITY_BATTLER, B_ANIM_WISH_HEAL
+	orword gHitMarker, HITMARKER_IGNORE_SUBSTITUTE | HITMARKER_PASSIVE_DAMAGE
+	healthbarupdate BS_ABILITY_BATTLER
+	datahpupdate BS_ABILITY_BATTLER
+	return
 
 BattleScript_FrostbiteTurnDmg::
 	printstring STRINGID_PKMNHURTBYFROSTBITE

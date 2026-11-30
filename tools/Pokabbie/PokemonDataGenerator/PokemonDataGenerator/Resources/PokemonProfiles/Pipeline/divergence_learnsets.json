@@ -5116,6 +5116,18 @@
       "level": 57
     },
     {
+      "id": "pyromancy-chandelure-ominous_wind",
+      "species": "SPECIES_CHANDELURE",
+      "move": "MOVE_OMINOUS_WIND",
+      "level": 1
+    },
+    {
+      "id": "pyromancy-chandelure-infernal_parade",
+      "species": "SPECIES_CHANDELURE",
+      "move": "MOVE_INFERNAL_PARADE",
+      "level": 0
+    },
+    {
       "id": "retained-level-chandelure-eclipse",
       "species": "SPECIES_CHANDELURE",
       "move": "MOVE_ECLIPSE",
@@ -6118,6 +6130,12 @@
       "level": 66
     },
     {
+      "id": "pyromancy-lampent-ominous_wind",
+      "species": "SPECIES_LAMPENT",
+      "move": "MOVE_OMINOUS_WIND",
+      "level": 22
+    },
+    {
       "id": "retained-level-lampent-eclipse",
       "species": "SPECIES_LAMPENT",
       "move": "MOVE_ECLIPSE",
@@ -6194,6 +6212,12 @@
       "species": "SPECIES_LINOONE",
       "move": "MOVE_PLAIN_TERRAIN",
       "level": 32
+    },
+    {
+      "id": "pyromancy-litwick-ominous_wind",
+      "species": "SPECIES_LITWICK",
+      "move": "MOVE_OMINOUS_WIND",
+      "level": 22
     },
     {
       "id": "retained-level-litwick-eclipse",

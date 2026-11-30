@@ -271,6 +271,8 @@
 #define VARIOUS_TRY_ACTIVATE_ASHEN_CROWN              178
 #define VARIOUS_TRY_ACTIVATE_VICTORS_BAND             179
 
+#define VARIOUS_TRY_PYROMANCY_HEAL                   180
+
 // Argument labels for VARIOUS_PREPARE_RANDOM_MOVE_FROM_POOL
 #define RANDOM_MOVE_POOL_CHEMICAL        0
 #define RANDOM_MOVE_POOL_FEAR            1

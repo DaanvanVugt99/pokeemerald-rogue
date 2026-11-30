@@ -3225,7 +3225,7 @@ u32 ShouldTryToFlinch(u32 battlerAtk, u32 battlerDef, u32 atkAbility, u32 defAbi
     {
         return 0;
     }
-    else if ((atkAbility == ABILITY_SERENE_GRACE
+    else if ((atkAbility == ABILITY_SERENE_GRACE || AI_HasAbility(battlerAtk, ABILITY_PYROMANCY)
       || gBattleMons[battlerDef].status1 & STATUS1_PARALYSIS
       || gBattleMons[battlerDef].status2 & STATUS2_INFATUATION
       || gBattleMons[battlerDef].status2 & STATUS2_CONFUSION)
@@ -3999,7 +3999,7 @@ void IncreaseConfusionScore(u32 battlerAtk, u32 battlerDef, u32 move, s32 *score
     {
         if (gBattleMons[battlerDef].status1 & STATUS1_PARALYSIS
           || gBattleMons[battlerDef].status2 & STATUS2_INFATUATION
-          || (AI_DATA->abilities[battlerAtk] == ABILITY_SERENE_GRACE && HasMoveEffect(battlerAtk, EFFECT_FLINCH_HIT)))
+          || ((AI_DATA->abilities[battlerAtk] == ABILITY_SERENE_GRACE || AI_HasAbility(battlerAtk, ABILITY_PYROMANCY)) && HasMoveEffect(battlerAtk, EFFECT_FLINCH_HIT)))
             ADJUST_SCORE_PTR(3);
         else
             ADJUST_SCORE_PTR(2);
@@ -4079,7 +4079,7 @@ u32 AI_CalcSecondaryEffectChance(u32 battlerAtk, u32 battlerDef, u32 move, u32 s
     if (AI_BattlerBlocksAdditionalEffects(battlerDef, move))
         return 0;
 
-    if (AI_DATA->abilities[battlerAtk] == ABILITY_SERENE_GRACE)
+    if (AI_DATA->abilities[battlerAtk] == ABILITY_SERENE_GRACE || AI_HasAbility(battlerAtk, ABILITY_PYROMANCY))
         secondaryEffectChance *= 2;
 
     if (AI_DATA->holdEffects[battlerAtk] == HOLD_EFFECT_PIXIE_DUST)
