@@ -10415,7 +10415,7 @@ BattleScript_BearHugActivates::
 	seteffectsecondary
 	return
 
-BattleScript_BreachingShotActivates::
+BattleScript_AbilityHitSwitchTarget::
 	tryhitswitchtarget BattleScript_AbilityForcesSwitchEnd
 	goto BattleScript_AbilityForcesSwitch
 
@@ -12791,6 +12791,15 @@ BattleScript_AbilityTrapsTarget::
 	seteffectsecondary
 	printstring STRINGID_THUNDERCAGETRAPPED
 	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_HecklerTaunt::
+	waitstate
+	call BattleScript_AbilityPopUp
+	settaunt BattleScript_HecklerTauntEnd
+	printstring STRINGID_PKMNFELLFORTAUNT
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_HecklerTauntEnd:
 	return
 
 BattleScript_DistortionTauntActivates::

@@ -16437,24 +16437,36 @@ if (triggeringAbility != ABILITY_NONE)
 
         if (HasBattlerAbility(battler, ABILITY_HECKLER)
          && IsBattlerAlive(battler)
-         && (gBattleMoves[move].soundMove || IsMoveMakingContact(move, battler))
-         && DidMoveSucceedForMoveEndEffects(battler)
+         && IsBattlerAlive(gBattlerTarget)
+         && GetBattlerSide(battler) != GetBattlerSide(gBattlerTarget)
+         && !(gMoveResultFlags & MOVE_RESULT_NO_EFFECT)
          && !(gHitMarker & HITMARKER_UNABLE_TO_USE_MOVE)
          && !gProtectStructs[battler].confusionSelfDmg
-         && IsFinalMultiHitStrike()
-         && !gDisableStructs[battler].uniqueOncePerSwitchInUsed
-         && CanUseExtraMove(battler, gBattlerTarget))
+         && IsFinalMultiHitStrike())
         {
-            SetBattlerTriggeredAbility(battler, ABILITY_HECKLER);
-            gBattleStruct->atkCancellerTracker = 0;
-            gBattlerAttacker = gBattlerAbility = battler;
-            gCalledMove = MOVE_TAUNT;
-            gHitMarker &= ~HITMARKER_ATTACKSTRING_PRINTED;
-            gProtectStructs[battler].extraMoveUsed = TRUE;
-            gDisableStructs[battler].uniqueOncePerSwitchInUsed = TRUE;
-            BattleScriptPushCursor();
-            gBattlescriptCurrInstr = BattleScript_AbilityUsesCalledMove;
-            effect++;
+            const u8 *script = NULL;
+            if (gDisableStructs[gBattlerTarget].tauntTimer != 0)
+            {
+                if (TARGET_TURN_DAMAGED && IsMoveMakingContact(move, battler)
+                 && CanBattlerSwitch(gBattlerTarget))
+                    script = BattleScript_AbilityHitSwitchTarget;
+            }
+            else if (gBattleMoves[move].soundMove
+                  && !(gBattleMoves[move].target & (MOVE_TARGET_USER | MOVE_TARGET_ALLY | MOVE_TARGET_OPPONENTS_FIELD))
+                  && gBattleMoves[move].effect != EFFECT_ROAR
+                  && !HasBattlerAbility(gBattlerTarget, ABILITY_OBLIVIOUS)
+                  && !IsAbilityOnSide(gBattlerTarget, ABILITY_AROMA_VEIL))
+            {
+                script = BattleScript_HecklerTaunt;
+            }
+
+            if (script != NULL)
+            {
+                SetBattlerTriggeredAbility(battler, ABILITY_HECKLER);
+                BattleScriptPushCursor();
+                gBattlescriptCurrInstr = script;
+                effect++;
+            }
         }
 
         if (HasBattlerAbility(battler, ABILITY_BAD_MOUTH)
@@ -19257,7 +19269,7 @@ if (triggeringAbility != ABILITY_NONE)
             SetBattlerTriggeredAbility(battler, ABILITY_BREACHING_SHOT);
             gDisableStructs[battler].uniqueOncePerSwitchInUsed = TRUE;
             BattleScriptPushCursor();
-            gBattlescriptCurrInstr = BattleScript_BreachingShotActivates;
+            gBattlescriptCurrInstr = BattleScript_AbilityHitSwitchTarget;
             effect++;
         }
 
