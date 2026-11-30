@@ -2402,6 +2402,12 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
         case MON_DATA_GENDER_FLAG:
             retVal = substruct3->genderFlag;
             break;
+        case MON_DATA_UNIQUE_MOVE_1:
+            retVal = substruct0->uniqueMove1;
+            break;
+        case MON_DATA_UNIQUE_MOVE_2:
+            retVal = substruct0->uniqueMove2;
+            break;
         case MON_DATA_TUTOR_MOVE_LVL:
             retVal = substruct3->tutorMoveLvl;
             break;
@@ -2868,6 +2874,12 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
             break;
     case MON_DATA_GENDER_FLAG:
             SET8(substruct3->genderFlag);
+            break;
+        case MON_DATA_UNIQUE_MOVE_1:
+            SET16(substruct0->uniqueMove1);
+            break;
+        case MON_DATA_UNIQUE_MOVE_2:
+            SET16(substruct0->uniqueMove2);
             break;
         case MON_DATA_TUTOR_MOVE_LVL:
             SET8(substruct3->tutorMoveLvl);
@@ -7161,7 +7173,7 @@ u8 GetMoveRelearnerMoves(struct Pokemon *mon, u16 *moves)
     u8 numMoves = 0;
     u16 species = GetMonData(mon, MON_DATA_SPECIES, 0);
     u8 level = GetMonData(mon, MON_DATA_LEVEL, 0);
-    u32 rewardMonId = RogueGift_GetCustomMonId(mon);
+    RogueGiftId rewardMonId = RogueGift_GetCustomMonId(mon);
     int i, j, k;
 
     for (i = 0; i < MAX_MON_MOVES; i++)
@@ -7243,7 +7255,7 @@ bool8 HasLevelUpMovesToRelearn(struct Pokemon *mon)
     u16 learnedMoves[MAX_MON_MOVES];
     u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
     u8 level = GetMonData(mon, MON_DATA_LEVEL, NULL);
-    u32 rewardMonId = RogueGift_GetCustomMonId(mon);
+    RogueGiftId rewardMonId = RogueGift_GetCustomMonId(mon);
     u16 i;
     u16 j;
 

@@ -13,12 +13,12 @@ enum
     UNIQUE_RARITY_LEGENDARY,    // 2 total custom moves + standard and unique abilities
 };
 
-u32 RogueGift_GetCustomMonId(struct Pokemon* mon);
-u32 RogueGift_GetCustomBoxMonId(struct BoxPokemon* mon);
+RogueGiftId RogueGift_GetCustomMonId(struct Pokemon* mon);
+RogueGiftId RogueGift_GetCustomBoxMonId(struct BoxPokemon* mon);
 u32 RogueGift_GetCustomMonIdBySpecies(u16 species, u32 otId);
 
-u16 RogueGift_GetCustomMonMove(u32 id, u8 i);
-u16 RogueGift_GetCustomMonMoveCount(u32 id);
+u16 RogueGift_GetCustomMonMove(RogueGiftId id, u8 i);
+u16 RogueGift_GetCustomMonMoveCount(RogueGiftId id);
 
 u16 RogueGift_GetCustomMonAbility(u32 id, u8 i);
 u16 RogueGift_GetCustomMonAbilityCount(u32 id);
@@ -33,16 +33,11 @@ u16 RogueGift_GetStandardAbilityFlavor(u16 ability, u32 flavorRoll);
 
 #ifdef ROGUE_DEBUG
 u16 RogueGift_DebugGetDynamicSynergyProfileId(u16 ability);
-u16 RogueGift_DebugGetDynamicSynergyMove(u16 ability, u8 choice);
-u8 RogueGift_DebugSelectDynamicSynergyChoice(u16 species, u16 ability, u16 suppliedMove);
 u16 RogueGift_DebugSelectDynamicSynergyMove(u16 species, u16 ability, u16 move1, u16 move2);
 u16 RogueGift_DebugSelectCreationSynergyMove(u16 species, u8 type, u16 suppliedMove);
 bool8 RogueGift_DebugDoesMoveMatchDynamicSynergy(u16 ability, u16 move);
 bool8 RogueGift_DebugDoesMoveMatchCreationSynergy(u8 type, u16 move);
-u16 RogueGift_DebugGetDynamicMovePoolCount(void);
 u16 RogueGift_DebugGetDynamicExoticMoveCount(void);
-u16 RogueGift_DebugGetDynamicMoveByIndex(u16 index);
-bool8 RogueGift_DebugIsMoveInDynamicPool(u16 move, u16 uniqueAbility);
 bool8 RogueGift_DebugIsMoveExotic(u16 move);
 bool8 RogueGift_DebugIsMoveNativeToEvolutionFamily(u16 species, u16 move);
 bool8 RogueGift_DebugIsStandardAbilityNativeToEvolutionFamily(u16 species, u16 ability);
@@ -56,7 +51,7 @@ u16 RogueGift_DebugGetEvolutionFamilyExoticMoveCount(u16 species);
 bool8 RogueGift_DebugIsSpeciesInDynamicUniquePool(u16 species);
 bool8 RogueGift_DebugAllDynamicSpeciesHaveExoticMoves(u8 requiredCount);
 u16 RogueGift_DebugSelectRandomDynamicSpecies(void);
-u32 RogueGift_DebugCreateAnomalousMonId(u16 species);
+RogueGiftId RogueGift_DebugCreateAnomalousMonId(u16 species);
 #endif
 
 u8 RogueGift_GetCustomMonType(u32 id, u8 i);
@@ -67,25 +62,25 @@ bool8 RogueGift_DisplayCustomMonRarity(u32 id);
 u8 RogueGift_GetCustomMonRarity(u32 id);
 u8 const* RogueGift_GetRarityName(u8 rarity);
 
-void RogueGift_ApplyCustomMoves(struct Pokemon *mon, u32 customMonId);
-void RogueGift_CreateMon(u32 customMonId, struct Pokemon* mon, u16 species, u8 level, u8 fixedIV);
+void RogueGift_ApplyCustomMoves(struct Pokemon *mon, RogueGiftId customMonId);
+void RogueGift_CreateMon(RogueGiftId customMonId, struct Pokemon* mon, u16 species, u8 level, u8 fixedIV);
 // Gives a generated gift directly to the active party. If replacementSlot is
 // a party slot, that Pokémon is released only after every gift constraint has
 // been validated. This deliberately never sends the gift to the PC.
 bool8 RogueGift_TryGiveMonToParty(struct Pokemon *mon, u8 replacementSlot);
-u32 RogueGift_CreateDynamicMonId(u8 rarity, u16 species);
-u32 RogueGift_CreateDynamicMonIdRaw(u8 rarity, u16 species);
-u32 RogueGift_CreateDynamicMonIdRawWithTypingChance(u8 rarity, u16 species, u8 typingChance);
+RogueGiftId RogueGift_CreateDynamicMonId(u8 rarity, u16 species);
+RogueGiftId RogueGift_CreateDynamicMonIdRaw(u8 rarity, u16 species);
+RogueGiftId RogueGift_CreateDynamicMonIdRawWithTypingChance(u8 rarity, u16 species, u8 typingChance);
 u8 RogueGift_RollDynamicUniqueRarity(bool8 ignoreUnlockGates);
 
 void RogueGift_EnsureDynamicCustomMonsAreValid();
 void RogueGift_ClearDynamicCustomMons();
 void RogueGift_CountDownDynamicCustomMons();
-void RogueGift_RemoveDynamicCustomMon(u32 customMonId);
+void RogueGift_RemoveDynamicCustomMon(RogueGiftId customMonId);
 struct UniqueMon* RogueGift_GetDynamicUniqueMon(u8 slot);
 bool8 RogueGift_IsDynamicMonSlotEnabled(u8 slot);
 
-u32 RogueGift_TryFindEnabledDynamicCustomMonForSpecies(u16 species);
+RogueGiftId RogueGift_TryFindEnabledDynamicCustomMonForSpecies(u16 species);
 
 bool8 RogueGift_TryApplyPaletteModify(u32 id, bool8 isShiny, u16 const* inputPal, u16 const* layerRefPal, u16* outputPal);
 

@@ -104,6 +104,8 @@ enum MonData {
     MON_DATA_TERA_TYPE,
     MON_DATA_GIGANTAMAX_FACTOR,
     MON_DATA_TUTOR_MOVE_LVL,
+    MON_DATA_UNIQUE_MOVE_1,
+    MON_DATA_UNIQUE_MOVE_2,
 };
 
 struct PokemonSubstruct0
@@ -114,11 +116,11 @@ struct PokemonSubstruct0
     u32 heldItemHi:1; // High bit for item IDs above 1023.
     u32 unused_0:5;
     u32 experience:21;
-    u32 unused_1:11;
+    u32 uniqueMove1:11;
     /*0x08*/ u8 ppBonuses;
     /*0x09*/ u8 friendship;
     /*0x0A*/ u16 pokeball:5; //31 balls
-             u16 filler:11;
+             u16 uniqueMove2:11;
 }; /* size = 12 */
 
 struct PokemonSubstruct1

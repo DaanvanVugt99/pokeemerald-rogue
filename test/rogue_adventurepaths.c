@@ -38,7 +38,7 @@
 
 extern const u8 Rogue_Encounter_ItemRoom_Sableye[];
 
-static void ExpectGeneratedAbilityIsRerolled(u16 species, u32 customMonId)
+static void ExpectGeneratedAbilityIsRerolled(u16 species, RogueGiftId customMonId)
 {
     u8 i;
     u16 generatedAbility = RogueGift_GetCustomMonAbility(customMonId, 0);
@@ -664,10 +664,10 @@ TEST("Unique Legendary generation is available by default, deterministic, and su
     u16 seed;
     u16 successSeed = 0;
     u16 nativeUniqueAbility = GetUniqueAbilityBySpecies(SPECIES_HO_OH);
-    u32 customMonId;
-    u32 epicId = 0;
-    u32 legendaryId = 0;
-    u32 replayId;
+    RogueGiftId customMonId;
+    RogueGiftId epicId = 0;
+    RogueGiftId legendaryId = 0;
+    RogueGiftId replayId;
     bool8 foundFailure = FALSE;
     bool8 foundTwoSuccesses = FALSE;
     RAND_TYPE originalRng = gRngValue;
@@ -738,8 +738,8 @@ TEST("Unique Legendary generation is available by default, deterministic, and su
 
 TEST("Unique Den generation is replay deterministic and preserves general RNG")
 {
-    u32 customMonId;
-    u32 replayId;
+    RogueGiftId customMonId;
+    RogueGiftId replayId;
     RAND_TYPE originalRng = gRngValue;
     RAND_TYPE originalRogueRng = gRngRogueValue;
     RAND_TYPE rngBefore;
@@ -985,7 +985,7 @@ TEST("Unique Legendary battles and catches preserve their generated payload")
     for(i = 0; i < ARRAY_COUNT(rarities); ++i)
     {
         struct Pokemon mon;
-        u32 customMonId;
+        RogueGiftId customMonId;
         u32 shinyState = TRUE;
 
         SeedRng(100 + i);

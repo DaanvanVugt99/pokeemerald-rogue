@@ -5032,7 +5032,7 @@ static bool32 IsWeatherAffectedMove(u16 move)
     return FALSE;
 }
 
-static bool32 IsPivotMove(u16 move)
+bool32 IsPivotMove(u16 move)
 {
     switch (move)
     {

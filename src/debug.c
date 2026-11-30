@@ -2369,7 +2369,7 @@ static void DebugAction_RogueUtil_GiveUnique(u8 taskId, u8 rarity, bool8 anomalo
     struct Pokemon mon;
     u16 species = RogueGift_DebugSelectRandomDynamicSpecies();
     u8 level = Rogue_IsRunActive() ? Rogue_CalculatePlayerLvlCap() : 50;
-    u32 customMonId = anomalous
+    RogueGiftId customMonId = anomalous
         ? RogueGift_DebugCreateAnomalousMonId(species)
         : RogueGift_CreateDynamicMonIdRaw(rarity, species);
     u8 result;

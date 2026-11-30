@@ -18,14 +18,13 @@
 #include "rogue_gifts.h"
 #include "rogue_pokedex.h"
 #include "rogue_safari.h"
+#include "rogue_save.h"
 #include "script.h"
 #include "test/test.h"
 
 #define TEST_FORMAT_MON_TYPE                    1
 #define TEST_FORMAT_ORIGINAL_UNIQUE_ABILITY    2
 #define TEST_FORMAT_MON_TYPE_UNIQUE_ABILITY    3
-#define TEST_DYNAMIC_MOVE_POOL_CAPACITY       255
-#define TEST_DYNAMIC_MOVE_PAIR_CODE_START     (TEST_DYNAMIC_MOVE_POOL_CAPACITY + 1)
 
 TEST("Unique Pokemon palette classification safely handles neutral palettes")
 {
@@ -70,68 +69,23 @@ TEST("Unique Pokemon palette classification measures hue across the color wheel 
     EXPECT_EQ(layers[3], RGB_GREEN);
 }
 
-static u32 EncodeTestMoveSelection(u32 move1, u32 move2)
+static RogueGiftId TestGift(u32 traits, u16 firstMove, u16 secondMove)
 {
-    u32 first;
-    u32 second;
-    u32 pairRank;
-
-    if(move1 == 0)
-        return move2;
-    if(move2 == 0)
-        return move1;
-
-    first = move1 - 1;
-    second = move2 - 1;
-    if(first > second)
-    {
-        u32 temp = first;
-        first = second;
-        second = temp;
-    }
-
-    pairRank = first * (2 * TEST_DYNAMIC_MOVE_POOL_CAPACITY - first - 1) / 2;
-    pairRank += second - first - 1;
-    return TEST_DYNAMIC_MOVE_PAIR_CODE_START + pairRank;
+    return (u32)(OTID_FLAG_CUSTOM_MON | OTID_FLAG_DYNAMIC_CUSTOM_MON | traits)
+        | ((u64)firstMove << 32) | ((u64)secondMove << 48);
 }
 
-static u32 DynamicOriginalCustomMonId(u32 move1, u32 move2, u32 ability)
+static RogueGiftId DynamicOriginalCustomMonId(u16 move1, u16 move2, u32 ability)
 {
-    return OTID_FLAG_CUSTOM_MON
-        | OTID_FLAG_DYNAMIC_CUSTOM_MON
-        | EncodeTestMoveSelection(move1, move2)
-        | (ability << 15);
+    u32 rarity = !ability ? UNIQUE_RARITY_COMMON : move2 ? UNIQUE_RARITY_EPIC : UNIQUE_RARITY_RARE;
+    return TestGift((ability << 15) | (rarity << 24), move1, move2);
 }
 
-static u32 DynamicTypeCustomMonId(u32 type, u32 typeSlot, u32 typeMoveChoice, u32 move1, u32 move2, u32 ability)
+static RogueGiftId DynamicTypeCustomMonId(u32 type, u32 typeSlot, u32 typeMoveChoice, u16 move1, u16 move2, u32 ability)
 {
-    u32 rarity;
-    u32 payload;
-
-    if(ability != 0)
-    {
-        rarity = UNIQUE_RARITY_EPIC;
-        payload = move1 | (ability << 8);
-    }
-    else if(move1 != 0 || move2 != 0)
-    {
-        rarity = UNIQUE_RARITY_RARE;
-        payload = EncodeTestMoveSelection(move1, move2);
-    }
-    else
-    {
-        rarity = UNIQUE_RARITY_COMMON;
-        payload = 0;
-    }
-
-    return OTID_FLAG_CUSTOM_MON
-        | OTID_FLAG_DYNAMIC_CUSTOM_MON
-        | type
-        | (typeSlot << 5)
-        | (typeMoveChoice << 6)
-        | (payload << 8)
-        | (rarity << 26)
-        | (TEST_FORMAT_MON_TYPE << 28);
+    u32 rarity = ability ? UNIQUE_RARITY_EPIC : move1 ? UNIQUE_RARITY_RARE : UNIQUE_RARITY_COMMON;
+    return TestGift(type | (typeSlot << 5) | (typeMoveChoice << 6) | (ability << 17)
+        | (rarity << 26) | (TEST_FORMAT_MON_TYPE << 28), move1, move2);
 }
 
 TEST("Unique follower tint does not carry into the Cafe")
@@ -142,7 +96,7 @@ TEST("Unique follower tint does not carry into the Cafe")
     u16 oldGraphics = FollowMon_GetGraphics(0);
     bool8 oldRun = FlagGet(FLAG_ROGUE_RUN_ACTIVE);
     const u16 *normalPalette;
-    u32 uniqueId = DynamicTypeCustomMonId(TYPE_FIRE, 0, 0, 0, 0, 0);
+    RogueGiftId uniqueId = DynamicTypeCustomMonId(TYPE_FIRE, 0, 0, 0, 0, 0);
 
     FollowMon_SetGraphics(0, SPECIES_SMEARGLE, FALSE, 0);
     normalPalette = FollowMon_GetGraphicsForPalSlot(1);
@@ -173,65 +127,18 @@ TEST("Unique follower tint does not carry into the Cafe")
         FlagSet(FLAG_ROGUE_RUN_ACTIVE);
 }
 
-static u32 DynamicOriginalUniqueAbilityCustomMonId(u32 move1, u32 move2, u32 abilitySeed, u32 uniqueAbility)
+static RogueGiftId DynamicOriginalUniqueAbilityCustomMonId(u16 move1, u16 move2, u32 abilitySeed, u32 uniqueAbility)
 {
-    return OTID_FLAG_CUSTOM_MON
-        | OTID_FLAG_DYNAMIC_CUSTOM_MON
-        | EncodeTestMoveSelection(move1, move2)
-        | (uniqueAbility << 15)
-        | (abilitySeed << 25)
-        | (TEST_FORMAT_ORIGINAL_UNIQUE_ABILITY << 28);
+    return TestGift((uniqueAbility << 15) | (abilitySeed << 25)
+        | (TEST_FORMAT_ORIGINAL_UNIQUE_ABILITY << 28), move1, move2);
 }
 
-static u32 DynamicTypeUniqueAbilityCustomMonId(u32 type, u32 typeSlot, u32 typeMoveChoice, u32 move1, u32 abilitySeed, u32 uniqueAbility)
+static RogueGiftId DynamicTypeUniqueAbilityCustomMonId(u32 type, u32 typeSlot, u32 typeMoveChoice, u16 move1, u32 abilitySeed, u32 uniqueAbility)
 {
-    return OTID_FLAG_CUSTOM_MON
-        | OTID_FLAG_DYNAMIC_CUSTOM_MON
-        | type
-        | (typeSlot << 5)
-        | (typeMoveChoice << 6)
-        | (move1 << 8)
-        | (uniqueAbility << 16)
-        | (abilitySeed << 26)
-        | (TEST_FORMAT_MON_TYPE_UNIQUE_ABILITY << 28);
+    return TestGift(type | (typeSlot << 5) | (typeMoveChoice << 6) | (uniqueAbility << 16)
+        | (abilitySeed << 26) | (TEST_FORMAT_MON_TYPE_UNIQUE_ABILITY << 28), move1, MOVE_NONE);
 }
 
-static bool8 IsExpectedCreationSynergyMove(u8 type, u16 move)
-{
-    static const u16 sMoves[NUMBER_OF_MON_TYPES][3] =
-    {
-        [TYPE_NORMAL] = { MOVE_SUBSTITUTE, MOVE_RECOVER, MOVE_SWORDS_DANCE },
-        [TYPE_FIGHTING] = { MOVE_BULK_UP },
-        [TYPE_FLYING] = { MOVE_ROOST },
-        [TYPE_FIRE] = { MOVE_WILL_O_WISP },
-        [TYPE_WATER] = { MOVE_AQUA_RING },
-        [TYPE_POISON] = { MOVE_TOXIC_SPIKES, MOVE_TOXIC },
-        [TYPE_GROUND] = { MOVE_SPIKES },
-        [TYPE_ROCK] = { MOVE_STEALTH_ROCK, MOVE_ROCK_POLISH },
-        [TYPE_BUG] = { MOVE_STICKY_WEB, MOVE_QUIVER_DANCE },
-        [TYPE_GHOST] = { MOVE_DESTINY_BOND, MOVE_CURSE, MOVE_CONFUSE_RAY },
-        [TYPE_STEEL] = { MOVE_SHIFT_GEAR, MOVE_IRON_DEFENSE },
-        [TYPE_GRASS] = { MOVE_LEECH_SEED, MOVE_SPORE, MOVE_STRENGTH_SAP },
-        [TYPE_ELECTRIC] = { MOVE_CHARGE, MOVE_THUNDER_WAVE, MOVE_MAGNET_RISE },
-        [TYPE_PSYCHIC] = { MOVE_TRICK_ROOM, MOVE_CALM_MIND, MOVE_GRAVITY },
-        [TYPE_ICE] = { MOVE_HAZE },
-        [TYPE_DRAGON] = { MOVE_DRAGON_DANCE },
-        [TYPE_DARK] = { MOVE_TAUNT, MOVE_NASTY_PLOT, MOVE_TORMENT },
-        [TYPE_FAIRY] = { MOVE_CHARM, MOVE_SWEET_KISS },
-    };
-    u8 i;
-
-    if(move == MOVE_NONE)
-        return FALSE;
-
-    for(i = 0; i < ARRAY_COUNT(sMoves[type]); ++i)
-    {
-        if(sMoves[type][i] == move)
-            return TRUE;
-    }
-
-    return FALSE;
-}
 
 TEST("Dynamic custom unique ability lookup falls back for ordinary species")
 {
@@ -240,7 +147,7 @@ TEST("Dynamic custom unique ability lookup falls back for ordinary species")
 
 TEST("Dynamic custom unique ability lookup overrides species mapping")
 {
-    u32 customMonId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_IMPACT);
+    RogueGiftId customMonId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_IMPACT);
     struct Pokemon mon;
 
     CreateMon(&mon, SPECIES_SHUCKLE, 50, USE_RANDOM_IVS, FALSE, 0, OT_ID_CUSTOM_MON, customMonId);
@@ -252,7 +159,7 @@ TEST("Dynamic custom unique ability lookup overrides species mapping")
 
 TEST("Dynamic custom unique ability lookup falls back when the encoded id has none")
 {
-    u32 customMonId = DynamicOriginalCustomMonId(1, 2, 1);
+    RogueGiftId customMonId = DynamicOriginalCustomMonId(1, 2, 1);
 
     EXPECT_EQ(RogueGift_GetCustomMonUniqueAbility(customMonId), ABILITY_NONE);
     EXPECT_EQ(GetUniqueAbilityBySpeciesAndOtId(SPECIES_SHUCKLE, customMonId), ABILITY_SILVER_LINING);
@@ -272,8 +179,8 @@ TEST("Dynamic custom unique ability lookup preserves both serialized formats and
 
         for(seed = 0; seed < 4; ++seed)
         {
-            u32 originalId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, seed, ability);
-            u32 typedId = DynamicTypeUniqueAbilityCustomMonId(TYPE_DARK, 1, 3, 254, seed, ability);
+            RogueGiftId originalId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, seed, ability);
+            RogueGiftId typedId = DynamicTypeUniqueAbilityCustomMonId(TYPE_DARK, 1, 3, 254, seed, ability);
 
             EXPECT_EQ(RogueGift_GetCustomMonUniqueAbility(originalId), expected);
             EXPECT_EQ(RogueGift_GetCustomMonUniqueAbility(typedId), expected);
@@ -286,9 +193,9 @@ TEST("Dynamic custom unique ability lookup preserves both serialized formats and
 
 TEST("Dynamic custom type lookup preserves typed formats without decoding unrelated fields")
 {
-    u32 typedId = DynamicTypeCustomMonId(TYPE_FIRE, 1, 0, 1, 2, 0);
-    u32 typedUniqueId = DynamicTypeUniqueAbilityCustomMonId(TYPE_DARK, 0, 3, 254, 1, ABILITY_UNMOVABLE);
-    u32 originalId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_UNMOVABLE);
+    RogueGiftId typedId = DynamicTypeCustomMonId(TYPE_FIRE, 1, 0, 1, 2, 0);
+    RogueGiftId typedUniqueId = DynamicTypeUniqueAbilityCustomMonId(TYPE_DARK, 0, 3, 254, 1, ABILITY_UNMOVABLE);
+    RogueGiftId originalId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_UNMOVABLE);
 
     EXPECT_EQ(RogueGift_GetCustomMonType(typedId, 0), TYPE_NONE);
     EXPECT_EQ(RogueGift_GetCustomMonType(typedId, 1), TYPE_FIRE);
@@ -306,7 +213,7 @@ TEST("Safari reconstruction preserves a unique Pokemon's native ability slot")
         ABILITY_LEVITATE,
         ABILITY_NEUTRALIZING_GAS,
     };
-    u32 customMonId = DynamicTypeCustomMonId(TYPE_FIRE, 0, 0, 0, 0, 0);
+    RogueGiftId customMonId = DynamicTypeCustomMonId(TYPE_FIRE, 0, 0, 0, 0, 0);
     u8 abilityNum;
 
     for(abilityNum = 0; abilityNum < ARRAY_COUNT(sExpectedAbilities); ++abilityNum)
@@ -333,7 +240,7 @@ TEST("Safari reconstruction preserves a unique Pokemon's native ability slot")
 
 TEST("Reapplying custom data keeps an explicit standard ability authoritative")
 {
-    u32 customMonId = DynamicOriginalCustomMonId(1, 2, 1);
+    RogueGiftId customMonId = DynamicOriginalCustomMonId(1, 2, 1);
     struct Pokemon mon;
     u8 abilityNum = 1;
 
@@ -347,7 +254,7 @@ TEST("Reapplying custom data keeps an explicit standard ability authoritative")
 
 TEST("Reapplying custom data preserves nature, IVs, and calculated stats")
 {
-    u32 customMonId = DynamicOriginalCustomMonId(1, 2, 1);
+    RogueGiftId customMonId = DynamicOriginalCustomMonId(1, 2, 1);
     struct Pokemon mon;
     u16 maxHp;
     u16 attack;
@@ -493,10 +400,10 @@ TEST("Native standard ability checks reject an entire flavor group")
 
 TEST("Nine bit standard ability IDs round trip in both non Legendary formats")
 {
-    u32 originalId = DynamicOriginalCustomMonId(1, 2, ABILITY_POISON_PUPPETEER);
-    u32 typedId = DynamicTypeCustomMonId(TYPE_FIRE, 0, 0, 1, 0, ABILITY_POISON_PUPPETEER);
-    u32 flavorId = DynamicOriginalCustomMonId(1, 2, ABILITY_WIMP_OUT);
-    u32 excludedId = DynamicOriginalCustomMonId(1, 2, ABILITY_INSTANT_FORECAST);
+    RogueGiftId originalId = DynamicOriginalCustomMonId(1, 2, ABILITY_POISON_PUPPETEER);
+    RogueGiftId typedId = DynamicTypeCustomMonId(TYPE_FIRE, 0, 0, 1, 0, ABILITY_POISON_PUPPETEER);
+    RogueGiftId flavorId = DynamicOriginalCustomMonId(1, 2, ABILITY_WIMP_OUT);
+    RogueGiftId excludedId = DynamicOriginalCustomMonId(1, 2, ABILITY_INSTANT_FORECAST);
 
     EXPECT_EQ(RogueGift_GetCustomMonAbility(originalId, 0), ABILITY_POISON_PUPPETEER);
     EXPECT_EQ(RogueGift_GetCustomMonAbility(typedId, 0), ABILITY_POISON_PUPPETEER);
@@ -509,7 +416,7 @@ TEST("Nine bit standard ability IDs round trip in both non Legendary formats")
 
 TEST("Dynamic original format decodes epic payload without unique ability")
 {
-    u32 customMonId = DynamicOriginalCustomMonId(1, 2, 1);
+    RogueGiftId customMonId = DynamicOriginalCustomMonId(1, 2, 1);
 
     EXPECT_EQ(RogueGift_GetCustomMonMoveCount(customMonId), 2);
     EXPECT_NE(RogueGift_GetCustomMonAbility(customMonId, 0), ABILITY_NONE);
@@ -519,7 +426,7 @@ TEST("Dynamic original format decodes epic payload without unique ability")
 
 TEST("Dynamic type format decodes epic payload without unique ability")
 {
-    u32 customMonId = DynamicTypeCustomMonId(TYPE_FIRE, 0, 0, 1, 0, 1);
+    RogueGiftId customMonId = DynamicTypeCustomMonId(TYPE_FIRE, 0, 0, 1, 0, 1);
 
     EXPECT_EQ(RogueGift_GetCustomMonType(customMonId, 0), TYPE_FIRE);
     EXPECT_EQ(RogueGift_GetCustomMonMoveCount(customMonId), 2);
@@ -530,7 +437,7 @@ TEST("Dynamic type format decodes epic payload without unique ability")
 
 TEST("Dynamic original unique ability format decodes legendary payload")
 {
-    u32 customMonId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_IMPACT);
+    RogueGiftId customMonId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_IMPACT);
 
     EXPECT_EQ(RogueGift_GetCustomMonMoveCount(customMonId), 2);
     EXPECT_NE(RogueGift_GetCustomMonAbility(customMonId, 0), ABILITY_NONE);
@@ -540,19 +447,19 @@ TEST("Dynamic original unique ability format decodes legendary payload")
 
 TEST("Dynamic unique ability pool includes Starmobile")
 {
-    u32 customMonId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_STARMOBILE);
+    RogueGiftId customMonId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_STARMOBILE);
 
     EXPECT_EQ(RogueGift_GetCustomMonUniqueAbility(customMonId), ABILITY_STARMOBILE);
 }
 
 TEST("Dynamic unique ability pool serializes generated-only anomalous abilities")
 {
-    u32 chaosId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_CHAOS_THEORY);
-    u32 shipId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_SHIP_OF_THESEUS);
-    u32 engineId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_WORLD_ENGINE);
-    u32 fluxId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_CHROMATIC_FLUX);
-    u32 mirrorId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_MIRROR_WORLD);
-    u32 libraryId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_LIVING_LIBRARY);
+    RogueGiftId chaosId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_CHAOS_THEORY);
+    RogueGiftId shipId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_SHIP_OF_THESEUS);
+    RogueGiftId engineId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_WORLD_ENGINE);
+    RogueGiftId fluxId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_CHROMATIC_FLUX);
+    RogueGiftId mirrorId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_MIRROR_WORLD);
+    RogueGiftId libraryId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_LIVING_LIBRARY);
 
     EXPECT(RogueGift_IsAnomalousUniqueAbility(ABILITY_CHAOS_THEORY));
     EXPECT(RogueGift_IsAnomalousUniqueAbility(ABILITY_SHIP_OF_THESEUS));
@@ -570,7 +477,7 @@ TEST("Dynamic unique ability pool serializes generated-only anomalous abilities"
 
 TEST("Debug anomalous generator creates a Legendary with an anomalous ability")
 {
-    u32 customMonId = RogueGift_DebugCreateAnomalousMonId(SPECIES_BULBASAUR);
+    RogueGiftId customMonId = RogueGift_DebugCreateAnomalousMonId(SPECIES_BULBASAUR);
 
     EXPECT_EQ(RogueGift_GetCustomMonRarity(customMonId), UNIQUE_RARITY_LEGENDARY);
     EXPECT(RogueGift_IsAnomalousUniqueAbility(RogueGift_GetCustomMonUniqueAbility(customMonId)));
@@ -581,7 +488,7 @@ TEST("Debug anomalous generator creates a Legendary with an anomalous ability")
 TEST("Dynamic Unique custom gift transfer preserves its encrypted payload")
 {
     struct Pokemon mon;
-    u32 customMonId = RogueGift_DebugCreateAnomalousMonId(SPECIES_BULBASAUR);
+    RogueGiftId customMonId = RogueGift_DebugCreateAnomalousMonId(SPECIES_BULBASAUR);
 
     memset(gPlayerParty, 0, sizeof(gPlayerParty));
     gPlayerPartyCount = 0;
@@ -703,7 +610,7 @@ TEST("Dynamic unique ability eligibility audit contains 583 abilities")
 
 TEST("Dynamic legendary payload stores direct ten bit unique ability ids")
 {
-    u32 customMonId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 3, ABILITY_COUNTERSPELL);
+    RogueGiftId customMonId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 3, ABILITY_COUNTERSPELL);
 
     EXPECT_EQ(RogueGift_GetCustomMonUniqueAbility(customMonId), ABILITY_COUNTERSPELL);
     EXPECT_NE(RogueGift_GetCustomMonAbility(customMonId, 0), ABILITY_NONE);
@@ -711,8 +618,8 @@ TEST("Dynamic legendary payload stores direct ten bit unique ability ids")
 
 TEST("Dynamic legendary standard ability seed decodes stably")
 {
-    u32 seedOneId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_STARMOBILE);
-    u32 seedThreeId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 3, ABILITY_STARMOBILE);
+    RogueGiftId seedOneId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_STARMOBILE);
+    RogueGiftId seedThreeId = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 3, ABILITY_STARMOBILE);
 
     EXPECT_EQ(RogueGift_GetCustomMonAbility(seedOneId, 0), RogueGift_GetCustomMonAbility(seedOneId, 0));
     EXPECT_NE(RogueGift_GetCustomMonAbility(seedOneId, 0), ABILITY_NONE);
@@ -734,7 +641,7 @@ TEST("Dream Sequence gifts can learn Dream Eater from the tutor and see it in th
     for (u16 j = 0; j < ARRAY_COUNT(abilities); ++j)
     {
         u16 ability = abilities[j];
-        u32 id = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ability);
+        RogueGiftId id = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ability);
         RogueGift_CreateMon(id, &mon, SPECIES_BULBASAUR, 50, USE_RANDOM_IVS);
         EXPECT_EQ(GetMonUniqueAbility(&mon), ability);
         EXPECT(!MonKnowsMove(&mon, MOVE_DREAM_EATER));
@@ -756,7 +663,7 @@ TEST("Abyssal Maw gifts offer Ice Fang as a second bite through the tutor")
 {
     struct Pokemon mon;
     u16 moves[MOVES_COUNT];
-    u32 id = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_ABYSSAL_MAW);
+    RogueGiftId id = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_ABYSSAL_MAW);
     RogueGift_CreateMon(id, &mon, SPECIES_BULBASAUR, 50, USE_RANDOM_IVS);
     EXPECT_EQ(RoguePokedex_GetAddedAbilityTutorMove(SPECIES_BULBASAUR, GetMonData(&mon, MON_DATA_OT_ID)), MOVE_ICE_FANG);
     u16 count = GetTutorMoves(&mon, moves, ARRAY_COUNT(moves));
@@ -766,13 +673,13 @@ TEST("Abyssal Maw gifts offer Ice Fang as a second bite through the tutor")
     EXPECT_EQ(matches, 1);
 }
 
-TEST("Cross Training gifts pair Blaze Kick with tutor and Pokedex access to Ice Punch")
+TEST("Cross Training supports Blaze Kick and grants tutor and Pokedex access to Ice Punch")
 {
     struct Pokemon mon;
     u16 moves[MOVES_COUNT];
-    u32 id = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_CROSS_TRAINING);
+    RogueGiftId id = DynamicOriginalUniqueAbilityCustomMonId(1, 2, 1, ABILITY_CROSS_TRAINING);
     RogueGift_CreateMon(id, &mon, SPECIES_BULBASAUR, 50, USE_RANDOM_IVS);
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_CROSS_TRAINING, 0), MOVE_BLAZE_KICK);
+    EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_CROSS_TRAINING, MOVE_BLAZE_KICK));
     EXPECT_EQ(RoguePokedex_GetAddedAbilityTutorMove(SPECIES_BULBASAUR, GetMonData(&mon, MON_DATA_OT_ID)), MOVE_ICE_PUNCH);
     u16 count = GetTutorMoves(&mon, moves, ARRAY_COUNT(moves));
     u32 matches = 0;
@@ -789,38 +696,20 @@ TEST("Dynamic unique ability synergy profiles preserve all audited pairings")
     for(ability = ABILITY_STRONG_WINDS; ability <= ABILITY_LIVING_LIBRARY; ++ability)
     {
         u16 profileId = RogueGift_DebugGetDynamicSynergyProfileId(ability);
-        u16 moves[5];
-        u8 moveCount = 0;
-        u8 i;
-        u8 j;
-
-        if(profileId == 0)
-            continue;
-
-        ++pairedAbilityCount;
-        for(i = 0; i < ARRAY_COUNT(moves); ++i)
+        if (profileId)
         {
-            moves[i] = RogueGift_DebugGetDynamicSynergyMove(ability, i);
-            if(moves[i] == MOVE_NONE)
-                continue;
-
-            EXPECT_LT(moves[i], MOVES_COUNT);
-            EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ability, moves[i]));
-            EXPECT(RogueGift_DebugIsMoveInDynamicPool(moves[i], ability));
-            ++moveCount;
-            for(j = 0; j < i; ++j)
-                EXPECT_NE(moves[i], moves[j]);
+            u16 move = RogueGift_DebugSelectDynamicSynergyMove(SPECIES_DITTO, ability, MOVE_NONE, MOVE_NONE);
+            EXPECT_NE(move, MOVE_NONE);
+            EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ability, move));
+            ++pairedAbilityCount;
         }
-
-        EXPECT_GE(moveCount, 1);
-        EXPECT_LE(moveCount, 5);
     }
 
     EXPECT_EQ(pairedAbilityCount, 260);
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_WANING_MOON, 0), MOVE_ECLIPSE);
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_BREAKDANCE, 0), MOVE_FAKE_OUT);
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_PUFFED_UP, 0), MOVE_FAKE_OUT);
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_RATTLE_OFF, 0), MOVE_SPIKY_SHIELD);
+    EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(SPECIES_DITTO, ABILITY_WANING_MOON, 0, 0), MOVE_ECLIPSE);
+    EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(SPECIES_DITTO, ABILITY_BREAKDANCE, 0, 0), MOVE_FAKE_OUT);
+    EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(SPECIES_DITTO, ABILITY_PUFFED_UP, 0, 0), MOVE_FAKE_OUT);
+    EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(SPECIES_DITTO, ABILITY_RATTLE_OFF, 0, 0), MOVE_SPIKY_SHIELD);
     EXPECT(!RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_RATTLE_OFF, MOVE_SPIKES));
 }
 
@@ -828,7 +717,7 @@ TEST("Newest dynamic unique abilities use their required synergy profiles")
 {
     EXPECT_EQ(RogueGift_DebugGetDynamicSynergyProfileId(ABILITY_TUNDRA_REIGN), 0);
     EXPECT_EQ(RogueGift_DebugGetDynamicSynergyProfileId(ABILITY_ASTRAL_REIGN), 0);
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_SWORD_AND_BOARD, 0), MOVE_PROTECT);
+    EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_SWORD_AND_BOARD, MOVE_PROTECT));
     EXPECT_EQ(RogueGift_DebugGetDynamicSynergyProfileId(ABILITY_WANDERING_HUNTER), 0);
     EXPECT_EQ(RogueGift_DebugGetDynamicSynergyProfileId(ABILITY_FALSE_GROUND), 0);
     EXPECT_EQ(RogueGift_DebugGetDynamicSynergyProfileId(ABILITY_SMOG_REFINERY), 0);
@@ -844,17 +733,17 @@ TEST("Newest dynamic unique abilities use their required synergy profiles")
     EXPECT_EQ(RogueGift_DebugGetDynamicSynergyProfileId(ABILITY_CHROMATIC_FLUX), 0);
     EXPECT_EQ(RogueGift_DebugGetDynamicSynergyProfileId(ABILITY_MIRROR_WORLD), 0);
     EXPECT_EQ(RogueGift_DebugGetDynamicSynergyProfileId(ABILITY_LIVING_LIBRARY), 0);
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_RAPID_REPLICA, 0), MOVE_TRANSFORM);
+    EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(SPECIES_DITTO, ABILITY_RAPID_REPLICA, 0, 0), MOVE_TRANSFORM);
     EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_RAPID_REPLICA, MOVE_TRANSFORM));
     EXPECT(!RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_RAPID_REPLICA, MOVE_COPYCAT));
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_HORN_LOCK, 0), MOVE_RAGING_BULL);
+    EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(SPECIES_DITTO, ABILITY_HORN_LOCK, 0, 0), MOVE_RAGING_BULL);
     EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_HORN_LOCK, MOVE_RAGING_BULL));
     EXPECT(!RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_HORN_LOCK, MOVE_CLOSE_COMBAT));
     EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(
         SPECIES_DITTO, ABILITY_HORN_LOCK, MOVE_TACKLE, MOVE_CELEBRATE), MOVE_RAGING_BULL);
     EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(
         SPECIES_DITTO, ABILITY_HORN_LOCK, MOVE_RAGING_BULL, MOVE_CELEBRATE), MOVE_NONE);
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_SNOWBALL_FIGHT, 0), MOVE_FLING);
+    EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(SPECIES_DITTO, ABILITY_SNOWBALL_FIGHT, 0, 0), MOVE_FLING);
     EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_SNOWBALL_FIGHT, MOVE_FLING));
     EXPECT(!RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_SNOWBALL_FIGHT, MOVE_U_TURN));
     EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(
@@ -900,18 +789,59 @@ TEST("Direct move synergy uses battle semantics instead of learnability")
     EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_MONSOON, MOVE_U_TURN));
     EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_INTENT, MOVE_DYNAMIC_PUNCH));
     EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_TOXIC_DELUGE, MOVE_GUNK_SHOT));
-    EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_TOXIC_DELUGE, MOVE_TOXIC));
+    EXPECT(!RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_TOXIC_DELUGE, MOVE_TOXIC));
     EXPECT(!RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_TOXIC_DELUGE, MOVE_FLAMETHROWER));
 
     EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_SOLARBOOST, MOVE_WEATHER_BALL));
-    EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_STEALTH, MOVE_PHANTOM_FORCE));
+    EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(SPECIES_DITTO, ABILITY_STEALTH, 0, 0), MOVE_SHADOW_FORCE);
     EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_FAULT_FINDER, MOVE_EARTHQUAKE));
     EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_FAULT_FINDER, MOVE_IRON_HEAD));
     EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_HOT_SHELLS, MOVE_AURA_SPHERE));
     EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_HECKLER, MOVE_BODY_SLAM));
 
-    SeedRng(0);
-    EXPECT_LT(RogueGift_DebugSelectDynamicSynergyChoice(SPECIES_DITTO, ABILITY_SWORD_AND_BOARD, MOVE_NONE), 3);
+}
+
+TEST("Legendary synergy uses battle move flags and ability-specific triggers")
+{
+    EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_SOARING_GALE, MOVE_MACH_WING));
+    EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_SOARING_GALE, MOVE_STEEL_WING));
+    EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_SOARING_GALE, MOVE_TAILWIND));
+    EXPECT(!RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_SOARING_GALE, MOVE_ROOST));
+    EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_SERENE_VOICE, MOVE_DEAD_RINGER));
+    EXPECT(!RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_SERENE_VOICE, MOVE_SING));
+    EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_PYROMANCY, MOVE_OMINOUS_WIND));
+    EXPECT(!RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_HEXCRAFT, MOVE_SWORDS_DANCE));
+    EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_EJECT, MOVE_BATON_PASS));
+    EXPECT(!RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_ROADBURN, MOVE_BATON_PASS));
+    EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_ROADBURN, MOVE_SHED_TAIL));
+    EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_MONSOON, MOVE_FOLD_SPACE));
+}
+
+TEST("Legendary synergies respect species restrictions and alternate move types")
+{
+    EXPECT_NE(RogueGift_DebugSelectDynamicSynergyMove(SPECIES_DITTO, ABILITY_SPIRIT_FEAST, MOVE_HYPERSPACE_FURY, MOVE_NONE), MOVE_NONE);
+    EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(SPECIES_HOOPA_UNBOUND, ABILITY_SPIRIT_FEAST, MOVE_HYPERSPACE_FURY, MOVE_NONE), MOVE_NONE);
+    EXPECT_NE(RogueGift_DebugSelectDynamicSynergyMove(SPECIES_DITTO, ABILITY_SHORT_CIRCUIT, MOVE_AURA_WHEEL, MOVE_NONE), MOVE_NONE);
+    EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(SPECIES_MORPEKO_FULL_BELLY, ABILITY_SHORT_CIRCUIT, MOVE_AURA_WHEEL, MOVE_NONE), MOVE_NONE);
+    EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(SPECIES_DITTO, ABILITY_SHORT_CIRCUIT, MOVE_LASER_BLADE, MOVE_NONE), MOVE_NONE);
+    EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(SPECIES_DITTO, ABILITY_THERMAL_LIFT, MOVE_LASER_BLADE, MOVE_NONE), MOVE_NONE);
+    EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_BRAIN_SURF, MOVE_BRAIN_FREEZE));
+    bool8 rolledLaserBlade = FALSE;
+    SeedRng(42);
+    for (u16 i = 0; i < 512 && !rolledLaserBlade; ++i)
+    {
+        u16 move = RogueGift_DebugSelectDynamicSynergyMove(SPECIES_DITTO, ABILITY_SHORT_CIRCUIT, MOVE_NONE, MOVE_NONE);
+        EXPECT_NE(move, MOVE_AURA_WHEEL);
+        rolledLaserBlade = move == MOVE_LASER_BLADE;
+    }
+    EXPECT(rolledLaserBlade);
+}
+
+TEST("Evolved Unique recipients exclude sibling evolution moves")
+{
+    EXPECT(RogueGift_DebugIsMoveNativeToEvolutionFamily(SPECIES_VAPOREON, MOVE_VOLT_SWITCH));
+    EXPECT_EQ(RogueGift_DebugGetEvolutionFamilyExoticMoveCount(SPECIES_VAPOREON),
+              RogueGift_DebugGetEvolutionFamilyExoticMoveCount(SPECIES_EEVEE));
 }
 
 TEST("Qualifying custom moves preserve the rest of the rolled payload")
@@ -924,7 +854,7 @@ TEST("Qualifying custom moves preserve the rest of the rolled payload")
     EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(
         SPECIES_DITTO, ABILITY_THERMAL_LIFT, MOVE_FIRE_LASH, MOVE_HYDRO_STEAM), MOVE_NONE);
 
-    // Without a qualifying custom move, one curated candidate is requested.
+    // Without a qualifying custom move, an eligible move is requested.
     SeedRng(0);
     EXPECT_NE(RogueGift_DebugSelectDynamicSynergyMove(
         SPECIES_DITTO, ABILITY_SWORD_AND_BOARD, MOVE_HYDRO_STEAM, MOVE_CHILLING_WATER), MOVE_NONE);
@@ -932,24 +862,29 @@ TEST("Qualifying custom moves preserve the rest of the rolled payload")
 
 TEST("Galarian bird unique abilities use the required legendary synergy profiles")
 {
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_COLD_PREMONITION, 0), MOVE_FREEZING_GLARE);
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_COLD_PREMONITION, 1), MOVE_NONE);
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_COLD_PREMONITION, 2), MOVE_NONE);
-
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_DEAD_HEAT, 0), MOVE_NONE);
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_DEAD_HEAT, 1), MOVE_NONE);
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_DEAD_HEAT, 2), MOVE_NONE);
-
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_SPIRIT_FEAST, 0), MOVE_NIGHT_SLASH);
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_SPIRIT_FEAST, 1), MOVE_DARK_PULSE);
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_SPIRIT_FEAST, 2), MOVE_FOUL_PLAY);
+    EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(SPECIES_DITTO, ABILITY_COLD_PREMONITION, 0, 0), MOVE_FREEZING_GLARE);
+    EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(SPECIES_DITTO, ABILITY_DEAD_HEAT, 0, 0), MOVE_NONE);
+    EXPECT(RogueGift_DebugDoesMoveMatchDynamicSynergy(ABILITY_SPIRIT_FEAST, MOVE_FOUL_PLAY));
 }
 
-TEST("Final Step generated synergy guarantees a sound move")
+TEST("Legendary sound synergy rolls more than five distinct non-native moves")
 {
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_FINAL_STEP, 0), MOVE_NONE);
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_FINAL_STEP, 1), MOVE_BOOMBURST);
-    EXPECT_EQ(RogueGift_DebugGetDynamicSynergyMove(ABILITY_FINAL_STEP, 2), MOVE_SNARL);
+    bool8 seen[MOVES_COUNT] = {0};
+    u16 count = 0;
+    for (u16 seed = 0; seed < 100 && count < 10; ++seed)
+    {
+        SeedRng(seed);
+        u16 move = RogueGift_DebugSelectDynamicSynergyMove(SPECIES_EXPLOUD, ABILITY_FINAL_STEP, 0, 0);
+        EXPECT_NE(move, MOVE_NONE);
+        EXPECT(gBattleMoves[move].soundMove);
+        EXPECT(!RogueGift_DebugIsMoveNativeToEvolutionFamily(SPECIES_WHISMUR, move));
+        if (!seen[move])
+        {
+            seen[move] = TRUE;
+            ++count;
+        }
+    }
+    EXPECT_GT(count, 5);
 }
 
 TEST("Dynamic Unique pool only includes Gimmighoul Chest Form")
@@ -977,9 +912,9 @@ TEST("Dynamic synergy selection respects physical special and mixed profiles")
     for(seed = 0; seed < 256; ++seed)
     {
         SeedRng(seed);
-        ++physicalCounts[RogueGift_DebugSelectDynamicSynergyChoice(SPECIES_NINJASK, ABILITY_TOXIC_TANDEM, MOVE_NONE)];
+        ++physicalCounts[gBattleMoves[RogueGift_DebugSelectDynamicSynergyMove(SPECIES_NINJASK, ABILITY_GUIDING_FLAMES, 0, 0)].split];
         SeedRng(seed);
-        ++specialCounts[RogueGift_DebugSelectDynamicSynergyChoice(SPECIES_ALAKAZAM, ABILITY_TOXIC_TANDEM, MOVE_NONE)];
+        ++specialCounts[gBattleMoves[RogueGift_DebugSelectDynamicSynergyMove(SPECIES_ALAKAZAM, ABILITY_GUIDING_FLAMES, 0, 0)].split];
     }
 
     // All valid categories remain possible, while the stronger offensive stat
@@ -1001,7 +936,7 @@ TEST("Dynamic synergy selection respects physical special and mixed profiles")
 
 TEST("Dynamic type unique ability format decodes legendary payload")
 {
-    u32 customMonId = DynamicTypeUniqueAbilityCustomMonId(TYPE_FIRE, 0, 0, 1, 1, ABILITY_IMPACT);
+    RogueGiftId customMonId = DynamicTypeUniqueAbilityCustomMonId(TYPE_FIRE, 0, 0, 1, 1, ABILITY_IMPACT);
 
     EXPECT_EQ(RogueGift_GetCustomMonType(customMonId, 0), TYPE_FIRE);
     EXPECT_EQ(RogueGift_GetCustomMonMoveCount(customMonId), 2);
@@ -1012,7 +947,7 @@ TEST("Dynamic type unique ability format decodes legendary payload")
 
 TEST("Existing dynamic type format decodes without a unique ability")
 {
-    u32 customMonId = DynamicTypeCustomMonId(TYPE_FIRE, 0, 0, 0, 0, 0);
+    RogueGiftId customMonId = DynamicTypeCustomMonId(TYPE_FIRE, 0, 0, 0, 0, 0);
 
     EXPECT_EQ(RogueGift_GetCustomMonType(customMonId, 0), TYPE_FIRE);
     EXPECT_EQ(RogueGift_GetCustomMonMoveCount(customMonId), 1);
@@ -1036,8 +971,8 @@ TEST("Dynamic type formats decode all four altered-type move selectors")
     {
         for(typeMoveChoice = 0; typeMoveChoice < 4; ++typeMoveChoice)
         {
-            u32 typedId = DynamicTypeCustomMonId(TYPE_FIRE, typeSlot, typeMoveChoice, 0, 0, 0);
-            u32 typedUniqueId = DynamicTypeUniqueAbilityCustomMonId(TYPE_FIRE, typeSlot, typeMoveChoice, 0, 1, ABILITY_STARMOBILE);
+            RogueGiftId typedId = DynamicTypeCustomMonId(TYPE_FIRE, typeSlot, typeMoveChoice, 0, 0, 0);
+            RogueGiftId typedUniqueId = DynamicTypeUniqueAbilityCustomMonId(TYPE_FIRE, typeSlot, typeMoveChoice, 0, 1, ABILITY_STARMOBILE);
 
             EXPECT_EQ(RogueGift_GetCustomMonType(typedId, typeSlot), TYPE_FIRE);
             EXPECT_EQ(RogueGift_GetCustomMonMove(typedId, 0), sExpectedMoves[typeMoveChoice]);
@@ -1055,7 +990,7 @@ TEST("Generated altered typings can roll every move choice in either slot")
 
     for(seed = 0; seed < 2048 && seenCount < 8; ++seed)
     {
-        u32 customMonId;
+        RogueGiftId customMonId;
         u8 slot;
         u8 choice;
 
@@ -1099,13 +1034,46 @@ TEST("Dynamic exotic move pool includes expanded curated moves")
         MOVE_CHEAP_TRICK,
         MOVE_BRAINSTORM,
     };
-    u16 firstCustomMoveIndex = RogueGift_DebugGetDynamicExoticMoveCount() - ARRAY_COUNT(sExpectedMoves) + 1;
-    u8 i;
+    EXPECT_GE(RogueGift_DebugGetDynamicExoticMoveCount(), 227);
+    for (u16 i = 0; i < ARRAY_COUNT(sExpectedMoves); ++i)
+        EXPECT(RogueGift_DebugIsMoveExotic(sExpectedMoves[i]));
 
-    EXPECT_EQ(RogueGift_DebugGetDynamicExoticMoveCount(), 207);
+    for (u16 move = MOVE_ACID_RAIN; move <= MOVE_DEAD_RINGER; ++move)
+        EXPECT(RogueGift_DebugIsMoveExotic(move));
 
-    for(i = 0; i < ARRAY_COUNT(sExpectedMoves); ++i)
-        EXPECT_EQ(RogueGift_DebugGetDynamicMoveByIndex(firstCustomMoveIndex + i), sExpectedMoves[i]);
+}
+
+TEST("Unique generation can roll every new exotic move")
+{
+    static const u16 additions[] = {
+        MOVE_ACID_RAIN, MOVE_ECLIPSE, MOVE_INFESTED_TERRAIN, MOVE_PLAIN_TERRAIN,
+        MOVE_SWIRLING_BLADE, MOVE_FLAME_RELAY, MOVE_PRESSURE_WASH, MOVE_FOLD_SPACE,
+        MOVE_SHORTCHANGE, MOVE_DREDGE, MOVE_MACH_WING, MOVE_PETRIFY, MOVE_FLUTTER_KICK,
+        MOVE_LASER_BLADE, MOVE_BAD_OMEN, MOVE_FRUIT_PUNCH, MOVE_RAIN_CHECK,
+        MOVE_FIRE_DRILL, MOVE_BRAIN_FREEZE, MOVE_DEAD_RINGER,
+    };
+    bool8 seen[ARRAY_COUNT(additions)] = {0};
+    u16 remaining = ARRAY_COUNT(additions);
+    SeedRng(42);
+    for (u16 roll = 0; roll < 2048 && remaining; ++roll)
+    {
+        // Ditto learns Plain Terrain naturally. Use a second family so every addition is eligible.
+        u16 species = (roll & 1) ? SPECIES_DITTO : SPECIES_SHUCKLE;
+        RogueGiftId gift = RogueGift_CreateDynamicMonIdRawWithTypingChance(UNIQUE_RARITY_COMMON, species, 0);
+        for (u8 slot = 0; slot < 2; ++slot)
+        {
+            u16 move = RogueGift_GetCustomMonMove(gift, slot);
+            for (u8 i = 0; i < ARRAY_COUNT(additions); ++i)
+            {
+                if (!seen[i] && additions[i] == move)
+                {
+                    seen[i] = TRUE;
+                    --remaining;
+                }
+            }
+        }
+    }
+    EXPECT_EQ(remaining, 0);
 }
 
 TEST("Standalone synergy moves are eligible as exotics")
@@ -1154,68 +1122,10 @@ TEST("Standalone synergy moves are eligible as exotics")
 
     for(i = 0; i < ARRAY_COUNT(sSynergyOnlyMoves); ++i)
     {
-        EXPECT(RogueGift_DebugIsMoveInDynamicPool(sSynergyOnlyMoves[i], ABILITY_NONE));
         EXPECT(!RogueGift_DebugIsMoveExotic(sSynergyOnlyMoves[i]));
     }
 
-    EXPECT(!RogueGift_DebugIsMoveInDynamicPool(MOVE_MIRROR_COAT, ABILITY_NONE));
-}
-
-TEST("Dynamic general move index 207 decodes the expanded pool boundary")
-{
-    u32 customMonId = DynamicOriginalCustomMonId(207, 0, 0);
-
-    EXPECT_EQ(RogueGift_GetCustomMonMoveCount(customMonId), 1);
-    EXPECT_EQ(RogueGift_GetCustomMonMove(customMonId, 0), MOVE_BRAINSTORM);
-}
-
-TEST("Waning Moon gifts decode Eclipse in both legendary formats")
-{
-    u32 original = DynamicOriginalUniqueAbilityCustomMonId(1, 208, 1, ABILITY_WANING_MOON);
-    u32 typed = DynamicTypeUniqueAbilityCustomMonId(TYPE_FIRE, 0, 1, 208, 1, ABILITY_WANING_MOON);
-    EXPECT_EQ(RogueGift_GetCustomMonMove(original, 1), MOVE_ECLIPSE);
-    EXPECT_EQ(RogueGift_GetCustomMonMove(typed, 1), MOVE_ECLIPSE);
-}
-
-TEST("Dynamic move pools preserve their shared serialized boundary")
-{
-    EXPECT_EQ(RogueGift_DebugGetDynamicExoticMoveCount(), 207);
-    EXPECT_EQ(RogueGift_DebugGetDynamicMovePoolCount(), 255);
-    EXPECT_EQ(RogueGift_DebugGetDynamicMoveByIndex(207), MOVE_BRAINSTORM);
-    EXPECT_EQ(RogueGift_DebugGetDynamicMoveByIndex(208), MOVE_ACID_ARMOR);
-    EXPECT_EQ(RogueGift_DebugGetDynamicMoveByIndex(254), MOVE_SWEET_KISS);
-    EXPECT_EQ(RogueGift_DebugGetDynamicMoveByIndex(255), MOVE_WATER_PULSE);
-}
-
-TEST("Expanded dynamic move selections decode high pairs in every payload format")
-{
-    u16 upper = RogueGift_DebugGetDynamicMovePoolCount();
-    u32 originalId = DynamicOriginalCustomMonId(upper - 1, upper, 1);
-    u32 typedId = DynamicTypeCustomMonId(TYPE_FIRE, 1, 1, upper - 1, upper, 0);
-    u32 originalUniqueId = DynamicOriginalUniqueAbilityCustomMonId(upper - 1, upper, 1, ABILITY_STARMOBILE);
-    u32 typedUniqueId = DynamicTypeUniqueAbilityCustomMonId(TYPE_FIRE, 1, 1, upper, 1, ABILITY_STARMOBILE);
-
-    EXPECT_LE(upper, 255);
-    EXPECT_EQ(RogueGift_DebugGetDynamicExoticMoveCount(), 207);
-
-    EXPECT_EQ(RogueGift_GetCustomMonMoveCount(originalId), 2);
-    EXPECT_EQ(RogueGift_GetCustomMonMove(originalId, 0), RogueGift_DebugGetDynamicMoveByIndex(upper - 1));
-    EXPECT_EQ(RogueGift_GetCustomMonMove(originalId, 1), RogueGift_DebugGetDynamicMoveByIndex(upper));
-
-    EXPECT_EQ(RogueGift_GetCustomMonType(typedId, 1), TYPE_FIRE);
-    EXPECT_EQ(RogueGift_GetCustomMonMoveCount(typedId), 3);
-    EXPECT_EQ(RogueGift_GetCustomMonMove(typedId, 1), RogueGift_DebugGetDynamicMoveByIndex(upper - 1));
-    EXPECT_EQ(RogueGift_GetCustomMonMove(typedId, 2), RogueGift_DebugGetDynamicMoveByIndex(upper));
-
-    EXPECT_EQ(RogueGift_GetCustomMonMoveCount(originalUniqueId), 2);
-    EXPECT_EQ(RogueGift_GetCustomMonMove(originalUniqueId, 0), RogueGift_DebugGetDynamicMoveByIndex(upper - 1));
-    EXPECT_EQ(RogueGift_GetCustomMonMove(originalUniqueId, 1), RogueGift_DebugGetDynamicMoveByIndex(upper));
-    EXPECT_EQ(RogueGift_GetCustomMonUniqueAbility(originalUniqueId), ABILITY_STARMOBILE);
-
-    EXPECT_EQ(RogueGift_GetCustomMonType(typedUniqueId, 1), TYPE_FIRE);
-    EXPECT_EQ(RogueGift_GetCustomMonMoveCount(typedUniqueId), 2);
-    EXPECT_EQ(RogueGift_GetCustomMonMove(typedUniqueId, 1), RogueGift_DebugGetDynamicMoveByIndex(upper));
-    EXPECT_EQ(RogueGift_GetCustomMonUniqueAbility(typedUniqueId), ABILITY_STARMOBILE);
+    EXPECT(!RogueGift_DebugIsMoveExotic(MOVE_MIRROR_COAT));
 }
 
 TEST("Generated dynamic general moves are distinct and exclude the species profile")
@@ -1225,7 +1135,7 @@ TEST("Generated dynamic general moves are distinct and exclude the species profi
 
     for(seed = 0; seed < 256 && checkedCount < 32; ++seed)
     {
-        u32 customMonId;
+        RogueGiftId customMonId;
         u16 move1;
         u16 move2;
 
@@ -1248,7 +1158,7 @@ TEST("Generated dynamic general moves are distinct and exclude the species profi
 
 TEST("Received movesets keep custom moves first without duplicates after evolution")
 {
-    u32 customMonId = DynamicOriginalCustomMonId(1, 2, 0);
+    RogueGiftId customMonId = DynamicOriginalCustomMonId(1, 2, 0);
     struct Pokemon baseMon;
     struct Pokemon evolvedMon;
     u8 i;
@@ -1277,30 +1187,54 @@ TEST("Received movesets keep custom moves first without duplicates after evoluti
     }
 }
 
-TEST("Evolved dynamic gifts can permanently relearn their custom moves")
+TEST("Unique moves survive Safari, forgetting and evolution with a three-move Rare")
 {
-    u32 customMonId = DynamicOriginalCustomMonId(1, 2, 0);
-    struct Pokemon evolvedMon;
-    u16 relearnableMoves[255];
-    u16 replacementMove = MOVE_TACKLE;
-    u8 relearnableCount;
-    u8 customMove;
-    u8 i;
+    struct Pokemon mon;
+    u16 relearnable[255];
+    u16 expected[3];
+    u16 evolved = SPECIES_VENUSAUR;
+    struct RogueSafariMon *record = NULL;
+    RogueGiftId gift = DynamicTypeCustomMonId(TYPE_FIRE, 0, 0, MOVE_BRAIN_FREEZE, MOVE_DEAD_RINGER, ABILITY_NONE);
 
-    RogueGift_CreateMon(customMonId, &evolvedMon, SPECIES_VENUSAUR, 50, USE_RANDOM_IVS);
-    for(i = 0; i < MAX_MON_MOVES; ++i)
-        SetMonData(&evolvedMon, MON_DATA_MOVE1 + i, &replacementMove);
+    EXPECT_EQ(RogueGift_GetCustomMonMoveCount(gift), 3);
+    RogueGift_CreateMon(gift, &mon, SPECIES_BULBASAUR, 50, USE_RANDOM_IVS);
+    for (u8 i = 0; i < 3; ++i)
+        expected[i] = GetMonData(&mon, MON_DATA_MOVE1 + i);
+    EXPECT_EQ(expected[1], MOVE_BRAIN_FREEZE);
+    EXPECT_EQ(expected[2], MOVE_DEAD_RINGER);
 
-    relearnableCount = GetMoveRelearnerMoves(&evolvedMon, relearnableMoves);
-    for(customMove = 0; customMove < RogueGift_GetCustomMonMoveCount(customMonId); ++customMove)
+    RogueSafari_PushMon(&mon);
+    gRogueSaveBlock->dynamicUniquePokemon[0].customMonId = gift;
+    RogueSave_FormatForWriting();
+    EXPECT(RogueSave_FormatForReading());
+    EXPECT(gRogueSaveBlock->dynamicUniquePokemon[0].customMonId == gift);
+    for (u16 i = 0; i < ROGUE_SAFARI_TOTAL_MONS; ++i)
     {
-        bool8 found = FALSE;
-
-        for(i = 0; i < relearnableCount; ++i)
+        struct RogueSafariMon *entry = &gRogueSaveBlock->safariMons[i];
+        if (entry->species == SPECIES_BULBASAUR && entry->customMonLookup
+            && gRogueSaveBlock->safariMonCustomIds[entry->customMonLookup - 1] == gift)
         {
-            if(relearnableMoves[i] == RogueGift_GetCustomMonMove(customMonId, customMove))
-                found = TRUE;
+            record = entry;
+            break;
         }
+    }
+    EXPECT(record != NULL);
+    ZeroMonData(&mon);
+    CreateMon(&mon, SPECIES_BULBASAUR, 5, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
+    RogueSafari_CopyFromSafariMon(record, &mon.box);
+    Rogue_ApplyCustomMonIdToMon(gRogueSaveBlock->safariMonCustomIds[record->customMonLookup - 1], &mon);
+    SetMonData(&mon, MON_DATA_SPECIES, &evolved);
+    for (u8 i = 0; i < MAX_MON_MOVES; ++i)
+        SetMonMoveSlot(&mon, MOVE_TACKLE, i);
+
+    u8 count = GetMoveRelearnerMoves(&mon, relearnable);
+    for (u8 i = 0; i < 3; ++i)
+    {
+        EXPECT_EQ(RogueGift_GetCustomMonMove(RogueGift_GetCustomBoxMonId(&mon.box), i), expected[i]);
+        bool8 found = FALSE;
+        for (u8 j = 0; j < count; ++j)
+            if (relearnable[j] == expected[i])
+                found = TRUE;
         EXPECT(found);
     }
 }
@@ -1329,7 +1263,7 @@ TEST("Generated abilities are non-native across rarity and evolution branches")
         {
             for(seed = 0; seed < 32; ++seed)
             {
-                u32 customMonId;
+                RogueGiftId customMonId;
                 u16 standardAbility;
                 u16 uniqueAbility;
 
@@ -1362,7 +1296,7 @@ TEST("Generated altered type is distinct from both natural types")
     {
         for(seed = 0; seed < 256; ++seed)
         {
-            u32 customMonId;
+            RogueGiftId customMonId;
             u8 format;
             u8 newType;
 
@@ -1379,51 +1313,13 @@ TEST("Generated altered type is distinct from both natural types")
     }
 }
 
-TEST("Every packed rarity format decodes low and upper move indices")
-{
-    u16 upper = RogueGift_DebugGetDynamicMovePoolCount();
-    u32 ids[] =
-    {
-        DynamicOriginalCustomMonId(1, upper, 0),
-        DynamicOriginalCustomMonId(upper, 0, 1),
-        DynamicOriginalCustomMonId(1, upper, 1),
-        DynamicTypeCustomMonId(TYPE_FIRE, 0, 0, 0, 0, 0),
-        DynamicTypeCustomMonId(TYPE_FIRE, 0, 0, 1, upper, 0),
-        DynamicTypeCustomMonId(TYPE_FIRE, 0, 0, upper, 0, 1),
-        DynamicOriginalUniqueAbilityCustomMonId(1, upper, 1, ABILITY_STARMOBILE),
-        DynamicTypeUniqueAbilityCustomMonId(TYPE_FIRE, 0, 0, upper, 1, ABILITY_STARMOBILE),
-    };
-
-    EXPECT_EQ(RogueGift_GetCustomMonRarity(ids[0]), UNIQUE_RARITY_COMMON);
-    EXPECT_EQ(RogueGift_GetCustomMonMove(ids[0], 0), RogueGift_DebugGetDynamicMoveByIndex(1));
-    EXPECT_EQ(RogueGift_GetCustomMonMove(ids[0], 1), RogueGift_DebugGetDynamicMoveByIndex(upper));
-    EXPECT_EQ(RogueGift_GetCustomMonRarity(ids[1]), UNIQUE_RARITY_RARE);
-    EXPECT_EQ(RogueGift_GetCustomMonMove(ids[1], 0), RogueGift_DebugGetDynamicMoveByIndex(upper));
-    EXPECT_EQ(RogueGift_GetCustomMonRarity(ids[2]), UNIQUE_RARITY_EPIC);
-    EXPECT_EQ(RogueGift_GetCustomMonMove(ids[2], 0), RogueGift_DebugGetDynamicMoveByIndex(1));
-    EXPECT_EQ(RogueGift_GetCustomMonMove(ids[2], 1), RogueGift_DebugGetDynamicMoveByIndex(upper));
-
-    EXPECT_EQ(RogueGift_GetCustomMonRarity(ids[3]), UNIQUE_RARITY_COMMON);
-    EXPECT_EQ(RogueGift_GetCustomMonRarity(ids[4]), UNIQUE_RARITY_RARE);
-    EXPECT_EQ(RogueGift_GetCustomMonMove(ids[4], 1), RogueGift_DebugGetDynamicMoveByIndex(1));
-    EXPECT_EQ(RogueGift_GetCustomMonMove(ids[4], 2), RogueGift_DebugGetDynamicMoveByIndex(upper));
-    EXPECT_EQ(RogueGift_GetCustomMonRarity(ids[5]), UNIQUE_RARITY_EPIC);
-    EXPECT_EQ(RogueGift_GetCustomMonMove(ids[5], 1), RogueGift_DebugGetDynamicMoveByIndex(upper));
-
-    EXPECT_EQ(RogueGift_GetCustomMonRarity(ids[6]), UNIQUE_RARITY_LEGENDARY);
-    EXPECT_EQ(RogueGift_GetCustomMonMove(ids[6], 0), RogueGift_DebugGetDynamicMoveByIndex(1));
-    EXPECT_EQ(RogueGift_GetCustomMonMove(ids[6], 1), RogueGift_DebugGetDynamicMoveByIndex(upper));
-    EXPECT_EQ(RogueGift_GetCustomMonRarity(ids[7]), UNIQUE_RARITY_LEGENDARY);
-    EXPECT_EQ(RogueGift_GetCustomMonMove(ids[7], 1), RogueGift_DebugGetDynamicMoveByIndex(upper));
-}
-
 TEST("Generated legendary standard ability seeds avoid native abilities")
 {
     u16 seed;
 
     for(seed = 0; seed < 128; ++seed)
     {
-        u32 customMonId;
+        RogueGiftId customMonId;
         u16 generatedAbility;
 
         SeedRng(seed);
@@ -1456,7 +1352,7 @@ TEST("Generated legendary unique ability never duplicates the species native uni
     {
         for(seed = 0; seed < 128; ++seed)
         {
-            u32 customMonId;
+            RogueGiftId customMonId;
 
             SeedRng(seed);
             customMonId = RogueGift_CreateDynamicMonIdRaw(UNIQUE_RARITY_LEGENDARY, sCases[i].species);
@@ -1474,7 +1370,7 @@ TEST("Generated legendary direct interactions are usable in both typing formats"
 
     for(seed = 0; seed < 4096 && (!sawOriginal || !sawTyped); ++seed)
     {
-        u32 customMonId;
+        RogueGiftId customMonId;
         u16 ability;
         u8 format;
         u8 i;
@@ -1514,7 +1410,7 @@ TEST("Generated Creation legendary includes a status move matching its effective
 
     for(seed = 0; seed < 8192 && (!sawOriginal || !sawTyped); ++seed)
     {
-        u32 customMonId;
+        RogueGiftId customMonId;
         u8 format;
         u8 creationType;
         u16 i;
@@ -1578,7 +1474,7 @@ TEST("Creation synergy profiles select valid moves for every supported type")
         SeedRng(type);
         move = RogueGift_DebugSelectCreationSynergyMove(SPECIES_DITTO, type, MOVE_NONE);
         if(sSupportedTypes[type])
-            EXPECT(IsExpectedCreationSynergyMove(type, move));
+            EXPECT(RogueGift_DebugDoesMoveMatchCreationSynergy(type, move));
         else
             EXPECT_EQ(move, MOVE_NONE);
     }
@@ -1606,7 +1502,7 @@ TEST("Dynamic generation round-trips every rarity and typing format")
         for(seed = 0; seed < 256 && (!sawOriginal || !sawTyped); ++seed)
         {
             u8 format;
-            u32 customMonId;
+            RogueGiftId customMonId;
 
             SeedRng(seed);
             customMonId = RogueGift_CreateDynamicMonIdRaw(sRarities[i], SPECIES_BULBASAUR);

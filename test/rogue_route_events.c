@@ -2172,6 +2172,7 @@ TEST("Camp Cook offers one route meal service")
 
 TEST("Mystery Egg Courier uses a party Egg and Day Care delivery reward")
 {
+    struct RogueTrialRunState originalTrialState = gRogueRun.trialState;
     struct RogueAdvPath originalPath;
     struct RogueAdventureQuest originalQuests[ROGUE_ADVENTURE_QUEST_CAPACITY];
     struct RogueWildEncounters originalWildEncounters = gRogueRun.wildEncounters;
@@ -2190,6 +2191,7 @@ TEST("Mystery Egg Courier uses a party Egg and Day Care delivery reward")
     SetupCurrentEvent(&originalPath, &originalRoomId);
     memcpy(originalQuests, gRogueRun.adventureQuests, sizeof(originalQuests));
     memcpy(originalParty, gPlayerParty, sizeof(originalParty));
+    memset(&gRogueRun.trialState, 0, sizeof(gRogueRun.trialState));
     ClearAdventureQuestSlotsForRouteTest();
     ClearBag();
     memset(&gRogueRun.wildEncounters, 0, sizeof(gRogueRun.wildEncounters));
@@ -2272,6 +2274,7 @@ TEST("Mystery Egg Courier uses a party Egg and Day Care delivery reward")
     memcpy(gRogueRun.adventureQuests, originalQuests, sizeof(originalQuests));
     memcpy(gPlayerParty, originalParty, sizeof(originalParty));
     gPlayerPartyCount = originalPartyCount;
+    gRogueRun.trialState = originalTrialState;
     gRogueRun.wildEncounters = originalWildEncounters;
     gRogueAdvPath = originalPath;
     gRogueRun.adventureRoomId = originalRoomId;
@@ -2889,7 +2892,7 @@ TEST("Anomalous Fossil restores deterministic stable and adaptive Unique Pokemon
     bool8 originalComplete = FlagGet(FLAG_ROGUE_STOLEN_TRADE_CASE_COMPLETED);
     bool8 originalPropA = FlagGet(FLAG_ROGUE_ROUTE_EVENT_PROP_A_HIDDEN);
     u8 questId;
-    u32 customMonId;
+    RogueGiftId customMonId;
     u8 customType0;
     u8 customType1;
     u8 i;

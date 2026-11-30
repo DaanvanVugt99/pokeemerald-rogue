@@ -26708,7 +26708,7 @@ static inline uq4_12_t GetCollisionCourseElectroDriftModifier(u32 move, uq4_12_t
     return UQ_4_12(1.0);
 }
 
-static bool32 IsWingMove(u32 move)
+bool32 IsWingMove(u32 move)
 {
     switch (move)
     {

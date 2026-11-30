@@ -1809,10 +1809,10 @@ void RogueRouteEvents_TryAcceptAnomalousFossilQuest(void)
     gSpecialVar_Result = ROGUE_ROUTE_EVENT_RESULT_SUCCESS;
 }
 
-static u32 GenerateFossilCustomMonId(const struct RogueRouteSceneRequest *scene, u8 restoration)
+static RogueGiftId GenerateFossilCustomMonId(const struct RogueRouteSceneRequest *scene, u8 restoration)
 {
     RAND_TYPE originalRng = gRngValue;
-    u32 customMonId;
+    RogueGiftId customMonId;
 
     SeedRng(scene->rewardAmount ^ (restoration == ROGUE_FOSSIL_RESTORATION_STABLE ? 0x51A7 : 0xB4E3));
     customMonId = RogueGift_CreateDynamicMonIdRawWithTypingChance(
@@ -1830,7 +1830,7 @@ void RogueRouteEvents_TryRestoreAnomalousFossil(void)
     struct Pokemon mon;
     RAND_TYPE originalRng;
     bool8 gaveMon;
-    u32 customMonId;
+    RogueGiftId customMonId;
     u8 restoration = gSpecialVar_0x8004;
     u8 replacementSlot = gSpecialVar_0x8006;
 
@@ -1987,7 +1987,7 @@ void RogueRouteEvents_AnswerTrackingQuiz(void)
 void RogueRouteEvents_StartTrackingEncounter(void)
 {
     struct RogueRouteSceneRequest scene;
-    u32 id;
+    RogueGiftId id;
     RAND_TYPE saved = gRngValue;
     gSpecialVar_Result = FALSE;
     if(!GetTrackingScene(&scene) || RogueRouteScenes_GetState(scene.sceneSlot) != ROGUE_ROUTE_EVENT_STATE_REWARD_PENDING)

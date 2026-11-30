@@ -170,7 +170,7 @@ struct RogueLocalData
     RAND_TYPE rngToRestore;
     RAND_TYPE rng2ToRestore;
     u32 totalMoneySpentOnMap;
-    u32 wildBattleCustomMonId;
+    RogueGiftId wildBattleCustomMonId;
     u16 cachedObjIds[OBJ_EVENT_ID_MULTIPLAYER_COUNT];
     u16 partyRememberedHealth[PARTY_SIZE];
     u16 fruitPunchBerries[PARTY_SIZE];
@@ -1374,7 +1374,7 @@ void Rogue_ModifyCatchRate(u16 species, u16 ball, u16* catchRate, u16* ballMulti
     }
 }
 
-static void ModifyExistingMonToCustomMon(u32 customMonId, struct Pokemon* mon)
+static void ModifyExistingMonToCustomMon(RogueGiftId customMonId, struct Pokemon* mon)
 {
     u32 species = GetMonData(mon, MON_DATA_SPECIES);
     u32 level = GetMonData(mon, MON_DATA_LEVEL);
@@ -1422,7 +1422,7 @@ static void ModifyExistingMonToCustomMon(u32 customMonId, struct Pokemon* mon)
         SetMonData(mon, MON_DATA_NICKNAME, text);
 }
 
-void Rogue_ApplyCustomMonIdToMon(u32 customMonId, struct Pokemon* mon)
+void Rogue_ApplyCustomMonIdToMon(RogueGiftId customMonId, struct Pokemon* mon)
 {
     ModifyExistingMonToCustomMon(customMonId, mon);
 }
@@ -6261,7 +6261,7 @@ void Rogue_PrepareShrineChallenge(void)
     u16 customMoves[MAX_MON_MOVES];
     u16 customMoveCount;
     u16 presetCount = gRoguePokemonProfiles[species].competitiveSetCount;
-    u32 customMonId = RogueGift_CreateDynamicMonIdRawWithTypingChance(UNIQUE_RARITY_EPIC, species, SHRINE_GUARDIAN_TYPING_CHANCE);
+    RogueGiftId customMonId = RogueGift_CreateDynamicMonIdRawWithTypingChance(UNIQUE_RARITY_EPIC, species, SHRINE_GUARDIAN_TYPING_CHANCE);
     u32 temp;
 
     gRogueRun.hasChallengedShrine = TRUE;
@@ -10142,7 +10142,7 @@ void Rogue_Battle_EndWildBattle(void)
 
         if(DidDefeatLegendaryDenMon(gBattleOutcome, wildSpecies))
         {
-            u32 customMonId = RogueGift_GetCustomMonId(&gEnemyParty[0]);
+            RogueGiftId customMonId = RogueGift_GetCustomMonId(&gEnemyParty[0]);
 
             RogueSafari_PushMon(&gEnemyParty[0]);
 
@@ -11467,7 +11467,7 @@ static void FillWithRoamerState(struct Pokemon* mon, u8 level)
     SetMonData(mon, MON_DATA_HP, &temp);
 }
 
-static void ApplyCustomMonToWildBattle(u32 customMonId, struct Pokemon* mon)
+static void ApplyCustomMonToWildBattle(RogueGiftId customMonId, struct Pokemon* mon)
 {
     if(customMonId != 0)
     {
@@ -11501,7 +11501,7 @@ static void TryApplyCustomMon(u16 species, struct Pokemon* mon)
 
         // If we're here, we're allowed to apply unique species
         {
-            u32 customMonId = RogueGift_TryFindEnabledDynamicCustomMonForSpecies(species);
+            RogueGiftId customMonId = RogueGift_TryFindEnabledDynamicCustomMonForSpecies(species);
 
             if(customMonId != 0)
             {
@@ -11598,7 +11598,7 @@ void Rogue_ModifyWildMon(struct Pokemon* mon)
                 if(safariMon->customMonLookup != 0)
                 {
                     u8 idx = safariMon->customMonLookup - 1;
-                    u32 customMonId = gRogueSaveBlock->safariMonCustomIds[idx];
+                    RogueGiftId customMonId = gRogueSaveBlock->safariMonCustomIds[idx];
 
                     if(customMonId & OTID_FLAG_DYNAMIC_CUSTOM_MON)
                     {

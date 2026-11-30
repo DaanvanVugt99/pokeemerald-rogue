@@ -592,7 +592,7 @@ void RogueDebug_GiveDynamicUniqueMon()
 {
 #ifdef ROGUE_DEBUG
     struct Pokemon* mon = &gEnemyParty[0];
-    u32 customMonId = RogueGift_CreateDynamicMonId(gSpecialVar_0x8004, SPECIES_AERODACTYL);
+    RogueGiftId customMonId = RogueGift_CreateDynamicMonId(gSpecialVar_0x8004, SPECIES_AERODACTYL);
 
     RogueGift_CreateMon(customMonId, mon, SPECIES_AERODACTYL, STARTER_MON_LEVEL, 0);
     GiveTradedMonToPlayer(mon);
@@ -2078,7 +2078,7 @@ static void BufferSafariMonDisplayName(u8* dest, u8 const* nickname, u16 nicknam
     }
 }
 
-static bool8 TryGetSafariMonCustomMonId(struct RogueSafariMon const* safariMon, u32* customMonId)
+static bool8 TryGetSafariMonCustomMonId(struct RogueSafariMon const* safariMon, RogueGiftId* customMonId)
 {
     u8 idx;
 
@@ -2149,7 +2149,7 @@ static u8 GetSafariMonPurchaseType(struct RogueSafariMon const* safariMon, u16 p
 
     if(safariMon->customMonLookup != 0)
     {
-        u32 customMonId;
+        RogueGiftId customMonId;
 
         if(TryGetSafariMonCustomMonId(safariMon, &customMonId))
         {
@@ -2348,7 +2348,7 @@ bool8 Rogue_CanPurchaseSafariMon(u16 safariIndex)
 bool8 Rogue_GetSafariMonOfferDetails(u16 safariIndex, struct RogueSafariOfferDetails *details)
 {
     u8 i;
-    u32 customMonId;
+    RogueGiftId customMonId;
     bool8 isCustomMon;
     struct SafariMonPurchaseCost cost;
     struct RogueSafariMon const *safariMon;
@@ -2426,7 +2426,7 @@ static bool8 CreateMonFromSafariMon(struct RogueSafariMon* safariMon, struct Pok
 
     if(safariMon->customMonLookup != 0)
     {
-        u32 customMonId;
+        RogueGiftId customMonId;
 
         if(TryGetSafariMonCustomMonId(safariMon, &customMonId))
             Rogue_ApplyCustomMonIdToMon(customMonId, mon);
@@ -2511,7 +2511,7 @@ void Rogue_BufferSafariMonMissingCostText()
 void Rogue_TryPurchaseSafariMon()
 {
     struct Pokemon mon;
-    u32 customMonId;
+    RogueGiftId customMonId;
     u8 giveResult;
     u8 safariIndex = gSpecialVar_0x8008;
     bool8 isCustomMon;
@@ -2672,7 +2672,7 @@ void Rogue_EnqueueSafariBattle()
 
 void Rogue_BufferSafariMonInfo()
 {
-    u32 customMonId;
+    RogueGiftId customMonId;
     u8 safariIndex = gSpecialVar_0x8008;
 
     if(safariIndex >= ROGUE_SAFARI_TOTAL_MONS || gRogueSaveBlock->safariMons[safariIndex].species == SPECIES_NONE)

@@ -1081,7 +1081,7 @@ static void PrintUniqueMonInfoToWindow(u8 windowId)
 {
     u8 i, line;
     u16 species = RogueGift_GetDynamicUniqueMon(gSpecialVar_0x8004)->species;
-    u32 customMonId = RogueGift_GetDynamicUniqueMon(gSpecialVar_0x8004)->customMonId;
+    RogueGiftId customMonId = RogueGift_GetDynamicUniqueMon(gSpecialVar_0x8004)->customMonId;
     u8 rarity = RogueGift_GetCustomMonRarity(customMonId);
 
     FillWindowPixelBuffer(windowId, PIXEL_FILL(1));

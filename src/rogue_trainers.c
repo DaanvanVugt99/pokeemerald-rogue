@@ -3892,7 +3892,7 @@ static void ApplyBossUnique(u16 trainerNum, struct Pokemon *party, u8 count)
     // Like a Unique den encounter, trainer gifts use the full rarity and typing
     // pools, independent of which gift upgrades the player has in the hub.
     u8 rarity = RogueGift_RollDynamicUniqueRarity(TRUE);
-    u32 gift = RogueGift_CreateDynamicMonIdRaw(rarity, eggSpecies);
+    RogueGiftId gift = RogueGift_CreateDynamicMonIdRaw(rarity, eggSpecies);
     SetMonTrainerId(mon, gift);
     if (RogueGift_GetCustomMonAbilityCount(gift))
     {

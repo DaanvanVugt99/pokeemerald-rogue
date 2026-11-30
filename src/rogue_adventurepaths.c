@@ -1525,9 +1525,9 @@ static u8 FindRoomOfType(struct AdvPathSettings* pathSettings, u16 type)
     return 0;
 }
 
-static u32 GenerateUniqueLegendaryCustomMonId(u16 species)
+static RogueGiftId GenerateUniqueLegendaryCustomMonId(u16 species)
 {
-    u32 customMonId;
+    RogueGiftId customMonId;
     u8 rarity;
     RAND_TYPE rngState;
 
@@ -1546,9 +1546,9 @@ static u32 GenerateUniqueLegendaryCustomMonId(u16 species)
     return customMonId;
 }
 
-static u32 GenerateUniqueDenCustomMonId(u16 species)
+static RogueGiftId GenerateUniqueDenCustomMonId(u16 species)
 {
-    u32 customMonId;
+    RogueGiftId customMonId;
     RAND_TYPE rngState = gRngValue;
 
     // Dynamic custom data uses the general RNG. Seed the complete payload roll,
@@ -1565,12 +1565,12 @@ static u32 GenerateUniqueDenCustomMonId(u16 species)
 }
 
 #ifdef ROGUE_DEBUG
-u32 RogueAdv_Debug_GenerateUniqueLegendaryCustomMonId(u16 species)
+RogueGiftId RogueAdv_Debug_GenerateUniqueLegendaryCustomMonId(u16 species)
 {
     return GenerateUniqueLegendaryCustomMonId(species);
 }
 
-u32 RogueAdv_Debug_GenerateUniqueDenCustomMonId(u16 species)
+RogueGiftId RogueAdv_Debug_GenerateUniqueDenCustomMonId(u16 species)
 {
     return GenerateUniqueDenCustomMonId(species);
 }

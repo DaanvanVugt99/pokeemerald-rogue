@@ -91,7 +91,7 @@ TEST("Full House completes only when an Adventure starts with six Pokemon")
 TEST("A Unique Legend requires the caught Pokemon to be both Unique and Legendary")
 {
     struct Pokemon mon;
-    u32 customMonId;
+    RogueGiftId customMonId;
 
     ResetQuestTestState();
 

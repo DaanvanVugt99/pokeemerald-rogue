@@ -6,6 +6,10 @@
 #include "constants/rogue_route_scenes.h"
 #include "rogue_trials.h"
 
+// Pending and Safari gifts carry the OT traits and two concrete bonus move IDs.
+// Four-byte alignment matches the GBA save records which contain them.
+typedef u64 RogueGiftId __attribute__((aligned(4)));
+
 // Extra data for pokemon in party
 struct RoguePartyMon
 {
@@ -93,7 +97,7 @@ struct RogueAdvPathRoomParams
         {
             u16 species;
             bool8 shinyState;
-            u32 customMonId;
+            RogueGiftId customMonId;
         } uniqueDen;
         struct
         {
@@ -103,7 +107,7 @@ struct RogueAdvPathRoomParams
         struct
         {
             bool8 shinyState;
-            u32 customMonId;
+            RogueGiftId customMonId;
         } legendary;
         struct 
         {
@@ -738,7 +742,7 @@ struct AdventureReplay
 
 struct UniqueMon
 {
-    u32 customMonId;
+    RogueGiftId customMonId;
     u16 species;
     u16 countDown;
 };
@@ -757,7 +761,7 @@ struct RogueSaveBlock
     struct RogueDaycarePokemon daycarePokemon[DAYCARE_SLOT_COUNT];
     struct UniqueMon dynamicUniquePokemon[DYNAMIC_UNIQUE_MON_COUNT];
     struct AdventureReplay adventureReplay[ROGUE_ADVENTURE_REPLAY_COUNT];
-    u32 safariMonCustomIds[ROGUE_SAFARI_TOTAL_CUSTOM_MONS];
+    RogueGiftId safariMonCustomIds[ROGUE_SAFARI_TOTAL_CUSTOM_MONS];
     u32 registeredRideMonCustomId;
     u8 monMasteryFlags[MON_MASTERY_BYTE_COUNT];
     struct RogueHubMap hubMap;

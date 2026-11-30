@@ -40,11 +40,11 @@ static EWRAM_DATA struct SafariData sSafariData = {0};
 static void ZeroSafariMon(struct RogueSafariMon* mon);
 static u8 AllocSafariMonSlotFor(struct BoxPokemon* mon);
 static u8 FreeSafariMonSlotCount();
-static u8 AllocCustomMonSafariSlot(u32 customMonId, u8 forSafariIndex);
+static u8 AllocCustomMonSafariSlot(RogueGiftId customMonId, u8 forSafariIndex);
 
 static void PushBoxMonInternal(struct BoxPokemon* monToCopy, bool32 isLowPriority)
 {
-    u32 customMonId;
+    RogueGiftId customMonId;
     u8 index = AllocSafariMonSlotFor(monToCopy);
     struct RogueSafariMon* writeMon = &gRogueSaveBlock->safariMons[index];
 
@@ -411,7 +411,7 @@ static u8 AllocSafariMonSlotFor(struct BoxPokemon* mon)
     return 0;
 }
 
-static u8 AllocCustomMonSafariSlot(u32 customMonId, u8 forSafariIndex)
+static u8 AllocCustomMonSafariSlot(RogueGiftId customMonId, u8 forSafariIndex)
 {
     u8 i;
     bool8 customMonSlotInUse[ROGUE_SAFARI_TOTAL_CUSTOM_MONS] = {0};
@@ -457,10 +457,9 @@ static u8 AllocCustomMonSafariSlot(u32 customMonId, u8 forSafariIndex)
         // Find first mon of priority and give back it's slot
         for(i = 0; i < ROGUE_SAFARI_TOTAL_MONS; ++i)
         {
-            if(i == forSafariIndex || gRogueSaveBlock->safariMons[i].customMonLookup == 0)
-                continue;
-
             idx = (offset + i) % ROGUE_SAFARI_TOTAL_MONS;
+            if(idx == forSafariIndex || gRogueSaveBlock->safariMons[idx].customMonLookup == 0)
+                continue;
 
             if(gRogueSaveBlock->safariMons[idx].priorityCounter == lowestPriority)
             {
@@ -623,7 +622,7 @@ static void DebugPushSafariMon(u16 species, u8 indexInRange, bool8 legendary)
 
         {
             u8 attempts;
-            u32 customMonId = 0;
+            RogueGiftId customMonId = 0;
             bool8 forceUniqueTyping = (indexInRange % 12) == 3;
 
             for(attempts = 0; attempts < 16; ++attempts)

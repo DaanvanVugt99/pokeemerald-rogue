@@ -512,6 +512,16 @@ static u32 GetOtIdAtSlot(u8 slot)
     }
 }
 
+static RogueGiftId GetViewedGiftId(void)
+{
+    if (!sPokedexMenu->viewOtId)
+        return CUSTOM_MON_NONE;
+    u8 slot = sPokedexMenu->partySlot;
+    struct Pokemon *mon = sPokedexViewReq.inBattleScreen
+        ? &GetBattlerParty(slot)[gBattlerPartyIndexes[slot]] : &gPlayerParty[slot];
+    return RogueGift_GetCustomMonId(mon);
+}
+
 static u32 GetHpAtSlot(u8 slot)
 {
     if(sPokedexViewReq.inBattleScreen)
@@ -1740,7 +1750,7 @@ static u16 GetMaxMoveScrollOffset()
     u8 i;
     u16 count = 0;
     u16 species = sPokedexMenu->viewBaseSpecies;
-    u32 customMonId = RogueGift_GetCustomMonIdBySpecies(species, sPokedexMenu->viewOtId);
+    RogueGiftId customMonId = GetViewedGiftId();
     
     // Custom moves
     if(customMonId)
@@ -1820,7 +1830,7 @@ static void DisplayMonMovesText()
     // Custom moves
     if(sPokedexMenu->viewOtId)
     {
-        u32 customMonId = RogueGift_GetCustomMonIdBySpecies(species, sPokedexMenu->viewOtId);
+        RogueGiftId customMonId = GetViewedGiftId();
         if(customMonId != 0)
         {
             u16 customMoveCount = RogueGift_GetCustomMonMoveCount(customMonId);
