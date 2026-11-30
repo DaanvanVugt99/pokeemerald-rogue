@@ -1,6 +1,7 @@
 #include "global.h"
 
 #include "constants/abilities.h"
+#include "constants/battle.h"
 #include "constants/event_objects.h"
 #include "constants/event_object_movement.h"
 #include "constants/flags.h"
@@ -18,6 +19,7 @@
 
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "battle.h"
 #include "battle_main.h"
 #include "characters.h"
 #include "daycare.h"
@@ -54,6 +56,7 @@
 #include "rogue_route_events.h"
 #include "rogue_route_scene_internal.h"
 #include "rogue_route_scenes.h"
+#include "rogue_safari.h"
 #include "rogue_settings.h"
 #include "rogue_trainers.h"
 #include "rogue_trials.h"
@@ -69,6 +72,9 @@ extern const u8 Rogue_RouteEvent_AnomalousFossilOffer[];
 extern const u8 Rogue_RouteEvent_AnomalousFossilRestoration[];
 extern const u8 Rogue_RouteEvent_AnomalousFossilProp[];
 extern const u8 Rogue_RouteEvent_FossilWorkbench[];
+extern const u8 Rogue_RouteEvent_BloodmoonOffer[];
+extern const u8 Rogue_RouteEvent_BloodmoonTrack[];
+extern const u8 Rogue_RouteEvent_BloodmoonBattle[];
 extern const u8 Rogue_RouteEvent_ForbiddenStoneOffer[];
 extern const u8 Rogue_RouteEvent_ForbiddenStoneSoul[];
 extern const u8 Rogue_RouteEvent_ForbiddenStonePayoff[];
@@ -218,6 +224,25 @@ static bool8 CanShowAnomalousFossilOffer(u8 roomId)
     return !RogueAdventureQuests_HasDefinition(ROGUE_ADVENTURE_QUEST_DEFINITION_ANOMALOUS_FOSSIL)
         && Rogue_GetCurrentDifficulty() < ROGUE_CHAMP_START_DIFFICULTY
         && CountEligibleAnomalousFossils() != 0;
+}
+
+static bool8 CanShowBloodmoonOffer(u8 roomId UNUSED)
+{
+#ifdef ROGUE_EXPANSION
+    u8 difficulty = Rogue_GetCurrentDifficulty();
+
+    // Leave multiple boss segments for the two follow-up route scenes.
+    return difficulty >= ROGUE_GYM_MID_DIFFICULTY + 2
+        && difficulty < ROGUE_CHAMP_START_DIFFICULTY - 2
+        && !Rogue_IsVictoryLapActive()
+        && !RogueTrial_IsActive()
+        && !FlagGet(FLAG_ROGUE_BLOODMOON_SECURED)
+        && !RogueAdventureQuests_HasDefinition(ROGUE_ADVENTURE_QUEST_DEFINITION_BLOODMOON)
+        && (RoguePokedex_GetDexVariant() == POKEDEX_VARIANT_ROGUE_MODERN
+            || RoguePokedex_IsBaseSpeciesEnabled(SPECIES_URSALUNA));
+#else
+    return FALSE;
+#endif
 }
 
 static bool8 CanShowForbiddenStoneOffer(u8 roomId)
@@ -538,6 +563,18 @@ static void ExpandAnomalousFossilOfferPayload(struct RogueRouteSceneRequest *req
     request->requestedItem = sAnomalousFossilItems[fossilIndex];
     request->rewardItem = RogueAdventureQuests_GetFossilSpecies(request->requestedItem);
     request->rewardAmount = payload >> FOSSIL_PAYLOAD_SEED_SHIFT;
+}
+
+static bool8 SelectBloodmoonOfferPayload(const struct RogueRouteSceneRequest *request UNUSED, struct RogueRouteSceneRng *rng, u32 *payload)
+{
+    *payload = RogueRouteSceneRng_Next(rng);
+    return TRUE;
+}
+
+static void ExpandBloodmoonOfferPayload(struct RogueRouteSceneRequest *request, u32 payload)
+{
+    request->primaryGraphicsId = OBJ_EVENT_GFX_HIKER;
+    request->rewardAmount = payload;
 }
 
 static bool8 SelectForbiddenStoneOfferPayload(const struct RogueRouteSceneRequest *request, struct RogueRouteSceneRng *rng, u32 *payload)
@@ -1765,6 +1802,122 @@ static u8 CountForbiddenStoneSouls(u8 progress)
     }
 
     return count;
+}
+
+void RogueRouteEvents_TryAcceptBloodmoonQuest(void)
+{
+    struct RogueRouteSceneRequest scene;
+    struct RogueAdventureQuestCreateParams params = {.target = 2};
+
+    gSpecialVar_Result = ROGUE_ROUTE_EVENT_RESULT_FAILED;
+    if(!RogueRouteScenes_GetCurrentInteractionRequest(&scene)
+        || scene.recipeId != ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_OFFER
+        || RogueRouteScenes_GetState(scene.sceneSlot) != ROGUE_ROUTE_EVENT_STATE_NOT_STARTED
+        || !CanShowBloodmoonOffer(gRogueRun.adventureRoomId))
+        return;
+
+    params.payload[0] = scene.rewardAmount;
+    if(RogueAdventureQuests_Create(ROGUE_ADVENTURE_QUEST_DEFINITION_BLOODMOON, &params) == ROGUE_ADVENTURE_QUEST_INVALID_ID)
+        return;
+
+    RogueRouteScenes_SetState(scene.sceneSlot, ROGUE_ROUTE_EVENT_STATE_ACTIVE);
+    gSpecialVar_Result = ROGUE_ROUTE_EVENT_RESULT_SUCCESS;
+}
+
+void RogueRouteEvents_InspectBloodmoonTrack(void)
+{
+    struct RogueRouteSceneRequest scene;
+
+    gSpecialVar_Result = ROGUE_ROUTE_EVENT_RESULT_FAILED;
+    if(!RogueRouteScenes_GetCurrentInteractionRequest(&scene)
+        || scene.recipeId != ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_TRACKS
+        || scene.lotRole >= 2
+        || !RogueAdventureQuests_EmitSignalForQuest(
+            scene.ownerQuestId, ROGUE_ADVENTURE_QUEST_SIGNAL_OBJECTIVE_PROGRESS, 1 << scene.lotRole))
+        return;
+
+    RogueRouteScenes_SetState(scene.sceneSlot, RogueAdventureQuests_IsProgressTargetMet(scene.ownerQuestId)
+        ? ROGUE_ROUTE_EVENT_STATE_COMPLETED
+        : ROGUE_ROUTE_EVENT_STATE_ACTIVE);
+    gSpecialVar_Result = ROGUE_ROUTE_EVENT_RESULT_SUCCESS;
+}
+
+void RogueRouteEvents_PrepareBloodmoonBattle(void)
+{
+    gSpecialVar_Result = ROGUE_ROUTE_EVENT_RESULT_FAILED;
+#ifdef ROGUE_EXPANSION
+    struct RogueRouteSceneRequest scene;
+    const struct RogueAdventureQuest *quest;
+    RAND_TYPE originalRng;
+
+    if(!RogueRouteScenes_GetCurrentInteractionRequest(&scene)
+        || scene.recipeId != ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_BATTLE
+        || RogueRouteScenes_GetState(scene.sceneSlot) != ROGUE_ROUTE_EVENT_STATE_NOT_STARTED
+        || FlagGet(FLAG_ROGUE_BLOODMOON_SECURED))
+        return;
+
+    quest = RogueAdventureQuests_Get(scene.ownerQuestId);
+    if(quest == NULL || quest->definitionId != ROGUE_ADVENTURE_QUEST_DEFINITION_BLOODMOON || quest->nodeId != 1)
+        return;
+
+    originalRng = gRngValue;
+    SeedRng(quest->payload[0]);
+    ZeroEnemyPartyMons();
+    CreateMon(&gEnemyParty[0], SPECIES_URSALUNA_BLOODMOON, Rogue_CalculateBossMonLvl(),
+        USE_RANDOM_IVS, FALSE, 0, OT_ID_RANDOM_NO_SHINY, 0);
+    // Keep Blood Moon in the encounter moveset even below its learn level.
+    if(GiveMoveToMon(&gEnemyParty[0], MOVE_BLOOD_MOON) == MON_HAS_MAX_MOVES)
+        SetMonMoveSlot(&gEnemyParty[0], MOVE_BLOOD_MOON, MAX_MON_MOVES - 1);
+    gRngValue = originalRng;
+
+    RogueRouteScenes_SetState(scene.sceneSlot, ROGUE_ROUTE_EVENT_STATE_ACTIVE);
+    gSpecialVar_Result = ROGUE_ROUTE_EVENT_RESULT_SUCCESS;
+#endif
+}
+
+bool8 RogueRouteEvents_IsBloodmoonBattle(void)
+{
+#ifdef ROGUE_EXPANSION
+    struct RogueRouteSceneRequest scene;
+
+    return Rogue_IsRunActive()
+        && (gBattleTypeFlags & BATTLE_TYPE_LEGENDARY)
+        && GetMonData(&gEnemyParty[0], MON_DATA_SPECIES) == SPECIES_URSALUNA_BLOODMOON
+        && RogueRouteScenes_GetCurrentInteractionRequest(&scene)
+        && scene.recipeId == ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_BATTLE
+        && RogueRouteScenes_GetState(scene.sceneSlot) == ROGUE_ROUTE_EVENT_STATE_ACTIVE;
+#else
+    return FALSE;
+#endif
+}
+
+void RogueRouteEvents_OnAcceptBloodmoon(struct Pokemon *mon)
+{
+    if(!FlagGet(FLAG_ROGUE_BLOODMOON_SECURED) && RogueRouteEvents_IsBloodmoonBattle())
+    {
+        RogueSafari_ReserveBloodmoon(mon);
+        FlagSet(FLAG_ROGUE_BLOODMOON_SECURED);
+    }
+}
+
+void RogueRouteEvents_FinishBloodmoonBattle(void)
+{
+    struct RogueRouteSceneRequest scene;
+
+    gSpecialVar_Result = ROGUE_ROUTE_EVENT_RESULT_FAILED;
+    if(!RogueRouteScenes_GetCurrentInteractionRequest(&scene)
+        || scene.recipeId != ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_BATTLE)
+        return;
+
+    if(FlagGet(FLAG_ROGUE_BLOODMOON_SECURED))
+    {
+        RogueRouteScenes_SetState(scene.sceneSlot, ROGUE_ROUTE_EVENT_STATE_COMPLETED);
+        gSpecialVar_Result = ROGUE_ROUTE_EVENT_RESULT_SUCCESS;
+    }
+    else
+    {
+        RogueAdventureQuests_Remove(scene.ownerQuestId);
+    }
 }
 
 void RogueRouteEvents_TryAcceptForbiddenStoneQuest(void)

@@ -44,6 +44,7 @@
 #include "rogue_route_events.h"
 #include "rogue_route_scene_internal.h"
 #include "rogue_route_scenes.h"
+#include "rogue_safari.h"
 #include "rogue_trainers.h"
 #include "shop.h"
 #include "strings.h"
@@ -4038,6 +4039,125 @@ TEST("Tide Salvage claims one seeded water reward atomically")
     gRogueRun.adventureRoomId = originalRoomId;
 }
 
+#ifdef ROGUE_EXPANSION
+TEST("Bloodmoon Trail advances after both tracks and reserves only an accepted catch")
+{
+    struct BloodmoonTestBackup
+    {
+        struct RogueAdvPath path;
+        struct RogueRunData run;
+        struct RogueSafariMon safari[ROGUE_SAFARI_TOTAL_MONS];
+        struct Pokemon enemyParty[PARTY_SIZE];
+    } *backup = Alloc(sizeof(*backup));
+    struct RogueRouteSceneRequest scene;
+    struct Pokemon turnoverMon;
+    u32 originalBattleFlags = gBattleTypeFlags;
+    u8 originalRoomId;
+    u16 originalState = VarGet(VAR_ROGUE_ROUTE_EVENT_STATE);
+    u16 originalHistory = VarGet(VAR_ROGUE_ROUTE_EVENT_HISTORY);
+    u16 originalHistory2 = VarGet(VAR_ROGUE_ROUTE_EVENT_HISTORY_2);
+    u8 originalDex = RoguePokedex_GetDexVariant();
+    u8 questId;
+    u8 i;
+    u8 reservedCount = 0;
+    bool8 originalRunActive = FlagGet(FLAG_ROGUE_RUN_ACTIVE);
+    bool8 originalSecured = FlagGet(FLAG_ROGUE_BLOODMOON_SECURED);
+
+    EXPECT(backup != NULL);
+    backup->run = gRogueRun;
+    memcpy(backup->safari, gRogueSaveBlock->safariMons, sizeof(backup->safari));
+    memcpy(backup->enemyParty, gEnemyParty, sizeof(backup->enemyParty));
+    memset(gRogueSaveBlock->safariMons, 0, sizeof(backup->safari));
+    SetupCurrentEvent(&backup->path, &originalRoomId);
+    ClearAdventureQuestSlotsForRouteTest();
+    VarSet(VAR_ROGUE_ROUTE_EVENT_STATE, 0);
+    VarSet(VAR_ROGUE_ROUTE_EVENT_HISTORY, 0);
+    VarSet(VAR_ROGUE_ROUTE_EVENT_HISTORY_2, 0);
+    FlagSet(FLAG_ROGUE_RUN_ACTIVE);
+    FlagClear(FLAG_ROGUE_BLOODMOON_SECURED);
+    RoguePokedex_SetDexVariant(POKEDEX_VARIANT_DEFAULT);
+    Rogue_SetCurrentDifficulty(6);
+    EXPECT_EQ(RoguePokedex_GetDexVariant(), POKEDEX_VARIANT_DEFAULT);
+
+    gRogueAdvPath.rooms[0].roomParams.roomIdx = FindRouteForRecipe(ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_OFFER);
+    SetDebugPlacement(ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_OFFER, 0, ROGUE_ADVENTURE_QUEST_INVALID_ID);
+    EXPECT(GetPlacementByRecipe(ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_OFFER, &scene));
+    EXPECT_EQ(RogueRouteScenes_GetState(scene.sceneSlot), ROGUE_ROUTE_EVENT_STATE_NOT_STARTED);
+    SelectPlacement(&scene);
+    RogueRouteEvents_TryAcceptBloodmoonQuest();
+    EXPECT_EQ(gSpecialVar_Result, ROGUE_ROUTE_EVENT_RESULT_SUCCESS);
+    questId = RogueAdventureQuests_FindByDefinition(ROGUE_ADVENTURE_QUEST_DEFINITION_BLOODMOON);
+    EXPECT_NE(questId, ROGUE_ADVENTURE_QUEST_INVALID_ID);
+
+    gRogueAdvPath.roomCount = 3;
+    gRogueRun.adventureRoomId = 1;
+    gRogueAdvPath.rooms[1].roomType = ADVPATH_ROOM_ROUTE;
+    gRogueAdvPath.rooms[1].roomParams.roomIdx = FindRouteForRecipe(ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_TRACKS);
+    RogueRouteScenes_GenerateRoom(&gRogueAdvPath.rooms[1]);
+    RogueRouteScenes_OnEnterRoute();
+    EXPECT_EQ(RogueRouteScenes_GetPlacementCount(), 2);
+    EXPECT(RogueRouteScenes_GetPlacementRequest(0, &scene));
+    SelectPlacement(&scene);
+    RogueRouteEvents_InspectBloodmoonTrack();
+    RogueRouteEvents_InspectBloodmoonTrack();
+    EXPECT(!RogueAdventureQuests_IsProgressTargetMet(questId));
+    EXPECT(RogueRouteScenes_GetPlacementRequest(1, &scene));
+    SelectPlacement(&scene);
+    RogueRouteEvents_InspectBloodmoonTrack();
+    EXPECT(RogueAdventureQuests_IsProgressTargetMet(questId));
+    RogueRouteScenes_OnExitRoute();
+    EXPECT_EQ((u8)RogueAdventureQuests_Get(questId)->nodeId, 1);
+
+    gRogueRun.adventureRoomId = 2;
+    gRogueAdvPath.rooms[2].roomType = ADVPATH_ROOM_ROUTE;
+    gRogueAdvPath.rooms[2].roomParams.roomIdx = FindRouteForRecipe(ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_BATTLE);
+    RogueRouteScenes_GenerateRoom(&gRogueAdvPath.rooms[2]);
+    RogueRouteScenes_OnEnterRoute();
+    EXPECT(GetPlacementByRecipe(ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_BATTLE, &scene));
+    SelectPlacement(&scene);
+    RogueRouteEvents_PrepareBloodmoonBattle();
+    EXPECT_EQ(gSpecialVar_Result, ROGUE_ROUTE_EVENT_RESULT_SUCCESS);
+    EXPECT(!FlagGet(FLAG_ROGUE_BLOODMOON_SECURED));
+
+    gBattleTypeFlags = BATTLE_TYPE_LEGENDARY;
+    EXPECT(RogueRouteEvents_IsBloodmoonBattle());
+    EXPECT_EQ(GetMonData(&gEnemyParty[0], MON_DATA_SPECIES), SPECIES_URSALUNA_BLOODMOON);
+    Rogue_DiscardedCaughtMon(&gEnemyParty[0]);
+    EXPECT(!FlagGet(FLAG_ROGUE_BLOODMOON_SECURED));
+    EXPECT(!gEnemyParty[0].rogueExtraData.isSafariIllegal);
+    for(i = 0; i < ARRAY_COUNT(backup->safari); ++i)
+        EXPECT_EQ((u16)gRogueSaveBlock->safariMons[i].species, SPECIES_NONE);
+
+    RogueRouteEvents_OnAcceptBloodmoon(&gEnemyParty[0]);
+    EXPECT(FlagGet(FLAG_ROGUE_BLOODMOON_SECURED));
+    EXPECT(gEnemyParty[0].rogueExtraData.isSafariIllegal);
+    RogueRouteEvents_FinishBloodmoonBattle();
+    EXPECT_EQ(gSpecialVar_Result, ROGUE_ROUTE_EVENT_RESULT_SUCCESS);
+    RogueRouteScenes_OnExitRoute();
+    EXPECT(RogueAdventureQuests_Get(questId) == NULL);
+
+    CreateMon(&turnoverMon, SPECIES_MAGIKARP, 5, 0, FALSE, 0, OT_ID_PLAYER_ID, 0);
+    for(i = 0; i < ROGUE_SAFARI_TOTAL_MONS; ++i)
+        RogueSafari_PushBoxMon(&turnoverMon.box);
+    for(i = 0; i < ROGUE_SAFARI_TOTAL_MONS; ++i)
+        reservedCount += gRogueSaveBlock->safariMons[i].species == SPECIES_URSALUNA_BLOODMOON;
+    EXPECT_EQ(reservedCount, 1);
+
+    gBattleTypeFlags = originalBattleFlags;
+    memcpy(gEnemyParty, backup->enemyParty, sizeof(backup->enemyParty));
+    memcpy(gRogueSaveBlock->safariMons, backup->safari, sizeof(backup->safari));
+    RestoreFlag(FLAG_ROGUE_BLOODMOON_SECURED, originalSecured);
+    RestoreFlag(FLAG_ROGUE_RUN_ACTIVE, originalRunActive);
+    RoguePokedex_SetDexVariant(originalDex);
+    VarSet(VAR_ROGUE_ROUTE_EVENT_STATE, originalState);
+    VarSet(VAR_ROGUE_ROUTE_EVENT_HISTORY, originalHistory);
+    VarSet(VAR_ROGUE_ROUTE_EVENT_HISTORY_2, originalHistory2);
+    gRogueAdvPath = backup->path;
+    gRogueRun = backup->run;
+    Free(backup);
+}
+#endif
+
 TEST("All existing route events are registered through declarative tables")
 {
     static const u8 sExpectedQuestDefinitions[ROGUE_ROUTE_SCENE_RECIPE_COUNT] =
@@ -4055,6 +4175,9 @@ TEST("All existing route events are registered through declarative tables")
         [ROGUE_ROUTE_SCENE_RECIPE_APRICORN_ARTISAN] = ROGUE_ADVENTURE_QUEST_DEFINITION_APRICORN_CRAFTING,
         [ROGUE_ROUTE_SCENE_RECIPE_MYSTERY_EGG_COURIER] = ROGUE_ADVENTURE_QUEST_DEFINITION_MYSTERY_EGG_COURIER,
         [ROGUE_ROUTE_SCENE_RECIPE_FIELD_REPAIR_BENCH] = ROGUE_ADVENTURE_QUEST_DEFINITION_FIELD_REPAIR_BENCH,
+        [ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_OFFER] = ROGUE_ADVENTURE_QUEST_DEFINITION_BLOODMOON,
+        [ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_TRACKS] = ROGUE_ADVENTURE_QUEST_DEFINITION_BLOODMOON,
+        [ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_BATTLE] = ROGUE_ADVENTURE_QUEST_DEFINITION_BLOODMOON,
     };
     static const u8 sExpectedFallbackRecipes[] =
     {
@@ -4072,6 +4195,7 @@ TEST("All existing route events are registered through declarative tables")
         ROGUE_ROUTE_SCENE_RECIPE_BREEDERS_EXCHANGE,
         ROGUE_ROUTE_SCENE_RECIPE_BURIED_CACHE,
         ROGUE_ROUTE_SCENE_RECIPE_TIDE_SALVAGE,
+        ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_OFFER,
     };
     u8 i;
 
@@ -4093,7 +4217,7 @@ TEST("All existing route events are registered through declarative tables")
         EXPECT(fallback != NULL);
         EXPECT_EQ(fallback->recipeId, sExpectedFallbackRecipes[i]);
         EXPECT(fallback->isEligible != NULL);
-        EXPECT_EQ(fallback->weight, i == 4 || i == 5 ? 25 : 50);
+        EXPECT_EQ(fallback->weight, fallback->recipeId == ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_OFFER ? 10 : (i == 4 || i == 5 ? 25 : 50));
     }
     EXPECT_EQ(
         RogueRouteEvents_GetFallbackDefinition(4)->familyId,

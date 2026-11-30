@@ -45,7 +45,7 @@ script Rogue_Area_SafariZone_InteractPC
             }
 
         case 1:
-            msgbox(format("This will dismiss any Pokémon currently housed in the Safari Lab.\pAre you sure you want to do this?"), MSGBOX_YESNO)
+            msgbox(format("This will dismiss all unreserved Pokémon currently housed in the Safari Lab.\pAre you sure you want to do this?"), MSGBOX_YESNO)
 
             if(var(VAR_RESULT) == YES)
             {

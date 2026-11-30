@@ -25,6 +25,7 @@
 #include "rogue_save.h"
 #include "rogue_safari.h"
 
+#define RESERVED_SAFARI_PRIORITY 255
 #define INVALID_SAFARI_MON_IDX 255
 
 struct SafariData
@@ -80,6 +81,17 @@ static void PushBoxMonInternal(struct BoxPokemon* monToCopy, bool32 isLowPriorit
         // Shinies will last much longer than regular mons
         writeMon->priorityCounter += ROGUE_SAFARI_TOTAL_MONS / 2;
     }
+}
+
+void RogueSafari_ReserveBloodmoon(struct Pokemon *mon)
+{
+    u8 index = AllocSafariMonSlotFor(&mon->box);
+    struct RogueSafariMon *entry = &gRogueSaveBlock->safariMons[index];
+
+    ZeroSafariMon(entry);
+    RogueSafari_CopyToSafariMon(&mon->box, entry);
+    entry->priorityCounter = RESERVED_SAFARI_PRIORITY;
+    mon->rogueExtraData.isSafariIllegal = TRUE;
 }
 
 void RogueSafari_PushMon(struct Pokemon* mon)
@@ -369,6 +381,9 @@ static u8 AllocSafariMonSlotFor(struct BoxPokemon* mon)
         // Count down priorities
         for(i = startIndex; i <= endIndex; ++i)
         {
+            if(gRogueSaveBlock->safariMons[i].priorityCounter == RESERVED_SAFARI_PRIORITY)
+                continue;
+
             if(gRogueSaveBlock->safariMons[i].priorityCounter != 0)
                 --gRogueSaveBlock->safariMons[i].priorityCounter;
 
@@ -383,7 +398,8 @@ static u8 AllocSafariMonSlotFor(struct BoxPokemon* mon)
         {
             idx = startIndex + (offset + i - startIndex) % (endIndex - startIndex + 1);
 
-            if(gRogueSaveBlock->safariMons[idx].priorityCounter == lowestPriority)
+            if(gRogueSaveBlock->safariMons[idx].priorityCounter != RESERVED_SAFARI_PRIORITY
+                && gRogueSaveBlock->safariMons[idx].priorityCounter == lowestPriority)
             {
                 return idx;
             }
@@ -546,7 +562,10 @@ void RogueSafari_ResetAllRegularEntries()
     u8 i;
 
     for (i = 0; i < ROGUE_SAFARI_LEGENDS_START_INDEX; ++i)
-        ZeroSafariMon(&gRogueSaveBlock->safariMons[i]);
+    {
+        if(gRogueSaveBlock->safariMons[i].priorityCounter != RESERVED_SAFARI_PRIORITY)
+            ZeroSafariMon(&gRogueSaveBlock->safariMons[i]);
+    }
 }
 
 void RogueSafari_ResetAllLegendEntries()

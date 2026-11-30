@@ -57,6 +57,18 @@ static const u8 sText_FindCamp[] = _("Track down the thieves and recover the Tra
 static const u8 sText_CampReady[] = _("The thieves are camped somewhere along this route.\nReward: Large Bundle + ¥5,000");
 static const u8 sText_ReturnCase[] = _("Take the recovered Trade Case back to the merchant.\nReward: Large Bundle + ¥5,000");
 static const u8 sText_MerchantReady[] = _("The caravan merchant is waiting along this route.\nReward: Large Bundle + ¥5,000");
+static const u8 sText_BloodmoonTitle[] = _("Bloodmoon Trail");
+static const u8 sText_FindBloodmoonTracks[] = _("Find two tracks on a later route.");
+static const u8 sText_BloodmoonTracksReady[] = _("Inspect both tracks on this route.");
+static const u8 sText_FindBloodmoon[] = _("Find the tracker on a later route.\nCatch Bloodmoon Ursaluna.");
+static const u8 sText_BloodmoonReady[] = _("Speak to the tracker on this route.\nCatch Bloodmoon Ursaluna.");
+
+static bool8 BuildBloodmoonScene(const struct RogueAdventureQuest *quest UNUSED, struct RogueRouteSceneRequest *request)
+{
+    request->primaryGraphicsId = OBJ_EVENT_GFX_HIKER;
+    return TRUE;
+}
+
 static const u8 sText_AnomalousFossilTitle[] = _("Anomalous Fossil");
 static const u8 sText_FindFossilResearcher[] = _("Find the researcher who can restore this fossil.\nReward: Rare Unique {STR_VAR_2}");
 static const u8 sText_FossilResearcherReady[] = _("The fossil researcher is waiting along this route.\nReward: Rare Unique {STR_VAR_2}");

@@ -108,8 +108,38 @@ static const struct RogueAdventureQuestNodeDefinition sFieldRepairBenchNodes[] =
     },
 };
 
+static const struct RogueAdventureQuestNodeDefinition sBloodmoonNodes[] =
+{
+    {
+        .activeDescription = sText_FindBloodmoonTracks,
+        .readyDescription = sText_BloodmoonTracksReady,
+        .sceneRecipeId = ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_TRACKS,
+        .nextNodeId = 1,
+        .progressSignal = ROGUE_ADVENTURE_QUEST_SIGNAL_OBJECTIVE_PROGRESS,
+        .completionSignal = ROGUE_ADVENTURE_QUEST_SIGNAL_SCENE_COMPLETED,
+        .flags = ROGUE_ADVENTURE_QUEST_NODE_FLAG_ROUTE_SCENE | ROGUE_ADVENTURE_QUEST_NODE_FLAG_PROGRESS_SET_BITS,
+        .routeDelay = 1,
+    },
+    {
+        .activeDescription = sText_FindBloodmoon,
+        .readyDescription = sText_BloodmoonReady,
+        .sceneRecipeId = ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_BATTLE,
+        .nextNodeId = ROGUE_ADVENTURE_QUEST_NODE_COMPLETE,
+        .completionSignal = ROGUE_ADVENTURE_QUEST_SIGNAL_SCENE_COMPLETED,
+        .flags = ROGUE_ADVENTURE_QUEST_NODE_FLAG_ROUTE_SCENE,
+        .routeDelay = 1,
+    },
+};
+
 static const struct RogueAdventureQuestDefinition sQuestDefinitions[ROGUE_ADVENTURE_QUEST_DEFINITION_COUNT] =
 {
+    [ROGUE_ADVENTURE_QUEST_DEFINITION_BLOODMOON] =
+    {
+        .title = sText_BloodmoonTitle,
+        .nodes = sBloodmoonNodes,
+        .buildSceneRequest = BuildBloodmoonScene,
+        .nodeCount = ARRAY_COUNT(sBloodmoonNodes),
+    },
     [ROGUE_ADVENTURE_QUEST_DEFINITION_STOLEN_TRADE_CASE] =
     {
         .title = sText_StolenTradeCaseTitle,

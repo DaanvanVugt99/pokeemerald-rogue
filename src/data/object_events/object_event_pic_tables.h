@@ -5485,6 +5485,7 @@ static const struct SpriteFrameImage sPicTable_RoutePropStonePile[] = {obj_frame
 static const struct SpriteFrameImage sPicTable_RoutePropSplitRock[] = {obj_frame_tiles(gObjectEventPic_RoutePropSplitRock)};
 static const struct SpriteFrameImage sPicTable_RoutePropDriftwood[] = {obj_frame_tiles(gObjectEventPic_RoutePropDriftwood)};
 static const struct SpriteFrameImage sPicTable_RoutePropDigMound[] = {obj_frame_tiles(gObjectEventPic_RoutePropDigMound)};
+static const struct SpriteFrameImage sPicTable_UrsalunaTrack[] = {obj_frame_tiles(gObjectEventPic_UrsalunaTrack)};
 static const struct SpriteFrameImage sPicTable_RoutePropRoundStone[] = {obj_frame_tiles(gObjectEventPic_RoutePropRoundStone)};
 static const struct SpriteFrameImage sPicTable_RoutePropApricornTree[] =
 {

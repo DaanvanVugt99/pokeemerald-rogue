@@ -5,6 +5,10 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Added Bloodmoon Trail, a rare late-run route quest with two Ursaring paw prints
+  and a catchable Eclipse encounter. Keeping the catch reserves it in the
+  Safari Zone and retires the hunt for that save.
+
 - Gave Bloodmoon Ursaluna the unique Ability Totality, which makes Blood Moon Dark-type during Eclipse.
 
 - Restored the original Stealth Rock shading, Reflect highlights, and Tailwind animation in the battle overlay.

@@ -1579,6 +1579,7 @@ void Rogue_OnAcceptCaughtMon(struct Pokemon *mon)
         bool8 isUnique;
         u16 species = GetMonData(mon, MON_DATA_SPECIES);
 
+        RogueRouteEvents_OnAcceptBloodmoon(mon);
         RogueTrial_OnCaughtMon();
         VarSet(VAR_ROGUE_TOTAL_RUN_CATCHES, VarGet(VAR_ROGUE_TOTAL_RUN_CATCHES) + 1);
 
@@ -1610,7 +1611,7 @@ void Rogue_ModifyEggMon(struct Pokemon *mon)
 
 void Rogue_DiscardedCaughtMon(struct Pokemon *mon)
 {
-    if(Rogue_IsRunActive())
+    if(Rogue_IsRunActive() && !RogueRouteEvents_IsBloodmoonBattle())
     {
         // Don't track discarded mons for catching contest unless they're shiny
         if(Rogue_IsCatchingContestActive() && !IsMonShiny(mon))

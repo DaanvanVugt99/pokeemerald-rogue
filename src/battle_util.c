@@ -61,6 +61,7 @@
 
 #include "rogue_controller.h"
 #include "rogue_charms.h"
+#include "rogue_route_events.h"
 #include "rogue_safari.h"
 #include "rogue_quest.h"
 #include "rogue_pokedex.h"
@@ -5795,6 +5796,9 @@ static const u8 *TryStartWorldPrismFieldEffect(u32 battler)
 
 static u8 GetInitialBattleWeather()
 {
+    if(RogueRouteEvents_IsBloodmoonBattle())
+        return WEATHER_ECLIPSE;
+
     // Instant weather override to avoid anims
     if(Rogue_IsVictoryLapActive())
         return VarGet(VAR_ROGUE_DESIRED_WEATHER);

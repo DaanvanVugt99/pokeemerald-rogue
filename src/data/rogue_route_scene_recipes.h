@@ -59,6 +59,21 @@ static const struct RogueRouteSceneObjectDefinition sAnomalousFossilRestorationO
     SCENE_OBJECT(1, ROUTE_SCENE_GFX_SEMANTIC_WORKBENCH, Rogue_RouteEvent_FossilWorkbench),
 };
 
+static const struct RogueRouteSceneObjectDefinition sBloodmoonOfferObjects[] =
+{
+    SCENE_OBJECT(0, ROUTE_SCENE_GFX_PRIMARY, Rogue_RouteEvent_BloodmoonOffer),
+};
+
+static const struct RogueRouteSceneObjectDefinition sBloodmoonTrackObjects[] =
+{
+    SCENE_OBJECT_UNTIL_ROLE_COMPLETE(0, OBJ_EVENT_GFX_URSALUNA_TRACK, Rogue_RouteEvent_BloodmoonTrack),
+};
+
+static const struct RogueRouteSceneObjectDefinition sBloodmoonBattleObjects[] =
+{
+    SCENE_OBJECT(0, ROUTE_SCENE_GFX_PRIMARY, Rogue_RouteEvent_BloodmoonBattle),
+};
+
 static const struct RogueRouteSceneObjectDefinition sForbiddenStoneOfferObjects[] =
 {
     SCENE_OBJECT(0, ROUTE_SCENE_GFX_PRIMARY, Rogue_RouteEvent_ForbiddenStoneOffer),
@@ -168,6 +183,22 @@ static const struct RogueRouteSceneLotDefinition sAnomalousFossilRestorationLots
 {
     SCENE_SPOT_PAIR(ROGUE_ROUTE_SCENE_SPOT_WORKBENCH_NPC, ROGUE_ROUTE_SCENE_SPOT_WORKBENCH_DECOR, sAnomalousFossilRestorationObjects),
 };
+static const struct RogueRouteSceneLotDefinition sBloodmoonOfferLots[] =
+{
+    SCENE_SPOT(ROGUE_ROUTE_SCENE_SPOT_SOLO_NPC, sBloodmoonOfferObjects),
+};
+
+static const struct RogueRouteSceneLotDefinition sBloodmoonTrackLots[] =
+{
+    SCENE_SPOT(ROGUE_ROUTE_SCENE_SPOT_COLLECTABLE, sBloodmoonTrackObjects),
+    SCENE_SPOT(ROGUE_ROUTE_SCENE_SPOT_COLLECTABLE, sBloodmoonTrackObjects),
+};
+
+static const struct RogueRouteSceneLotDefinition sBloodmoonBattleLots[] =
+{
+    SCENE_SPOT(ROGUE_ROUTE_SCENE_SPOT_SOLO_NPC, sBloodmoonBattleObjects),
+};
+
 static const struct RogueRouteSceneLotDefinition sForbiddenStoneOfferLots[] =
 {
     SCENE_SPOT(ROGUE_ROUTE_SCENE_SPOT_RELIC_NPC, sForbiddenStoneOfferObjects),
@@ -284,6 +315,30 @@ static const struct RogueRouteRecipeDefinition sRouteRecipes[ROGUE_ROUTE_SCENE_R
         .source = ROGUE_ROUTE_SCENE_SOURCE_QUEST_NODE,
         .lotCount = ARRAY_COUNT(sAnomalousFossilRestorationLots),
         .linkedQuestDefinitionId = ROGUE_ADVENTURE_QUEST_DEFINITION_ANOMALOUS_FOSSIL,
+    },
+    [ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_OFFER] =
+    {
+        .selectPayload = SelectBloodmoonOfferPayload,
+        .expandPayload = ExpandBloodmoonOfferPayload,
+        .lots = sBloodmoonOfferLots,
+        .source = ROGUE_ROUTE_SCENE_SOURCE_QUEST_GENERATOR,
+        .lotCount = ARRAY_COUNT(sBloodmoonOfferLots),
+        .linkedQuestDefinitionId = ROGUE_ADVENTURE_QUEST_DEFINITION_BLOODMOON,
+    },
+    [ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_TRACKS] =
+    {
+        .lots = sBloodmoonTrackLots,
+        .source = ROGUE_ROUTE_SCENE_SOURCE_QUEST_NODE,
+        .lotCount = ARRAY_COUNT(sBloodmoonTrackLots),
+        .linkedQuestDefinitionId = ROGUE_ADVENTURE_QUEST_DEFINITION_BLOODMOON,
+        .resumeBehavior = ROUTE_SCENE_RESUME_COMPLETED_IF_TARGET_MET,
+    },
+    [ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_BATTLE] =
+    {
+        .lots = sBloodmoonBattleLots,
+        .source = ROGUE_ROUTE_SCENE_SOURCE_QUEST_NODE,
+        .lotCount = ARRAY_COUNT(sBloodmoonBattleLots),
+        .linkedQuestDefinitionId = ROGUE_ADVENTURE_QUEST_DEFINITION_BLOODMOON,
     },
     [ROGUE_ROUTE_SCENE_RECIPE_FORBIDDEN_STONE_OFFER] =
     {
