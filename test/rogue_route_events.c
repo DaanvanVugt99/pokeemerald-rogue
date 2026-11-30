@@ -2818,7 +2818,18 @@ TEST("Breeder's Exchange composes a visible offer and removes it after trading")
     Free(originalSavedTemplates);
 }
 
-TEST("Anomalous Fossil restores deterministic stable and adaptive Rare Unique Pokemon")
+static u8 ExpectedUniqueRarityForSeed(u16 seed)
+{
+    RAND_TYPE saved = gRngValue;
+    u8 rarity;
+
+    SeedRng(seed);
+    rarity = RogueGift_RollDynamicUniqueRarity(TRUE);
+    gRngValue = saved;
+    return rarity;
+}
+
+TEST("Anomalous Fossil restores deterministic stable and adaptive Unique Pokemon")
 {
     static const u16 sQuestFossils[] =
     {
@@ -2966,7 +2977,7 @@ TEST("Anomalous Fossil restores deterministic stable and adaptive Rare Unique Po
     EXPECT_EQ(GetMonData(&gPlayerParty[2], MON_DATA_LEVEL), 1);
     customMonId = RogueGift_GetCustomMonId(&gPlayerParty[2]);
     EXPECT_NE(customMonId, 0);
-    EXPECT_EQ(RogueGift_GetCustomMonRarity(customMonId), UNIQUE_RARITY_RARE);
+    EXPECT_EQ(RogueGift_GetCustomMonRarity(customMonId), ExpectedUniqueRarityForSeed(restoration.rewardAmount ^ 0x51A7));
     EXPECT_EQ(RogueGift_GetCustomMonType(customMonId, 0), TYPE_NONE);
     EXPECT_EQ(RogueGift_GetCustomMonType(customMonId, 1), TYPE_NONE);
 
@@ -2994,7 +3005,7 @@ TEST("Anomalous Fossil restores deterministic stable and adaptive Rare Unique Po
     EXPECT_EQ(gSpecialVar_Result, ROGUE_ROUTE_EVENT_RESULT_SUCCESS);
     EXPECT_EQ(memcmp(&gRngValue, &rngBefore, sizeof(rngBefore)), 0);
     customMonId = RogueGift_GetCustomMonId(&gPlayerParty[0]);
-    EXPECT_EQ(RogueGift_GetCustomMonRarity(customMonId), UNIQUE_RARITY_RARE);
+    EXPECT_EQ(RogueGift_GetCustomMonRarity(customMonId), ExpectedUniqueRarityForSeed(restoration.rewardAmount ^ 0xB4E3));
     customType0 = RogueGift_GetCustomMonType(customMonId, 0);
     customType1 = RogueGift_GetCustomMonType(customMonId, 1);
     EXPECT(IS_STANDARD_TYPE(customType0) || IS_STANDARD_TYPE(customType1));
@@ -4158,6 +4169,85 @@ TEST("Bloodmoon Trail advances after both tracks and reserves only an accepted c
 }
 #endif
 
+TEST("On the Trail uses four distinct current-dex prints and awards one Unique")
+{
+    struct RogueAdvPath *path = Alloc(sizeof(*path));
+    struct RogueRouteSceneRequest scene;
+    const struct RogueRouteRecipeDefinition *recipe = RogueRouteEvents_GetRecipeDefinition(ROGUE_ROUTE_SCENE_RECIPE_ON_THE_TRAIL);
+    struct RogueRouteSceneRng rng;
+    struct Pokemon enemy = gEnemyParty[0];
+    u8 originalRoom, i, j;
+    u8 dex = RoguePokedex_GetDexVariant();
+    u16 originalState = VarGet(VAR_ROGUE_ROUTE_EVENT_STATE);
+    u32 payload;
+    u16 answers[4];
+    u16 seen[13];
+    u8 seenCount = 0, roll;
+    u16 target;
+    SetupCurrentEvent(path, &originalRoom);
+    RoguePokedex_SetDexVariant(POKEDEX_VARIANT_KANTO_RBY);
+    RogueRouteSceneRng_Seed(&rng, 123);
+    for (roll = 0; roll < 16; ++roll)
+    {
+        EXPECT(recipe->selectPayload(&scene, &rng, &payload));
+        for(i = 0; i < 4; ++i)
+        {
+            recipe->expandPayload(&scene, (payload & 0xFFFF) | (i << 16));
+            answers[i] = scene.rewardItem;
+            EXPECT_EQ(scene.secondaryGraphicsId, OBJ_EVENT_GFX_ROUTE_PROP_DIG_MOUND);
+            EXPECT(RoguePokedex_IsBaseSpeciesEnabled(answers[i]));
+            EXPECT(!RoguePokedex_IsSpeciesLegendary(answers[i]));
+            EXPECT(gSpeciesInfo[answers[i]].footprint != NULL);
+            for (j = 0; j < seenCount && seen[j] != answers[i]; ++j) {}
+            if (j == seenCount && seenCount < ARRAY_COUNT(seen))
+                seen[seenCount++] = answers[i];
+            for(j = 0; j < i; ++j)
+                EXPECT_NE(memcmp(gSpeciesInfo[answers[i]].footprint, gSpeciesInfo[answers[j]].footprint, 32), 0);
+        }
+    }
+    EXPECT_EQ(seenCount, ARRAY_COUNT(seen));
+
+    gRogueAdvPath.rooms[0].roomParams.roomIdx = FindRouteForRecipe(ROGUE_ROUTE_SCENE_RECIPE_ON_THE_TRAIL);
+    VarSet(VAR_ROGUE_ROUTE_EVENT_STATE, 0);
+    SetDebugPlacement(ROGUE_ROUTE_SCENE_RECIPE_ON_THE_TRAIL, 0, ROGUE_ADVENTURE_QUEST_INVALID_ID);
+    for(i = 1; i < 3; ++i)
+        RogueRouteScenes_DebugSetPlacement(i, ROGUE_ROUTE_SCENE_RECIPE_ON_THE_TRAIL, i, i, 0, ROGUE_ADVENTURE_QUEST_INVALID_ID);
+    for(i = 1; i < 3; ++i)
+    {
+        EXPECT(RogueRouteScenes_GetPlacementRequest(i, &scene));
+        SelectPlacement(&scene);
+        RogueRouteEvents_TrackingProgress();
+        EXPECT_EQ(gSpecialVar_Result, i == 2);
+    }
+    EXPECT(RogueRouteScenes_GetPlacementRequest(0, &scene));
+    SelectPlacement(&scene);
+    target = scene.rewardItem;
+    for (i = 0; i < 4; ++i)
+    {
+        struct RogueRouteSceneRequest option;
+        recipe->expandPayload(&option, scene.rewardAmount | ((u32)i << 16));
+        if (option.rewardItem == target)
+            break;
+    }
+    EXPECT(i < 4);
+    gSpecialVar_Result = i;
+    RogueRouteEvents_AnswerTrackingQuiz();
+    EXPECT_EQ(gSpecialVar_Result, TRUE);
+    RogueRouteEvents_StartTrackingEncounter();
+    EXPECT_EQ(gSpecialVar_Result, TRUE);
+    EXPECT_EQ(GetMonData(&gEnemyParty[0], MON_DATA_SPECIES), target);
+    EXPECT_EQ(RogueGift_GetCustomMonRarity(RogueGift_GetCustomMonId(&gEnemyParty[0])), ExpectedUniqueRarityForSeed(gRogueAdvPath.rooms[0].rngSeed ^ scene.rewardAmount));
+    RogueRouteEvents_StartTrackingEncounter();
+    EXPECT_EQ(gSpecialVar_Result, FALSE);
+
+    gEnemyParty[0] = enemy;
+    gRogueAdvPath = *path;
+    gRogueRun.adventureRoomId = originalRoom;
+    VarSet(VAR_ROGUE_ROUTE_EVENT_STATE, originalState);
+    RoguePokedex_SetDexVariant(dex);
+    Free(path);
+}
+
 TEST("All existing route events are registered through declarative tables")
 {
     static const u8 sExpectedQuestDefinitions[ROGUE_ROUTE_SCENE_RECIPE_COUNT] =
@@ -4196,6 +4286,7 @@ TEST("All existing route events are registered through declarative tables")
         ROGUE_ROUTE_SCENE_RECIPE_BURIED_CACHE,
         ROGUE_ROUTE_SCENE_RECIPE_TIDE_SALVAGE,
         ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_OFFER,
+        ROGUE_ROUTE_SCENE_RECIPE_ON_THE_TRAIL,
     };
     u8 i;
 

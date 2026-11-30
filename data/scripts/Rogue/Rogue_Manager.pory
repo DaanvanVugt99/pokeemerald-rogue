@@ -1132,6 +1132,71 @@ script Rogue_RouteEvent_ForbiddenStoneSoul
     release
 }
 
+script Rogue_RouteEvent_TrackingPrint
+{
+    lock
+    special(RogueRouteEvents_TrackingProgress)
+    special(RogueRouteEvents_ShowTrackingPrint)
+    msgbox(format("You take a closer look at the print."))
+    special(RogueRouteEvents_HideTrackingPrint)
+    release
+}
+
+script Rogue_RouteEvent_TrackingQuiz
+{
+    lock
+    faceplayer
+    special(RogueRouteEvents_GetInteractionData)
+    if(var(VAR_ROUTE_EVENT_STATE) == ROGUE_ROUTE_EVENT_STATE_COMPLETED)
+    {
+        msgbox(format("Looks like the trail ends here."))
+    }
+    else
+    {
+        if(var(VAR_ROUTE_EVENT_STATE) != ROGUE_ROUTE_EVENT_STATE_REWARD_PENDING)
+        {
+            special(RogueRouteEvents_TrackingProgress)
+            if(var(VAR_RESULT) == FALSE)
+            {
+                msgbox(format("Something came through here. Take a look at both prints, then tell me what you think."))
+                release
+                end
+            }
+            special(RogueRouteEvents_ShowTrackingPrint)
+            message(format("So, what made those tracks?"))
+            waitmessage
+            begindynamicmultichoice
+            special(RogueRouteEvents_TrackingOptions)
+            enddynamicmultichoice(15, 2, 4, TRUE)
+            special(RogueRouteEvents_HideTrackingPrint)
+            if(var(VAR_RESULT) == MULTI_B_PRESSED)
+            {
+                closemessage
+                release
+                end
+            }
+            special(RogueRouteEvents_AnswerTrackingQuiz)
+            if(var(VAR_RESULT) == FALSE)
+            {
+                msgbox(format("Look again. A {STR_VAR_1} left those! Ah, it's gone."))
+                release
+                end
+            }
+        }
+        msgbox(format("That's the one! It's still close. Ready to follow it?"), MSGBOX_YESNO)
+        if(var(VAR_RESULT) == YES)
+        {
+            special(RogueRouteEvents_StartTrackingEncounter)
+            if(var(VAR_RESULT) == TRUE)
+            {
+                special(BattleSetup_StartLegendaryBattle)
+                waitstate
+            }
+        }
+    }
+    release
+}
+
 script Rogue_RouteEvent_BloodmoonOffer
 {
     lock

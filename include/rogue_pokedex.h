@@ -20,6 +20,7 @@ void RoguePokedex_SetDexVariant(u8 variant);
 
 u8 RoguePokedex_GetDexGenLimit();
 u16 RoguePokedex_GetCurrentDexLimit();
+u16 RoguePokedex_GetVariantSpeciesAt(u8 variant, u16 index);
 
 bool8 RoguePokedex_IsVariantEditUnlocked();
 bool8 RoguePokedex_IsVariantEditEnabled();

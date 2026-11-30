@@ -283,7 +283,6 @@ static void DestroyPageResources(u8 fromPage, u8 toPage);
 
 static void GatherSpeciesStatsArray(u16 species, u8* stats);
 
-static u16 GetVariantSpeciesAt(u8 variant, u16 index);
 static u16 GetVariantSpeciesCount(u8 variant);
 static u8 GetVariantGenLimit(u8 variant);
 static bool8 CheckVariantContainsSpecies(u8 variant, u16 species);
@@ -1336,7 +1335,7 @@ static bool8 CheckDexCompletion(u8 caseID)
     
     for (i = 0; i < dexCount; i++)
     {
-        species = GetVariantSpeciesAt(dexVariant, i);
+        species = RoguePokedex_GetVariantSpeciesAt(dexVariant, i);
         species = GetDisplayedOverviewSpecies(species);
 
         if (!GetSetPokedexSpeciesFlag(species, caseID))
@@ -1355,7 +1354,7 @@ u16 RoguePokedex_CountCaughtMonsForVariant(u16 dexVariant, u8 caseID)
     
     for (i = 0; i < dexCount; i++)
     {
-        species = GetVariantSpeciesAt(dexVariant, i);
+        species = RoguePokedex_GetVariantSpeciesAt(dexVariant, i);
         species = GetDisplayedOverviewSpecies(species);
 
         if (GetSetPokedexSpeciesFlag(species, caseID))
@@ -3775,7 +3774,7 @@ static void Overview_SelectSpeciesToDiplay()
         species = SPECIES_NONE;
 
         if(num < dexCount)
-            species = GetDisplayedOverviewSpecies(GetVariantSpeciesAt(dexVariant, num));
+            species = GetDisplayedOverviewSpecies(RoguePokedex_GetVariantSpeciesAt(dexVariant, num));
 
         sPokedexMenu->overviewPageSpecies[i] = species;
         sPokedexMenu->overviewPageNumbers[i] = num + 1;
@@ -3952,7 +3951,7 @@ static u16 MonStats_GetMonNeighbour(u16 currViewSpecies, s8 offset)
 
         for(i = 0; i < dexCount; ++i)
         {
-            if(GetVariantSpeciesAt(dexVariant, i) == currViewSpecies)
+            if(RoguePokedex_GetVariantSpeciesAt(dexVariant, i) == currViewSpecies)
             {
                 currViewIdx = i;
                 break;
@@ -3982,7 +3981,7 @@ static u16 MonStats_GetMonNeighbour(u16 currViewSpecies, s8 offset)
                 if(checkIdx == currViewIdx)
                     break;
 
-                checkSpecies = GetVariantSpeciesAt(dexVariant, checkIdx);
+                checkSpecies = RoguePokedex_GetVariantSpeciesAt(dexVariant, checkIdx);
 
                 // Only allowed to jump to seen mons
                 if(!GetSpeciesDisplayDexFlag(checkSpecies, FLAG_GET_SEEN))
@@ -4592,7 +4591,7 @@ static u16 GetSpeciesNumberInVariant(u16 species, u8 variant)
     species = GET_BASE_SPECIES_ID(species);
 #endif
     for (i = 0; i < dexCount; ++i)
-        if (GetVariantSpeciesAt(variant, i) == species) return i + 1;
+        if (RoguePokedex_GetVariantSpeciesAt(variant, i) == species) return i + 1;
     return 0;
 }
 
@@ -5135,7 +5134,7 @@ void RoguePokedex_GetSpeciesStatArray(u16 species, u8* stats, u8 bufferSize)
 extern const u16 gRogueBake_EggSpecies[];
 extern const u16 gRogueBake_FinalEvoSpecies[];
 
-static u16 GetVariantSpeciesAt(u8 variant, u16 index)
+u16 RoguePokedex_GetVariantSpeciesAt(u8 variant, u16 index)
 {
     if(variant <= POKEDEX_VARIANT_END)
         return gPokedexVariants[variant].speciesList[index];
@@ -5313,7 +5312,7 @@ static bool8 CheckVariantContainsSpecies(u8 variant, u16 species)
 
         for(i = 0; i < dexCount; ++i)
         {
-            if(GetVariantSpeciesAt(variant, i) == species)
+            if(RoguePokedex_GetVariantSpeciesAt(variant, i) == species)
                 return TRUE;
         }
     }

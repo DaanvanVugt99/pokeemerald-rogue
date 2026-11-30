@@ -196,6 +196,12 @@ gSpecials::
     def_special RogueRouteEvents_TryAcceptHexedShrine
     def_special RogueRouteEvents_TryAcceptAnomalousFossilQuest
     def_special RogueRouteEvents_TryRestoreAnomalousFossil
+    def_special RogueRouteEvents_TrackingProgress
+    def_special RogueRouteEvents_ShowTrackingPrint
+    def_special RogueRouteEvents_HideTrackingPrint
+    def_special RogueRouteEvents_TrackingOptions
+    def_special RogueRouteEvents_AnswerTrackingQuiz
+    def_special RogueRouteEvents_StartTrackingEncounter
     def_special RogueRouteEvents_TryAcceptBloodmoonQuest
     def_special RogueRouteEvents_InspectBloodmoonTrack
     def_special RogueRouteEvents_PrepareBloodmoonBattle

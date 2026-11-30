@@ -59,6 +59,21 @@ static const struct RogueRouteSceneObjectDefinition sAnomalousFossilRestorationO
     SCENE_OBJECT(1, ROUTE_SCENE_GFX_SEMANTIC_WORKBENCH, Rogue_RouteEvent_FossilWorkbench),
 };
 
+static const struct RogueRouteSceneObjectDefinition sTrackingNpc[] =
+{
+    SCENE_OBJECT(0, ROUTE_SCENE_GFX_PRIMARY, Rogue_RouteEvent_TrackingQuiz),
+};
+static const struct RogueRouteSceneObjectDefinition sTrackingPrint[] =
+{
+    SCENE_OBJECT_UNTIL_COMPLETED(0, ROUTE_SCENE_GFX_SECONDARY, Rogue_RouteEvent_TrackingPrint),
+};
+static const struct RogueRouteSceneLotDefinition sTrackingLots[] =
+{
+    SCENE_SPOT(ROGUE_ROUTE_SCENE_SPOT_SOLO_NPC, sTrackingNpc),
+    SCENE_SPOT(ROGUE_ROUTE_SCENE_SPOT_COLLECTABLE, sTrackingPrint),
+    SCENE_SPOT(ROGUE_ROUTE_SCENE_SPOT_COLLECTABLE, sTrackingPrint),
+};
+
 static const struct RogueRouteSceneObjectDefinition sBloodmoonOfferObjects[] =
 {
     SCENE_OBJECT(0, ROUTE_SCENE_GFX_PRIMARY, Rogue_RouteEvent_BloodmoonOffer),
@@ -315,6 +330,14 @@ static const struct RogueRouteRecipeDefinition sRouteRecipes[ROGUE_ROUTE_SCENE_R
         .source = ROGUE_ROUTE_SCENE_SOURCE_QUEST_NODE,
         .lotCount = ARRAY_COUNT(sAnomalousFossilRestorationLots),
         .linkedQuestDefinitionId = ROGUE_ADVENTURE_QUEST_DEFINITION_ANOMALOUS_FOSSIL,
+    },
+    [ROGUE_ROUTE_SCENE_RECIPE_ON_THE_TRAIL] =
+    {
+        .selectPayload = SelectTrackingPayload,
+        .expandPayload = ExpandTrackingPayload,
+        .lots = sTrackingLots,
+        .source = ROGUE_ROUTE_SCENE_SOURCE_ONE_OFF,
+        .lotCount = ARRAY_COUNT(sTrackingLots),
     },
     [ROGUE_ROUTE_SCENE_RECIPE_BLOODMOON_OFFER] =
     {

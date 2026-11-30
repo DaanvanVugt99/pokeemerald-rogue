@@ -41,6 +41,9 @@ void RogueRouteEvents_TryAcceptBuriedCache(void);
 void RogueRouteEvents_TryDigBuriedCache(void);
 void RogueRouteEvents_TryClaimTideSalvage(void);
 
+void RogueRouteEvents_TrackingProgress(void);
+void RogueRouteEvents_AnswerTrackingQuiz(void);
+void RogueRouteEvents_StartTrackingEncounter(void);
 void RogueRouteEvents_TryAcceptBloodmoonQuest(void);
 void RogueRouteEvents_InspectBloodmoonTrack(void);
 void RogueRouteEvents_PrepareBloodmoonBattle(void);

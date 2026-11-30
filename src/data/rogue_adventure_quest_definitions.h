@@ -131,8 +131,25 @@ static const struct RogueAdventureQuestNodeDefinition sBloodmoonNodes[] =
     },
 };
 
+static const struct RogueAdventureQuestNodeDefinition sTrackingNodes[] =
+{
+    {
+        .activeDescription = sText_TrackingGoal,
+        .readyDescription = sText_TrackingGoal,
+        .nextNodeId = ROGUE_ADVENTURE_QUEST_NODE_COMPLETE,
+        .progressSignal = ROGUE_ADVENTURE_QUEST_SIGNAL_OBJECTIVE_PROGRESS,
+        .flags = ROGUE_ADVENTURE_QUEST_NODE_FLAG_PROGRESS_SET_BITS,
+    },
+};
+
 static const struct RogueAdventureQuestDefinition sQuestDefinitions[ROGUE_ADVENTURE_QUEST_DEFINITION_COUNT] =
 {
+    [ROGUE_ADVENTURE_QUEST_DEFINITION_ON_THE_TRAIL] =
+    {
+        .title = sText_TrackingTitle,
+        .nodes = sTrackingNodes,
+        .nodeCount = ARRAY_COUNT(sTrackingNodes),
+    },
     [ROGUE_ADVENTURE_QUEST_DEFINITION_BLOODMOON] =
     {
         .title = sText_BloodmoonTitle,

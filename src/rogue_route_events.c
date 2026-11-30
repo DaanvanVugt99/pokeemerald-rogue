@@ -20,6 +20,8 @@
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "battle.h"
+#include "script_menu.h"
+#include "window.h"
 #include "battle_main.h"
 #include "characters.h"
 #include "daycare.h"
@@ -72,6 +74,8 @@ extern const u8 Rogue_RouteEvent_AnomalousFossilOffer[];
 extern const u8 Rogue_RouteEvent_AnomalousFossilRestoration[];
 extern const u8 Rogue_RouteEvent_AnomalousFossilProp[];
 extern const u8 Rogue_RouteEvent_FossilWorkbench[];
+extern const u8 Rogue_RouteEvent_TrackingQuiz[];
+extern const u8 Rogue_RouteEvent_TrackingPrint[];
 extern const u8 Rogue_RouteEvent_BloodmoonOffer[];
 extern const u8 Rogue_RouteEvent_BloodmoonTrack[];
 extern const u8 Rogue_RouteEvent_BloodmoonBattle[];
@@ -224,6 +228,86 @@ static bool8 CanShowAnomalousFossilOffer(u8 roomId)
     return !RogueAdventureQuests_HasDefinition(ROGUE_ADVENTURE_QUEST_DEFINITION_ANOMALOUS_FOSSIL)
         && Rogue_GetCurrentDifficulty() < ROGUE_CHAMP_START_DIFFICULTY
         && CountEligibleAnomalousFossils() != 0;
+}
+
+// Stable indexes: four 4-bit choices and a 2-bit answer fit the saved scene payload.
+// The Pokedex stores a 16x16 footprint as four 1bpp tiles.
+#define TRACKING_FOOTPRINT_BYTES 32
+#define TRACKING_CHOICE_COUNT 4
+
+static bool8 IsTrackingChoice(u16 species, const u16 *choices, u8 count)
+{
+    static const u8 blank[TRACKING_FOOTPRINT_BYTES] = {0};
+    const u8 *print;
+    u8 i;
+
+    if (species == SPECIES_NONE || species >= NUM_SPECIES || RoguePokedex_IsSpeciesLegendary(species))
+        return FALSE;
+    print = gSpeciesInfo[species].footprint;
+    if (print == NULL || memcmp(print, blank, sizeof(blank)) == 0)
+        return FALSE;
+    for (i = 0; i < count; ++i)
+    {
+        if (memcmp(print, gSpeciesInfo[choices[i]].footprint, sizeof(blank)) == 0
+            || StringCompare(RoguePokedex_GetSpeciesName(species), RoguePokedex_GetSpeciesName(choices[i])) == 0)
+            return FALSE;
+    }
+    return TRUE;
+}
+
+static bool8 BuildTrackingChoices(u16 seed, u16 *choices)
+{
+    struct RogueRouteSceneRng rng;
+    u8 variant = RoguePokedex_GetDexVariant();
+    u16 total = RoguePokedex_GetCurrentDexLimit();
+    u8 slot;
+
+    if (total < TRACKING_CHOICE_COUNT)
+        return FALSE;
+    RogueRouteSceneRng_Seed(&rng, seed);
+    for (slot = 0; slot < TRACKING_CHOICE_COUNT; ++slot)
+    {
+        u16 index = RogueRouteSceneRng_Next(&rng) % total;
+        u16 checked;
+        for (checked = 0; checked < total; ++checked)
+        {
+            u16 species = RoguePokedex_GetVariantSpeciesAt(variant, index);
+            if (IsTrackingChoice(species, choices, slot))
+            {
+                choices[slot] = species;
+                break;
+            }
+            if (++index == total)
+                index = 0;
+        }
+        if (checked == total)
+            return FALSE;
+    }
+    return TRUE;
+}
+
+static bool8 CanShowTrackingOffer(u8 roomId UNUSED)
+{
+    u16 choices[TRACKING_CHOICE_COUNT];
+    return !RogueTrial_IsActive() && BuildTrackingChoices(0, choices);
+}
+
+static bool8 SelectTrackingPayload(const struct RogueRouteSceneRequest *request UNUSED, struct RogueRouteSceneRng *rng, u32 *payload)
+{
+    u16 choices[TRACKING_CHOICE_COUNT];
+    u16 seed = RogueRouteSceneRng_Next(rng);
+    *payload = seed | ((u32)(RogueRouteSceneRng_Next(rng) % TRACKING_CHOICE_COUNT) << 16);
+    return BuildTrackingChoices(seed, choices);
+}
+
+static void ExpandTrackingPayload(struct RogueRouteSceneRequest *request, u32 payload)
+{
+    u16 choices[TRACKING_CHOICE_COUNT];
+    request->primaryGraphicsId = OBJ_EVENT_GFX_HIKER;
+    request->secondaryGraphicsId = OBJ_EVENT_GFX_ROUTE_PROP_DIG_MOUND;
+    request->rewardAmount = (u16)payload;
+    request->rewardItem = BuildTrackingChoices(request->rewardAmount, choices)
+        ? choices[(payload >> 16) % TRACKING_CHOICE_COUNT] : SPECIES_NONE;
 }
 
 static bool8 CanShowBloodmoonOffer(u8 roomId UNUSED)
@@ -1484,6 +1568,9 @@ u8 RogueRouteEvents_OnExitScene(const struct RogueRouteSceneRequest *scene)
 {
     const struct RogueRouteRecipeDefinition *definition = RogueRouteEvents_GetRecipeDefinition(scene->recipeId);
 
+    if(scene->recipeId == ROGUE_ROUTE_SCENE_RECIPE_ON_THE_TRAIL && scene->lotRole == 0)
+        RogueAdventureQuests_Remove(RogueAdventureQuests_FindByDefinition(ROGUE_ADVENTURE_QUEST_DEFINITION_ON_THE_TRAIL));
+
     if(scene->recipeId == ROGUE_ROUTE_SCENE_RECIPE_BURIED_CACHE && scene->lotRole == 0)
         RemoveBagItem(ITEM_FIELD_SHOVEL, 1);
 
@@ -1729,7 +1816,7 @@ static u32 GenerateFossilCustomMonId(const struct RogueRouteSceneRequest *scene,
 
     SeedRng(scene->rewardAmount ^ (restoration == ROGUE_FOSSIL_RESTORATION_STABLE ? 0x51A7 : 0xB4E3));
     customMonId = RogueGift_CreateDynamicMonIdRawWithTypingChance(
-        UNIQUE_RARITY_RARE,
+        RogueGift_RollDynamicUniqueRarity(TRUE),
         scene->rewardItem,
         restoration == ROGUE_FOSSIL_RESTORATION_STABLE ? 0 : 100);
     gRngValue = originalRng;
@@ -1802,6 +1889,117 @@ static u8 CountForbiddenStoneSouls(u8 progress)
     }
 
     return count;
+}
+
+static bool8 GetTrackingScene(struct RogueRouteSceneRequest *scene)
+{
+    return RogueRouteScenes_GetCurrentInteractionRequest(scene)
+        && scene->rewardItem != SPECIES_NONE
+        && scene->recipeId == ROGUE_ROUTE_SCENE_RECIPE_ON_THE_TRAIL
+        && RogueRouteScenes_GetState(scene->sceneSlot) != ROGUE_ROUTE_EVENT_STATE_COMPLETED;
+}
+
+void RogueRouteEvents_TrackingProgress(void)
+{
+    struct RogueRouteSceneRequest scene;
+    struct RogueAdventureQuestCreateParams params = {.target = 2};
+    u8 id;
+    gSpecialVar_Result = FALSE;
+    if(!GetTrackingScene(&scene))
+        return;
+    id = RogueAdventureQuests_FindByDefinition(ROGUE_ADVENTURE_QUEST_DEFINITION_ON_THE_TRAIL);
+    if(id == ROGUE_ADVENTURE_QUEST_INVALID_ID)
+        id = RogueAdventureQuests_Create(ROGUE_ADVENTURE_QUEST_DEFINITION_ON_THE_TRAIL, &params);
+    if(id == ROGUE_ADVENTURE_QUEST_INVALID_ID)
+        return;
+    if(scene.lotRole == 1 || scene.lotRole == 2)
+        RogueAdventureQuests_EmitSignalForQuest(id, ROGUE_ADVENTURE_QUEST_SIGNAL_OBJECTIVE_PROGRESS, 1 << (scene.lotRole - 1));
+    gSpecialVar_Result = RogueAdventureQuests_IsProgressTargetMet(id);
+}
+
+void RogueRouteEvents_ShowTrackingPrint(void)
+{
+    struct RogueRouteSceneRequest scene;
+    u8 x, y, window;
+    const u8 *bits;
+    gSpecialVar_0x800A = WINDOW_NONE;
+    if(!GetTrackingScene(&scene))
+        return;
+    bits = gSpeciesInfo[scene.rewardItem].footprint;
+    if(bits == NULL)
+        return;
+    // Keep the print tiles clear of the scrolling answer menu at tile 100.
+    {
+        const struct WindowTemplate template = {0, scene.lotRole == 0 ? 3 : 12, 2, 6, 6, 15, 340};
+        window = AddWindow(&template);
+    }
+    if (window == WINDOW_NONE)
+        return;
+    PutWindowTilemap(window);
+    gSpecialVar_0x800A = window;
+    DrawStdWindowFrame(window, FALSE);
+    FillWindowPixelBuffer(window, PIXEL_FILL(1));
+    for(y = 0; y < 16; ++y)
+        for(x = 0; x < 16; ++x)
+            if(bits[(y / 8 * 2 + x / 8) * 8 + y % 8] & (1 << (x % 8)))
+                FillWindowPixelRect(window, 2, x * 3, y * 3, 3, 3);
+    CopyWindowToVram(window, COPYWIN_FULL);
+}
+
+void RogueRouteEvents_HideTrackingPrint(void)
+{
+    if(gSpecialVar_0x800A != WINDOW_NONE)
+        ClearToTransparentAndRemoveWindow(gSpecialVar_0x800A);
+}
+
+void RogueRouteEvents_TrackingOptions(void)
+{
+    struct RogueRouteSceneRequest scene;
+    u16 choices[TRACKING_CHOICE_COUNT];
+    u8 i;
+    if (GetTrackingScene(&scene) && BuildTrackingChoices(scene.rewardAmount, choices))
+        for (i = 0; i < ARRAY_COUNT(choices); ++i)
+            ScriptMenu_ScrollingMultichoiceDynamicAppendOption(RoguePokedex_GetSpeciesName(choices[i]), i);
+}
+
+void RogueRouteEvents_AnswerTrackingQuiz(void)
+{
+    struct RogueRouteSceneRequest scene;
+    u16 answer = gSpecialVar_Result;
+    u16 choices[TRACKING_CHOICE_COUNT];
+    gSpecialVar_Result = FALSE;
+    if(!GetTrackingScene(&scene) || scene.lotRole != 0
+        || !RogueAdventureQuests_IsProgressTargetMet(RogueAdventureQuests_FindByDefinition(ROGUE_ADVENTURE_QUEST_DEFINITION_ON_THE_TRAIL)))
+        return;
+    StringCopy(gStringVar1, RoguePokedex_GetSpeciesName(scene.rewardItem));
+    if(answer < TRACKING_CHOICE_COUNT && BuildTrackingChoices(scene.rewardAmount, choices) && choices[answer] == scene.rewardItem)
+    {
+        RogueRouteScenes_SetState(scene.sceneSlot, ROGUE_ROUTE_EVENT_STATE_REWARD_PENDING);
+        gSpecialVar_Result = TRUE;
+    }
+    else
+    {
+        RogueRouteScenes_SetState(scene.sceneSlot, ROGUE_ROUTE_EVENT_STATE_COMPLETED);
+        RogueAdventureQuests_Remove(RogueAdventureQuests_FindByDefinition(ROGUE_ADVENTURE_QUEST_DEFINITION_ON_THE_TRAIL));
+    }
+}
+
+void RogueRouteEvents_StartTrackingEncounter(void)
+{
+    struct RogueRouteSceneRequest scene;
+    u32 id;
+    RAND_TYPE saved = gRngValue;
+    gSpecialVar_Result = FALSE;
+    if(!GetTrackingScene(&scene) || RogueRouteScenes_GetState(scene.sceneSlot) != ROGUE_ROUTE_EVENT_STATE_REWARD_PENDING)
+        return;
+    SeedRng(gRogueAdvPath.rooms[gRogueRun.adventureRoomId].rngSeed ^ scene.rewardAmount);
+    id = RogueGift_CreateDynamicMonIdRaw(RogueGift_RollDynamicUniqueRarity(TRUE), scene.rewardItem);
+    ZeroEnemyPartyMons();
+    RogueGift_CreateMon(id, &gEnemyParty[0], scene.rewardItem, Rogue_CalculateRouteWildLevel(), USE_RANDOM_IVS);
+    gRngValue = saved;
+    RogueRouteScenes_SetState(scene.sceneSlot, ROGUE_ROUTE_EVENT_STATE_COMPLETED);
+    RogueAdventureQuests_Remove(RogueAdventureQuests_FindByDefinition(ROGUE_ADVENTURE_QUEST_DEFINITION_ON_THE_TRAIL));
+    gSpecialVar_Result = TRUE;
 }
 
 void RogueRouteEvents_TryAcceptBloodmoonQuest(void)

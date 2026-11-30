@@ -13149,6 +13149,11 @@ static u8 CalculateWildLevel(u8 variation)
         return wildLevel;
 }
 
+u8 Rogue_CalculateRouteWildLevel(void)
+{
+    return CalculateWildLevel(3);
+}
+
 u8 Rogue_GetEncounterDifficultyModifier()
 {
     switch (gRogueAdvPath.currentRoomType)
