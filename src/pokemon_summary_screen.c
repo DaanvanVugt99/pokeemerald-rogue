@@ -2323,7 +2323,7 @@ static void DrawSummarySkills(void)
         u8 x=88+(i/3)*72, y=76+(i%3)*13;
         u8 color=SelectStatColor(order[i]);
         u8 *dst=gStringVar1;
-        Label(x,y,labels[i],color==SUMMARY_TEXT_COLOR_RED ? INK_GREEN : color==SUMMARY_TEXT_COLOR_BLUE ? INK_RED : INK_MUTED);
+        Label(x,y,labels[i],color==SUMMARY_TEXT_COLOR_RED ? INK_RED : color==SUMMARY_TEXT_COLOR_BLUE ? INK_BLUE : INK_MUTED);
         if (tab==0 && i==0)
             dst=StringCopy(SummaryNumber(dst,s->currentHP),COMPOUND_STRING("/"));
         SummaryNumber(dst,tab==3 ? base[order[i]] : stats[tab][i]);

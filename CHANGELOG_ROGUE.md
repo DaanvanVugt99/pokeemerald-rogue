@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- The Skills tab now shows nature-raised stats in red and nature-lowered stats in blue.
+
 - Eggs, including the Mystery Egg Courier delivery, are skipped by move tutors and the Move Relearner.
 
 - Fixed Rapid Replica's Speed message naming the copied ability after Transform.
