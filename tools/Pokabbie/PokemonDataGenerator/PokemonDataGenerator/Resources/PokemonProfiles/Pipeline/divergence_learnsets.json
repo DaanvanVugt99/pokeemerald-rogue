@@ -6664,6 +6664,18 @@
       "level": 39
     },
     {
+      "id": "level-simisear-fire-drill",
+      "species": "SPECIES_SIMISEAR",
+      "move": "MOVE_FIRE_DRILL",
+      "level": 29
+    },
+    {
+      "id": "level-rhyperior-fire-drill",
+      "species": "SPECIES_RHYPERIOR",
+      "move": "MOVE_FIRE_DRILL",
+      "level": 50
+    },
+    {
       "id": "level-simipour-rain-check",
       "species": "SPECIES_SIMIPOUR",
       "move": "MOVE_RAIN_CHECK",

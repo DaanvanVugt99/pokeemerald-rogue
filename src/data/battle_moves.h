@@ -14839,6 +14839,19 @@ const struct BattleMove gBattleMoves[MOVES_COUNT_DYNAMAX] =
         .slicingMove = TRUE,
     },
 
+    [MOVE_FIRE_DRILL] =
+    {
+        .effect = EFFECT_HIT_SWITCH_TARGET,
+        .type = TYPE_FIRE,
+        .power = 60,
+        .accuracy = 100,
+        .pp = 10,
+        .target = MOVE_TARGET_SELECTED,
+        .priority = -6,
+        .split = SPLIT_PHYSICAL,
+        .makesContact = TRUE,
+    },
+
     [MOVE_RAIN_CHECK] =
     {
         .effect = EFFECT_FUTURE_SIGHT,

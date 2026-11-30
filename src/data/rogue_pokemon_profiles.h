@@ -135907,6 +135907,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_RHYPERIOR[] =
 	{ .move=MOVE_DRILL_RUN, .level=35 },
 	{ .move=MOVE_TAKE_DOWN, .level=40 },
 	{ .move=MOVE_EARTHQUAKE, .level=47 },
+	{ .move=MOVE_FIRE_DRILL, .level=50 },
 	{ .move=MOVE_STONE_EDGE, .level=54 },
 	{ .move=MOVE_MEGAHORN, .level=61 },
 	{ .move=MOVE_HORN_DRILL, .level=68 },
@@ -155584,6 +155585,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_SIMISEAR[] =
 	{ .move=MOVE_LICK, .level=1 },
 	{ .move=MOVE_FURY_SWIPES, .level=1 },
 	{ .move=MOVE_FLAME_BURST, .level=1 },
+	{ .move=MOVE_FIRE_DRILL, .level=29 },
 	{ .move=MOVE_NONE, .level=0 },
 };
 
@@ -314710,17 +314712,17 @@ static const u8 sMoveAdditions_SPECIES_LICKILICKY[] = {
 };
 static const u8 sMoveAdditions_SPECIES_RHYPERIOR[] = {
 	0x20,
+	0x20,
+	0x04,
 	0x00,
-	0x02,
+	0x00,
+	0x00,
+	0x20,
+	0x00,
 	0x00,
 	0x00,
 	0x00,
 	0x10,
-	0x00,
-	0x00,
-	0x00,
-	0x00,
-	0x08,
 	0x00,
 };
 static const u8 sMoveAdditions_SPECIES_TANGROWTH[] = {
@@ -315281,13 +315283,13 @@ static const u8 sMoveAdditions_SPECIES_PANSEAR[] = {
 	0x01,
 };
 static const u8 sMoveAdditions_SPECIES_SIMISEAR[] = {
+	0x10,
 	0x00,
 	0x00,
 	0x00,
+	0x04,
 	0x00,
-	0x02,
-	0x00,
-	0x20,
+	0x40,
 	0x00,
 };
 static const u8 sMoveAdditions_SPECIES_PANPOUR[] = {

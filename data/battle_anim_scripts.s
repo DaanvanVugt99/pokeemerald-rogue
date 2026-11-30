@@ -903,6 +903,7 @@ gBattleAnims_Moves::
 	.4byte Move_BAD_OMEN
 	.4byte Move_FRUIT_PUNCH
 	.4byte Move_RAIN_CHECK
+	.4byte Move_FIRE_DRILL
 @@@@ Z MOVES
 	.4byte Move_BREAKNECK_BLITZ
 	.4byte Move_ALL_OUT_PUMMELING
@@ -24687,6 +24688,31 @@ Move_HIGH_JUMP_KICK:
 	createsprite gSlideMonToOriginalPosSpriteTemplate, ANIM_ATTACKER, 2, 1, 0, 6
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
+	blendoff
+	end
+
+Move_FIRE_DRILL:
+	loadspritegfx ANIM_TAG_HORN_HIT
+	loadspritegfx ANIM_TAG_SMALL_EMBER
+	fadetobg BG_DRILL
+	waitbgfadeout
+	createvisualtask AnimTask_StartSlidingBg, 5, -2304, 768, 1, -1
+	waitbgfadein
+	setalpha 12, 8
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_HORN_HIT, 0, 10, 10, RGB(31, 12, 0)
+	createsprite gHornHitSpriteTemplate, ANIM_TARGET, 4, 0, 0, 12
+	createsprite gFireSpiralInwardSpriteTemplate, ANIM_TARGET, 2, 0
+	createsprite gFireSpiralInwardSpriteTemplate, ANIM_TARGET, 2, 85
+	createsprite gFireSpiralInwardSpriteTemplate, ANIM_TARGET, 2, 170
+	playsewithpan SE_M_HORN_ATTACK, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 4, 0, 8, 1
+	delay 14
+	loopsewithpan SE_PIN, SOUND_PAN_TARGET, 9, 2
+	restorebg
+	waitbgfadeout
+	setarg 7, 0xFFFF
+	waitbgfadein
+	waitforvisualfinish
 	blendoff
 	end
 

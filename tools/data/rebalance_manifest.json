@@ -156,6 +156,14 @@
   ],
   "batches": [
     {
+      "id": "fire-drill",
+      "decisions": {},
+      "species": {
+        "SPECIES_SIMISEAR": {"level_moves": {"MOVE_FIRE_DRILL": 29}},
+        "SPECIES_RHYPERIOR": {"level_moves": {"MOVE_FIRE_DRILL": 50}}
+      }
+    },
+    {
       "id": "rain-check",
       "decisions": {},
       "species": {

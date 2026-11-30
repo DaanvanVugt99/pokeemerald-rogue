@@ -2722,30 +2722,39 @@ BattleScript_EffectFinalGambit:
 BattleScript_EffectHitSwitchTarget:
 	call BattleScript_EffectHit_Ret
 	tryfaintmon BS_TARGET
-	jumpiffainted BS_TARGET, TRUE, BattleScript_MoveEnd
-	jumpifability BS_TARGET, ABILITY_SUCTION_CUPS, BattleScript_AbilityPreventsPhasingOut
-	jumpifability BS_TARGET, ABILITY_UNMOVABLE, BattleScript_AbilityPreventsPhasingOut
-	jumpifability BS_TARGET, ABILITY_STRANGE_GUEST, BattleScript_AbilityPreventsPhasingOut
+	jumpiffainted BS_TARGET, TRUE, BattleScript_HitSwitchTargetFainted
+	jumpifability BS_TARGET, ABILITY_SUCTION_CUPS, BattleScript_HitSwitchTargetAnchored
+	jumpifability BS_TARGET, ABILITY_UNMOVABLE, BattleScript_HitSwitchTargetAnchored
+	jumpifability BS_TARGET, ABILITY_STRANGE_GUEST, BattleScript_HitSwitchTargetAnchored
 	jumpifability BS_TARGET, ABILITY_ROOTED_SHRINE, BattleScript_HitSwitchTargetTryRootedShrine
-	jumpifstatus3 BS_TARGET, STATUS3_ROOTED, BattleScript_PrintMonIsRooted
+BattleScript_HitSwitchTargetCheckRooted:
+	jumpifstatus3 BS_TARGET, STATUS3_ROOTED, BattleScript_HitSwitchTargetRooted
 	jumpiftargetdynamaxed BattleScript_HitSwitchTargetDynamaxed
-	tryhitswitchtarget BattleScript_MoveEnd
+	tryhitswitchtarget BattleScript_HitSwitchTargetDone
+	jumpifmove MOVE_FIRE_DRILL, BattleScript_FireDrillEvacuate
 	forcerandomswitch BattleScript_HitSwitchTargetForceRandomSwitchFailed
+	goto BattleScript_MoveEnd
+BattleScript_HitSwitchTargetFainted:
+	jumpifmove MOVE_FIRE_DRILL, BattleScript_FireDrillEvacuate
 	goto BattleScript_MoveEnd
 BattleScript_HitSwitchTargetTryRootedShrine:
-	jumpifterrainaffected BS_TARGET, STATUS_FIELD_GRASSY_TERRAIN, BattleScript_AbilityPreventsPhasingOut
-	jumpifstatus3 BS_TARGET, STATUS3_ROOTED, BattleScript_PrintMonIsRooted
-	jumpiftargetdynamaxed BattleScript_HitSwitchTargetDynamaxed
-	tryhitswitchtarget BattleScript_MoveEnd
-	forcerandomswitch BattleScript_HitSwitchTargetForceRandomSwitchFailed
-	goto BattleScript_MoveEnd
-
+	jumpifterrainaffected BS_TARGET, STATUS_FIELD_GRASSY_TERRAIN, BattleScript_HitSwitchTargetAnchored
+	goto BattleScript_HitSwitchTargetCheckRooted
+BattleScript_HitSwitchTargetAnchored:
+	call BattleScript_PrintPhasingAbilityRet
+	goto BattleScript_HitSwitchTargetDone
+BattleScript_HitSwitchTargetRooted:
+	call BattleScript_PrintMonRootedRet
+	goto BattleScript_HitSwitchTargetDone
 BattleScript_HitSwitchTargetDynamaxed:
 	printstring STRINGID_MOVEBLOCKEDBYDYNAMAX
 	waitmessage B_WAIT_TIME_LONG
 BattleScript_HitSwitchTargetForceRandomSwitchFailed:
 	hitswitchtargetfailed
 	setbyte sSWITCH_CASE, B_SWITCH_NORMAL
+BattleScript_HitSwitchTargetDone:
+	jumpifmovehadnoeffect BattleScript_MoveEnd
+	jumpifmove MOVE_FIRE_DRILL, BattleScript_HitEscapeAfterDamage
 	goto BattleScript_MoveEnd
 
 BattleScript_EffectClearSmog:
@@ -3760,6 +3769,7 @@ BattleScript_EffectHitEscape:
 	jumpifability BS_TARGET, ABILITY_GUARD_DOG, BattleScript_MoveEnd
 	seteffectwithchance
 	tryfaintmon BS_TARGET
+BattleScript_HitEscapeAfterDamage:
 	moveendto MOVEEND_ATTACKER_VISIBLE
 	moveendfrom MOVEEND_TARGET_VISIBLE
 	jumpifbattleend BattleScript_HitEscapeEnd
@@ -8209,6 +8219,69 @@ BattleScript_BideNoEnergyToAttack::
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_ButItFailed
 
+BattleScript_FireDrillEvacuate:
+	setbyte sSWITCH_CASE, B_SWITCH_NORMAL
+	moveendall
+	jumpifbattleend BattleScript_HitEscapeEnd
+	jumpifbyte CMP_NOT_EQUAL, gBattleOutcome, 0, BattleScript_HitEscapeEnd
+	jumpifbattletype BATTLE_TYPE_ARENA, BattleScript_HitEscapeEnd
+	jumpifbattletype BATTLE_TYPE_TRAINER, BattleScript_FireDrillCheckTarget
+	jumpifside BS_TARGET, B_SIDE_OPPONENT, BattleScript_FireDrillUserOnly
+BattleScript_FireDrillCheckTarget:
+	jumpifemergencyexited BS_TARGET, BattleScript_FireDrillUserOnly
+	jumpifcantswitch SWITCH_IGNORE_ESCAPE_PREVENTION | BS_TARGET, BattleScript_FireDrillUserOnly
+	jumpifhasnohp BS_TARGET, BattleScript_FireDrillCheckUser
+	switchoutabilities BS_TARGET
+	waitstate
+	returntoball BS_TARGET, FALSE
+	waitstate
+BattleScript_FireDrillCheckUser:
+	jumpifhasnohp BS_ATTACKER, BattleScript_FireDrillTargetOnly
+	jumpifemergencyexited BS_ATTACKER, BattleScript_FireDrillTargetOnly
+	jumpifcantswitch SWITCH_IGNORE_ESCAPE_PREVENTION | BS_ATTACKER, BattleScript_FireDrillTargetOnly
+	callnative BS_JumpIfFireDrillSharesLastReserve
+	.4byte BattleScript_FireDrillTargetOnly
+	switchoutabilities BS_ATTACKER
+	waitstate
+	returntoball BS_ATTACKER, FALSE
+	waitstate
+	openpartyscreen BS_TARGET, BattleScript_HitEscapeEnd
+	switchhandleorder BS_TARGET, 2
+	openpartyscreen BS_ATTACKER, BattleScript_FireDrillTargetChosen
+	switchhandleorder BS_ATTACKER, 2
+	@ Both responses are locked before either replacement is sent out.
+	call BattleScript_FireDrillSendTargetRet
+	getswitchedmondata BS_ATTACKER
+	switchindataupdate BS_ATTACKER
+	hpthresholds BS_ATTACKER
+	trytoclearprimalweather
+	printstring STRINGID_SWITCHINMON
+	switchinanim BS_ATTACKER, TRUE
+	waitstate
+	switchineffects BS_TARGET
+	switchineffects BS_ATTACKER
+	end
+BattleScript_FireDrillTargetOnly:
+	openpartyscreen BS_TARGET, BattleScript_HitEscapeEnd
+	switchhandleorder BS_TARGET, 2
+BattleScript_FireDrillTargetChosen:
+	call BattleScript_FireDrillSendTargetRet
+	switchineffects BS_TARGET
+	end
+BattleScript_FireDrillSendTargetRet:
+	getswitchedmondata BS_TARGET
+	switchindataupdate BS_TARGET
+	hpthresholds BS_TARGET
+	trytoclearprimalweather
+	printstring STRINGID_SWITCHINMON
+	switchinanim BS_TARGET, FALSE
+	waitstate
+	return
+BattleScript_FireDrillUserOnly:
+	jumpifhasnohp BS_ATTACKER, BattleScript_HitEscapeEnd
+	jumpifemergencyexited BS_ATTACKER, BattleScript_HitEscapeEnd
+	goto BattleScript_MoveSwitchIntercept
+
 BattleScript_RoarSuccessSwitch::
 	call BattleScript_RoarSuccessRet
 	getswitchedmondata BS_TARGET
@@ -9062,10 +9135,13 @@ BattleScript_WaterVeilAquaRing::
 	end3
 
 BattleScript_PrintMonIsRooted::
+	call BattleScript_PrintMonRootedRet
+	goto BattleScript_MoveEnd
+BattleScript_PrintMonRootedRet:
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_PKMNANCHOREDITSELF
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_AtkDefDown::
 	setbyte sSTAT_ANIM_PLAYED, FALSE
@@ -12045,11 +12121,14 @@ BattleScript_MeltdownType::
 	goto BattleScript_MoveEnd
 
 BattleScript_AbilityPreventsPhasingOut::
+	call BattleScript_PrintPhasingAbilityRet
+	goto BattleScript_MoveEnd
+BattleScript_PrintPhasingAbilityRet:
 	pause B_WAIT_TIME_SHORT
 	call BattleScript_AbilityPopUp
 	printstring STRINGID_PKMNANCHORSITSELFWITH
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_AbilityNoStatLoss::
 	pause B_WAIT_TIME_SHORT

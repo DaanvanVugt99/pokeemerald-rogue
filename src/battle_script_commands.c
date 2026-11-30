@@ -8001,7 +8001,7 @@ static void Cmd_moveend(void)
                         gLastUsedItem = gBattleMons[battler].item;
                         gBattleStruct->savedBattlerTarget = gBattleScripting.battler = battler;  // Battler with red card
                         gEffectBattler = gBattlerAttacker;
-                        if (gBattleMoves[gCurrentMove].effect == EFFECT_HIT_ESCAPE)
+                        if (gBattleMoves[gCurrentMove].effect == EFFECT_HIT_ESCAPE || gCurrentMove == MOVE_FIRE_DRILL)
                             gBattlescriptCurrInstr = BattleScript_MoveEnd;  // Prevent user switch-in selection
                         BattleScriptPushCursor();
                         if (GET_COMMANDER_FORM(gBattlerAttacker) != COMMANDER_FORM_NONE)
@@ -21035,6 +21035,16 @@ void BS_JungleLashDamage(void)
     }
 
     gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_JumpIfFireDrillSharesLastReserve(void)
+{
+    NATIVE_ARGS(const u8 *skip);
+    // Allies targeting each other cannot both take the same bench slot.
+    if (GetBattlerSide(gBattlerAttacker) == GetBattlerSide(gBattlerTarget) && CountUsablePartyMons(gBattlerAttacker) < 2)
+        gBattlescriptCurrInstr = cmd->skip;
+    else
+        gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
 void BS_JumpIfCantFling(void)
