@@ -43,3 +43,21 @@ SINGLE_BATTLE_TEST("Cross Training grants STAB to both moves only with one of ea
         EXPECT_MUL_EQ(results[3].damage, Q_4_12(1.5), results[2].damage);
     }
 }
+
+SINGLE_BATTLE_TEST("Cross Training pairs Flutter Kick with Dizzy Punch")
+{
+    GIVEN {
+        PLAYER(SPECIES_LOPUNNY) { UniqueAbility(ABILITY_CROSS_TRAINING); Moves(MOVE_FLUTTER_KICK, MOVE_DIZZY_PUNCH); }
+        OPPONENT(SPECIES_SNORLAX) { HP(1000); MaxHP(1000); Moves(MOVE_CELEBRATE); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_FLUTTER_KICK, WITH_RNG(RNG_HITS, 2)); }
+        TURN { MOVE(player, MOVE_DIZZY_PUNCH); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_FLUTTER_KICK, player);
+        HP_BAR(opponent);
+        NOT MESSAGE("It's super effective!");
+        MESSAGE("Hit 2 time(s)!");
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_DIZZY_PUNCH, player);
+        MESSAGE("It's super effective!");
+    }
+}

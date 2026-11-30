@@ -156,6 +156,13 @@
   ],
   "batches": [
     {
+      "id": "flutter-kick",
+      "decisions": {},
+      "species": {
+        "SPECIES_HITMONTOP": {"level_moves": {"MOVE_FLUTTER_KICK": 38}}
+      }
+    },
+    {
       "id": "shortchange",
       "decisions": {},
       "species": {
@@ -4376,7 +4383,8 @@
             "MOVE_MEGA_KICK": 0,
             "MOVE_JUMP_KICK": 23,
             "MOVE_BLAZE_KICK": 30,
-            "MOVE_DIZZY_PUNCH": 36
+            "MOVE_DIZZY_PUNCH": 36,
+            "MOVE_FLUTTER_KICK": 38
           }
         },
         "SPECIES_GLAMEOW": {
@@ -4417,7 +4425,8 @@
             "MOVE_MEGA_KICK": 0,
             "MOVE_JUMP_KICK": 23,
             "MOVE_BLAZE_KICK": 30,
-            "MOVE_DIZZY_PUNCH": 36
+            "MOVE_DIZZY_PUNCH": 36,
+            "MOVE_FLUTTER_KICK": 38
           }
         },
         "SPECIES_FURFROU_NATURAL": {

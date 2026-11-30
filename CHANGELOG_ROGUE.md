@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Added Flutter Kick, a +1 priority physical Fighting move that hits 2–5 times at 15 power per kick. Hitmontop and Lopunny learn it at level 38.
+
 - Added Petrify, a 50-power special Rock attack that turns its target into a pure Rock type after dealing damage. Cursola learns it at level 42, Runerigus at 53, and Serperior at 62.
 
 - Added Mach Wing, a 60-power physical Flying contact move with +2 priority. It counts as a wing move. Swellow learns it at level 51 and Unfezant at 54.

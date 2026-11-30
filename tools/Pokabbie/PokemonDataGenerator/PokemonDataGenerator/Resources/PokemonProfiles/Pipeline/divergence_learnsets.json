@@ -6664,6 +6664,18 @@
       "level": 39
     },
     {
+      "id": "level-hitmontop-flutter-kick",
+      "species": "SPECIES_HITMONTOP",
+      "move": "MOVE_FLUTTER_KICK",
+      "level": 38
+    },
+    {
+      "id": "level-lopunny-flutter-kick",
+      "species": "SPECIES_LOPUNNY",
+      "move": "MOVE_FLUTTER_KICK",
+      "level": 38
+    },
+    {
       "id": "level-cursola-petrify",
       "species": "SPECIES_CURSOLA",
       "move": "MOVE_PETRIFY",

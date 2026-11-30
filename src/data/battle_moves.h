@@ -14839,6 +14839,20 @@ const struct BattleMove gBattleMoves[MOVES_COUNT_DYNAMAX] =
         .slicingMove = TRUE,
     },
 
+    [MOVE_FLUTTER_KICK] =
+    {
+        .effect = EFFECT_MULTI_HIT,
+        .type = TYPE_FIGHTING,
+        .power = 15,
+        .accuracy = 100,
+        .pp = 15,
+        .target = MOVE_TARGET_SELECTED,
+        .priority = 1,
+        .split = SPLIT_PHYSICAL,
+        .makesContact = TRUE,
+        .kickingMove = TRUE,
+    },
+
     [MOVE_PETRIFY] =
     {
         .effect = EFFECT_PETRIFY,

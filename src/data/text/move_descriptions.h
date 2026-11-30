@@ -3400,6 +3400,10 @@ static const u8 sSwirlingBladeDescription[] = _(
     "A whirling blade attack with\n"
     "a high critical-hit ratio.");
 
+static const u8 sFlutterKickDescription[] = _(
+    "A rapid flurry of 2 to 5 kicks\n"
+    "that strikes with priority.");
+
 static const u8 sPetrifyDescription[] = _(
     "A petrifying curse turns the\n"
     "target into a pure Rock type.");
@@ -4289,6 +4293,7 @@ const u8 *const gMoveDescriptionPointers[MOVES_COUNT - 1] =
     [MOVE_BRAINSTORM - 1] = sBrainstormDescription,
     [MOVE_SWIRLING_BLADE - 1] = sSwirlingBladeDescription,
     [MOVE_FLAME_RELAY - 1] = sFlameRelayDescription,
+    [MOVE_FLUTTER_KICK - 1] = sFlutterKickDescription,
     [MOVE_PETRIFY - 1] = sPetrifyDescription,
     [MOVE_MACH_WING - 1] = sMachWingDescription,
     [MOVE_DREDGE - 1] = sDredgeDescription,
