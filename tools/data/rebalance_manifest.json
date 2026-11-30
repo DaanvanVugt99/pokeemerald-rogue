@@ -6589,9 +6589,9 @@
         "Remaining Upstream Revised Pokemon | Zweilous": "3b74a247b614b9572157d123041f351ad3f7edeeb94e83f9230c79d3852bba6f"
       },
       "species": {
-        "SPECIES_ABSOL": {"add_tutors": ["MOVE_PSYCH_UP"]},
-        "SPECIES_ABSOL_MEGA": {"add_tutors": ["MOVE_PSYCH_UP"]},
-        "SPECIES_ABSOL_MEGA_Z": {"add_tutors": ["MOVE_PSYCH_UP"]},
+        "SPECIES_ABSOL": {"add_tutors": ["MOVE_PSYCH_UP"], "level_moves": {"MOVE_BAD_OMEN": 37}},
+        "SPECIES_ABSOL_MEGA": {"add_tutors": ["MOVE_PSYCH_UP"], "level_moves": {"MOVE_BAD_OMEN": 37}},
+        "SPECIES_ABSOL_MEGA_Z": {"add_tutors": ["MOVE_PSYCH_UP"], "level_moves": {"MOVE_BAD_OMEN": 37}},
         "SPECIES_ALOMOMOLA": {},
         "SPECIES_RALTS": {},
         "SPECIES_KIRLIA": {},

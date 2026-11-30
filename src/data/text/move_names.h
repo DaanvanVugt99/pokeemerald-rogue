@@ -873,6 +873,7 @@ const u8 gMoveNames[MOVES_COUNT_DYNAMAX][MOVE_NAME_LENGTH + 1] =
     [MOVE_DREDGE] = _("Dredge"),
     [MOVE_MACH_WING] = _("Mach Wing"),
     [MOVE_PETRIFY] = _("Petrify"),
+    [MOVE_BAD_OMEN] = _("Calamity Cut"),
     [MOVE_LASER_BLADE] = _("Laser Blade"),
     [MOVE_FLUTTER_KICK] = _("Flutter Kick"),
     // Max Moves
@@ -1805,6 +1806,7 @@ const u8 gMoveNames[MOVES_COUNT_DYNAMAX][MOVE_NAME_LENGTH + 1] =
     [MOVE_DREDGE] = _("Dredge"),
     [MOVE_MACH_WING] = _("Mach Wing"),
     [MOVE_PETRIFY] = _("Petrify"),
+    [MOVE_BAD_OMEN] = _("Calamity Cut"),
     [MOVE_LASER_BLADE] = _("Laser Blade"),
     [MOVE_FLUTTER_KICK] = _("Flutter Kick"),
     // Max Moves

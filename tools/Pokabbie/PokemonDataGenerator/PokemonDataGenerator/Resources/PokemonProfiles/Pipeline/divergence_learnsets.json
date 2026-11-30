@@ -6664,6 +6664,12 @@
       "level": 39
     },
     {
+      "id": "level-absol-bad-omen",
+      "species": "SPECIES_ABSOL",
+      "move": "MOVE_BAD_OMEN",
+      "level": 37
+    },
+    {
       "id": "level-iron-valiant-laser-blade",
       "species": "SPECIES_IRON_VALIANT",
       "move": "MOVE_LASER_BLADE",

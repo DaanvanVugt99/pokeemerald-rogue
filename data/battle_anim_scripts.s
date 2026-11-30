@@ -900,6 +900,7 @@ gBattleAnims_Moves::
 	.4byte Move_PETRIFY
 	.4byte Move_FLUTTER_KICK                  @ MOVE_FLUTTER_KICK
 	.4byte Move_LASER_BLADE
+	.4byte Move_BAD_OMEN
 @@@@ Z MOVES
 	.4byte Move_BREAKNECK_BLITZ
 	.4byte Move_ALL_OUT_PUMMELING
@@ -24684,6 +24685,26 @@ Move_HIGH_JUMP_KICK:
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
 	blendoff
+	end
+
+Move_BAD_OMEN:
+	loadspritegfx ANIM_TAG_SPARKLE_4
+	loadspritegfx ANIM_TAG_SLASH
+	loadspritegfx ANIM_TAG_BLACK_SMOKE
+	playsewithpan SE_M_DETECT, SOUND_PAN_ATTACKER
+	createsprite gSpinningSparkleSpriteTemplate, ANIM_ATTACKER, 13, 20, -20
+	delay 12
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_SLASH, 0, 10, 10, RGB(19, 5, 23)
+	createsprite gSlashSliceSpriteTemplate, ANIM_TARGET, 2, 1, 0, 0
+	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
+	delay 2
+	createsprite gBlackSmokeSpriteTemplate, ANIM_TARGET, 2, -9, 7, 192, 1, 13
+	delay 2
+	createsprite gBlackSmokeSpriteTemplate, ANIM_TARGET, 2, 0, 0, 128, 0, 12
+	delay 2
+	createsprite gBlackSmokeSpriteTemplate, ANIM_TARGET, 2, 9, -7, 224, 0, 11
+	waitforvisualfinish
 	end
 
 Move_LASER_BLADE:

@@ -2459,6 +2459,32 @@ static void Cmd_ppreduce(void)
     static const u8 sCriticalHitChance[] = {16, 8, 4, 3, 2}; // Gens 2,3,4,5
 #endif // B_CRIT_CHANCE
 
+static bool32 KnowsSuperEffectiveAttack(u32 battler, u32 target, u32 targetAbility)
+{
+    u32 i;
+    u32 savedSlideState = gBattleStruct->trainerSlideFirstSTABMoveMsgState;
+    bool32 found = FALSE;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        u32 move = gBattleMons[battler].moves[i];
+        u32 type;
+        if (move == MOVE_NONE || IS_MOVE_STATUS(move))
+            continue;
+
+        type = PreviewBattlerMoveType(battler, move);
+        if (CalcTypeEffectivenessMultiplier(move, type, battler, target, targetAbility, FALSE) > UQ_4_12(1.0))
+        {
+            found = TRUE;
+            break;
+        }
+    }
+
+    // Previewing the foe's moves mustn't queue trainer dialogue.
+    gBattleStruct->trainerSlideFirstSTABMoveMsgState = savedSlideState;
+    return found;
+}
+
 #define BENEFITS_FROM_LEEK(battler, holdEffect)((holdEffect == HOLD_EFFECT_LEEK) && (GET_BASE_SPECIES_ID(gBattleMons[battler].species) == SPECIES_FARFETCHD || gBattleMons[battler].species == SPECIES_SIRFETCHD))
 #define HIVE_COMMAND_ACTIVE(battler) (HasBattlerAbility((battler), ABILITY_HIVE_COMMAND) && CountPartyMonsOfType((battler), TYPE_BUG, TRUE) >= 2)
 s32 CalcCritChanceStageArgs(u32 battlerAtk, u32 battlerDef, u32 move, bool32 recordAbility, u32 abilityAtk, u32 abilityDef, u32 holdEffectAtk)
@@ -2480,6 +2506,7 @@ s32 CalcCritChanceStageArgs(u32 battlerAtk, u32 battlerDef, u32 move, bool32 rec
     }
     else if (gStatuses3[battlerAtk] & STATUS3_LASER_FOCUS
              || gBattleMoves[move].effect == EFFECT_ALWAYS_CRIT
+             || (move == MOVE_BAD_OMEN && KnowsSuperEffectiveAttack(battlerDef, battlerAtk, abilityAtk))
              || (HasBattlerAbility(battlerAtk, ABILITY_SOUL_BRAND)
                  && gDisableStructs[battlerAtk].uniquePersistentStateActive
                  && gBattleMoves[move].slicingMove)

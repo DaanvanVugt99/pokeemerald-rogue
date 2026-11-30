@@ -14839,6 +14839,19 @@ const struct BattleMove gBattleMoves[MOVES_COUNT_DYNAMAX] =
         .slicingMove = TRUE,
     },
 
+    [MOVE_BAD_OMEN] =
+    {
+        .effect = EFFECT_HIT,
+        .type = TYPE_DARK,
+        .power = 65,
+        .accuracy = 100,
+        .pp = 15,
+        .target = MOVE_TARGET_SELECTED,
+        .split = SPLIT_PHYSICAL,
+        .makesContact = TRUE,
+        .slicingMove = TRUE,
+    },
+
     [MOVE_LASER_BLADE] =
     {
         .effect = EFFECT_HIT,

@@ -3400,6 +3400,10 @@ static const u8 sSwirlingBladeDescription[] = _(
     "A whirling blade attack with\n"
     "a high critical-hit ratio.");
 
+static const u8 sBadOmenDescription[] = _(
+    "Crits if the foe knows a move\n"
+    "super effective on the user.");
+
 static const u8 sLaserBladeDescription[] = _(
     "Randomly picks Fire or Electric,\n"
     "then slashes twice.");
@@ -4297,6 +4301,7 @@ const u8 *const gMoveDescriptionPointers[MOVES_COUNT - 1] =
     [MOVE_BRAINSTORM - 1] = sBrainstormDescription,
     [MOVE_SWIRLING_BLADE - 1] = sSwirlingBladeDescription,
     [MOVE_FLAME_RELAY - 1] = sFlameRelayDescription,
+    [MOVE_BAD_OMEN - 1] = sBadOmenDescription,
     [MOVE_LASER_BLADE - 1] = sLaserBladeDescription,
     [MOVE_FLUTTER_KICK - 1] = sFlutterKickDescription,
     [MOVE_PETRIFY - 1] = sPetrifyDescription,
