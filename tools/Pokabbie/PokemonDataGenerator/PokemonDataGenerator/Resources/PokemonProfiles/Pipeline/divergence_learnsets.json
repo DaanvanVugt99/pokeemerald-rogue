@@ -6664,6 +6664,24 @@
       "level": 39
     },
     {
+      "id": "level-claydol-fold-space",
+      "species": "SPECIES_CLAYDOL",
+      "move": "MOVE_FOLD_SPACE",
+      "level": 46
+    },
+    {
+      "id": "level-chimecho-fold-space",
+      "species": "SPECIES_CHIMECHO",
+      "move": "MOVE_FOLD_SPACE",
+      "level": 52
+    },
+    {
+      "id": "level-oranguru-fold-space",
+      "species": "SPECIES_ORANGURU",
+      "move": "MOVE_FOLD_SPACE",
+      "level": 55
+    },
+    {
       "id": "level-octillery-pressure-wash",
       "species": "SPECIES_OCTILLERY",
       "move": "MOVE_PRESSURE_WASH",

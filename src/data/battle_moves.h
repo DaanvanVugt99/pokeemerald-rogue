@@ -14839,6 +14839,17 @@ const struct BattleMove gBattleMoves[MOVES_COUNT_DYNAMAX] =
         .slicingMove = TRUE,
     },
 
+    [MOVE_FOLD_SPACE] =
+    {
+        .effect = EFFECT_TRICK_ROOM,
+        .type = TYPE_PSYCHIC,
+        .pp = 5,
+        .target = MOVE_TARGET_USER,
+        .priority = -7,
+        .split = SPLIT_STATUS,
+        .ignoresProtect = TRUE,
+    },
+
     [MOVE_PRESSURE_WASH] =
     {
         .effect = EFFECT_PRESSURE_WASH,

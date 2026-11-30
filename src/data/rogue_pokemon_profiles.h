@@ -100648,6 +100648,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_CLAYDOL[] =
 	{ .move=MOVE_POWER_SPLIT, .level=38 },
 	{ .move=MOVE_RECOVER, .level=38 },
 	{ .move=MOVE_SANDSTORM, .level=43 },
+	{ .move=MOVE_FOLD_SPACE, .level=46 },
 	{ .move=MOVE_EXPLOSION, .level=48 },
 	{ .move=MOVE_MYSTICAL_POWER, .level=53 },
 	{ .move=MOVE_NONE, .level=0 },
@@ -103716,6 +103717,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_CHIMECHO[] =
 	{ .move=MOVE_SAFEGUARD, .level=37 },
 	{ .move=MOVE_DOUBLE_EDGE, .level=42 },
 	{ .move=MOVE_HEAL_PULSE, .level=47 },
+	{ .move=MOVE_FOLD_SPACE, .level=52 },
 	{ .move=MOVE_NONE, .level=0 },
 };
 
@@ -225821,6 +225823,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_ORANGURU[] =
 	{ .move=MOVE_PSYCHIC, .level=45 },
 	{ .move=MOVE_INSTRUCT, .level=50 },
 	{ .move=MOVE_FOUL_PLAY, .level=55 },
+	{ .move=MOVE_FOLD_SPACE, .level=55 },
 	{ .move=MOVE_FUTURE_SIGHT, .level=60 },
 	{ .move=MOVE_NONE, .level=0 },
 };
@@ -313430,14 +313433,14 @@ static const u8 sMoveAdditions_SPECIES_BALTOY[] = {
 static const u8 sMoveAdditions_SPECIES_CLAYDOL[] = {
 	0x80,
 	0x00,
-	0x24,
+	0x54,
 	0x00,
-	0x21,
+	0x42,
 	0x00,
-	0x04,
+	0x08,
 	0x00,
 	0x00,
-	0x20,
+	0x40,
 	0x00,
 };
 static const u8 sMoveAdditions_SPECIES_LILEEP[] = {
@@ -313579,11 +313582,11 @@ static const u8 sMoveAdditions_SPECIES_TROPIUS[] = {
 };
 static const u8 sMoveAdditions_SPECIES_CHIMECHO[] = {
 	0x00,
-	0x00,
-	0x81,
+	0x40,
+	0x02,
+	0x21,
 	0x10,
-	0x08,
-	0x01,
+	0x02,
 	0x00,
 	0x00,
 	0x00,
@@ -317734,11 +317737,11 @@ static const u8 sMoveAdditions_SPECIES_COMFEY[] = {
 };
 static const u8 sMoveAdditions_SPECIES_ORANGURU[] = {
 	0x00,
+	0x20,
 	0x00,
 	0x00,
-	0x00,
-	0x08,
 	0x10,
+	0x20,
 	0x00,
 	0x00,
 	0x00,

@@ -893,6 +893,7 @@ gBattleAnims_Moves::
 	.4byte Move_SWIRLING_BLADE
 	.4byte Move_FLAME_RELAY
 	.4byte Move_PRESSURE_WASH
+	.4byte Move_FOLD_SPACE
 @@@@ Z MOVES
 	.4byte Move_BREAKNECK_BLITZ
 	.4byte Move_ALL_OUT_PUMMELING
@@ -1059,6 +1060,7 @@ gBattleAnims_General::
 	.4byte General_SacredAsh                @ B_ANIM_SACRED_ASH
 	.4byte General_GalaricaRoundsLoad       @ B_ANIM_GALARICA_ROUNDS_LOAD
 	.4byte General_HeldItemBerry            @ B_ANIM_HELD_ITEM_BERRY
+	.4byte Move_TELEPORT                    @ B_ANIM_FOLD_SPACE_EXIT
 
 	.align 2
 gBattleAnims_Special::
@@ -3358,6 +3360,28 @@ Move_DEFOG:
 	createvisualtask AnimTask_BlendBattleAnimPalExclude, 5, 5, 2, 16, 0, -1
 	waitforvisualfinish
 	clearmonbg ANIM_ATTACKER
+	blendoff
+	end
+
+Move_FOLD_SPACE:
+	loadspritegfx ANIM_TAG_SPARKLE_2
+	setalpha 8, 8
+	playsewithpan SE_M_COSMIC_POWER, SOUND_PAN_ATTACKER
+	fadetobg BG_TRICK_ROOM
+	waitbgfadein
+	createsprite gGrantingStarsSpriteTemplate, ANIM_ATTACKER, 2, -20, -24, 0, 0, 192, 32
+	createsprite gGrantingStarsSpriteTemplate, ANIM_ATTACKER, 2, 20, 24, 0, 0, -192, 32
+	delay 8
+	createsprite gGrantingStarsSpriteTemplate, ANIM_ATTACKER, 2, -8, 18, 0, 0, -192, 24
+	createsprite gGrantingStarsSpriteTemplate, ANIM_ATTACKER, 2, 8, -18, 0, 0, 192, 24
+	delay 12
+	playsewithpan SE_M_TELEPORT, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_ScaleMonAndRestore, 5, 20, -8, 16, ANIM_ATTACKER, 0
+	delay 12
+	createsprite gComplexPaletteBlendSpriteTemplate, ANIM_ATTACKER, 2, F_PAL_BG, 2, 1, RGB_WHITE, 8, RGB_BLACK, 0
+	waitforvisualfinish
+	restorebg
+	waitbgfadein
 	blendoff
 	end
 

@@ -156,6 +156,14 @@
   ],
   "batches": [
     {
+      "id": "fold-space",
+      "decisions": {},
+      "species": {
+        "SPECIES_ORANGURU": {"level_moves": {"MOVE_FOLD_SPACE": 55}},
+        "SPECIES_CHIMECHO_MEGA": {"level_moves": {"MOVE_FOLD_SPACE": 52}}
+      }
+    },
+    {
       "id": "pressure-wash",
       "decisions": {},
       "species": {
@@ -4694,7 +4702,7 @@
             "MOVE_DISARMING_VOICE": 25
           }
         },
-        "SPECIES_CHIMECHO": {},
+        "SPECIES_CHIMECHO": {"level_moves": {"MOVE_FOLD_SPACE": 52}},
         "SPECIES_POOCHYENA": {
           "stat_delta": [
             0,
@@ -5168,6 +5176,7 @@
         },
         "SPECIES_CLAYDOL": {
           "level_moves": {
+            "MOVE_FOLD_SPACE": 46,
             "MOVE_HEAL_BLOCK": 10,
             "MOVE_RECOVER": 38
           },

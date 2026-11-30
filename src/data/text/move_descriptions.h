@@ -3400,6 +3400,10 @@ static const u8 sSwirlingBladeDescription[] = _(
     "A whirling blade attack with\n"
     "a high critical-hit ratio.");
 
+static const u8 sFoldSpaceDescription[] = _(
+    "Twists space for three turns,\n"
+    "then switches the user out.");
+
 static const u8 sPressureWashDescription[] = _(
     "A powerful jet clears hazards\n"
     "from the target's side.");
@@ -4269,6 +4273,7 @@ const u8 *const gMoveDescriptionPointers[MOVES_COUNT - 1] =
     [MOVE_BRAINSTORM - 1] = sBrainstormDescription,
     [MOVE_SWIRLING_BLADE - 1] = sSwirlingBladeDescription,
     [MOVE_FLAME_RELAY - 1] = sFlameRelayDescription,
+    [MOVE_FOLD_SPACE - 1] = sFoldSpaceDescription,
     [MOVE_PRESSURE_WASH - 1] = sPressureWashDescription,
     [MOVE_TERA_STARSTORM - 1] = sTeraStarstormDescription,
     [MOVE_FICKLE_BEAM - 1] = sFickleBeamDescription,

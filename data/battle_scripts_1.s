@@ -772,6 +772,8 @@ BattleScript_MoveSwitchOpenPartyScreen::
 	switchoutabilities BS_ATTACKER
 	waitstate
 	switchhandleorder BS_ATTACKER, 2
+	jumpifmove MOVE_FOLD_SPACE, BattleScript_FoldSpaceExit
+BattleScript_MoveSwitchRecall:
 	returntoball BS_ATTACKER, FALSE
 	getswitchedmondata BS_ATTACKER
 	switchindataupdate BS_ATTACKER
@@ -785,6 +787,11 @@ BattleScript_MoveSwitchOpenPartyScreen::
 	switchineffects BS_ATTACKER
 BattleScript_MoveSwitchEnd:
 	end
+
+BattleScript_FoldSpaceExit:
+	playanimation BS_ATTACKER, B_ANIM_FOLD_SPACE_EXIT, NULL
+	waitanimation
+	goto BattleScript_MoveSwitchRecall
 
 BattleScript_UndertowActivates::
 	call BattleScript_AbilityPopUp
@@ -3554,6 +3561,7 @@ BattleScript_RoomServiceLoop_NextBattler:
 	addbyte gBattlerTarget, 0x1
 	jumpifbytenotequal gBattlerTarget, gBattlersCount, BattleScript_RoomServiceLoop
 	restoretarget
+	jumpifmove MOVE_FOLD_SPACE, BattleScript_EffectPartingShotSwitch
 	goto BattleScript_MoveEnd
 
 BattleScript_EffectWonderRoom:
