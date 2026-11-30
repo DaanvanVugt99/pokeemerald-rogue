@@ -33,3 +33,22 @@ SINGLE_BATTLE_TEST("Rapid Replica raises Speed only once per battle with Imposte
         EXPECT(gBattleStruct->transformationAbilityUsed[B_SIDE_OPPONENT] & gBitTable[0]);
     }
 }
+
+SINGLE_BATTLE_TEST("Rapid Replica displays its own popup when Limber Ditto transforms into Water Absorb Vaporeon")
+{
+    GIVEN {
+        PLAYER(SPECIES_SCORBUNNY) { Ability(ABILITY_BLAZE); }
+        PLAYER(SPECIES_DITTO) { Ability(ABILITY_LIMBER); Moves(MOVE_TRANSFORM); }
+        OPPONENT(SPECIES_VAPOREON) { Ability(ABILITY_WATER_ABSORB); Moves(MOVE_CELEBRATE); }
+    } WHEN {
+        TURN { SWITCH(player, 1); MOVE(opponent, MOVE_CELEBRATE); }
+        TURN { MOVE(player, MOVE_TRANSFORM); MOVE(opponent, MOVE_CELEBRATE); }
+    } SCENE {
+        ABILITY_POPUP(player, ABILITY_RAPID_REPLICA);
+        NOT ABILITY_POPUP(player, ABILITY_WATER_ABSORB);
+        MESSAGE("Ditto's Rapid Replica raised its Speed!");
+    } THEN {
+        EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 1);
+        EXPECT_EQ(player->ability, ABILITY_WATER_ABSORB);
+    }
+}

@@ -616,7 +616,7 @@ extern const u8 BattleScript_SandSpitActivates[];
 extern const u8 BattleScript_KickstartActivates[];
 extern const u8 BattleScript_PerishBodyActivates[];
 extern const u8 BattleScript_ActivateAsOne[];
-extern const u8 BattleScript_RaiseStatOnFaintingTarget[];
+extern const u8 BattleScript_LastAbilityStatRaise[];
 extern const u8 BattleScript_RetaliateCharmActivates[];
 extern const u8 BattleScript_StandCharmActivates[];
 extern const u8 BattleScript_MomentumCharmActivates[];

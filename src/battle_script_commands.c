@@ -13221,7 +13221,7 @@ static void Cmd_various(void)
             gLastUsedAbility = battlerAbility;
             if (battlerAbility == ABILITY_AS_ONE_ICE_RIDER)
                 gBattleScripting.abilityPopupOverwrite = gLastUsedAbility = ABILITY_CHILLING_NEIGH;
-            gBattlescriptCurrInstr = BattleScript_RaiseStatOnFaintingTarget;
+            gBattlescriptCurrInstr = BattleScript_LastAbilityStatRaise;
             return;
         }
         break;
@@ -13322,7 +13322,7 @@ static void Cmd_various(void)
         SET_STATCHANGER(STAT_SPEED, 1, FALSE);
         PREPARE_STAT_BUFFER(gBattleTextBuff1, STAT_SPEED);
         BattleScriptPush(cmd->failInstr);
-        gBattlescriptCurrInstr = BattleScript_AttackerAbilityStatRaise;
+        gBattlescriptCurrInstr = BattleScript_LastAbilityStatRaise;
         return;
     }
     case VARIOUS_TRY_ACTIVATE_VICTORY:
@@ -13647,7 +13647,7 @@ static void Cmd_various(void)
             gLastUsedAbility = battlerAbility;
             if (battlerAbility == ABILITY_AS_ONE_SHADOW_RIDER)
                 gBattleScripting.abilityPopupOverwrite = gLastUsedAbility = ABILITY_GRIM_NEIGH;
-            gBattlescriptCurrInstr = BattleScript_RaiseStatOnFaintingTarget;
+            gBattlescriptCurrInstr = BattleScript_LastAbilityStatRaise;
             return;
         }
         break;
