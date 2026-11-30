@@ -14839,6 +14839,17 @@ const struct BattleMove gBattleMoves[MOVES_COUNT_DYNAMAX] =
         .slicingMove = TRUE,
     },
 
+    [MOVE_DREDGE] =
+    {
+        .effect = EFFECT_DREDGE,
+        .power = 45,
+        .type = TYPE_GROUND,
+        .accuracy = 100,
+        .pp = 15,
+        .target = MOVE_TARGET_SELECTED,
+        .split = SPLIT_PHYSICAL,
+    },
+
     [MOVE_SHORTCHANGE] =
     {
         .effect = EFFECT_SHORTCHANGE,

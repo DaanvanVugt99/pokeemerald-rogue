@@ -455,6 +455,8 @@
 
 #define EFFECT_SHORTCHANGE                  448
 
-#define NUM_BATTLE_MOVE_EFFECTS             449
+#define EFFECT_DREDGE                       449
+
+#define NUM_BATTLE_MOVE_EFFECTS             450
 
 #endif  // GUARD_CONSTANTS_BATTLE_MOVE_EFFECTS_H

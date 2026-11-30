@@ -6664,6 +6664,18 @@
       "level": 39
     },
     {
+      "id": "level-garbodor-dredge",
+      "species": "SPECIES_GARBODOR",
+      "move": "MOVE_DREDGE",
+      "level": 36
+    },
+    {
+      "id": "level-cradily-dredge",
+      "species": "SPECIES_CRADILY",
+      "move": "MOVE_DREDGE",
+      "level": 46
+    },
+    {
       "id": "level-ambipom-shortchange",
       "species": "SPECIES_AMBIPOM",
       "move": "MOVE_SHORTCHANGE",

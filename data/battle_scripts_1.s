@@ -471,6 +471,17 @@ gBattleScriptsForMoveEffects::
 	.4byte BattleScript_EffectHit                     @ EFFECT_DRAGON_DARTS
 	.4byte BattleScript_EffectPressureWash            @ EFFECT_PRESSURE_WASH
 	.4byte BattleScript_EffectShortchange             @ EFFECT_SHORTCHANGE
+	.4byte BattleScript_EffectDredge                  @ EFFECT_DREDGE
+
+BattleScript_EffectDredge:
+	call BattleScript_EffectHitNoEffect_Ret
+	jumpifmovehadnoeffect BattleScript_MoveEnd
+	checkparentalbondcounter PARENTAL_BOND_1ST_HIT, BattleScript_TryFaintMon
+	stockpile 2
+	jumpifbyte CMP_EQUAL, cMULTISTRING_CHOOSER, B_MSG_CANT_STOCKPILE, BattleScript_TryFaintMon
+	printstring STRINGID_PKMNSTOCKPILED
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_TryFaintMon
 
 BattleScript_EffectShortchange:
 	attackcanceler

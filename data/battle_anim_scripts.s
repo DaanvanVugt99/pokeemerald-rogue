@@ -895,6 +895,7 @@ gBattleAnims_Moves::
 	.4byte Move_PRESSURE_WASH
 	.4byte Move_FOLD_SPACE
 	.4byte Move_SHORTCHANGE
+	.4byte Move_DREDGE
 @@@@ Z MOVES
 	.4byte Move_BREAKNECK_BLITZ
 	.4byte Move_ALL_OUT_PUMMELING
@@ -23183,6 +23184,24 @@ SandAttackDirt:
 	createsprite gSandAttackDirtSpriteTemplate, ANIM_TARGET, 2, 15, 15, 20, -20, -5
 	delay 2
 	return
+
+Move_DREDGE:
+	loadspritegfx ANIM_TAG_MUD_SAND
+	playsewithpan SE_M_SAND_TOMB, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_ShakeMon, 5, ANIM_ATTACKER, 0, 2, 12, 1
+	createsprite gSwirlingDirtSpriteTemplate, ANIM_ATTACKER, 2, 0, 24, 480, 16, 8, -40, ANIM_ATTACKER
+	delay 4
+	createsprite gSwirlingDirtSpriteTemplate, ANIM_ATTACKER, 2, 0, 20, 512, 14, 10, 42, ANIM_ATTACKER
+	delay 8
+	createsprite gHorizontalLungeSpriteTemplate, ANIM_ATTACKER, 2, 6, 4
+	playsewithpan SE_M_SAND_ATTACK, SOUND_PAN_ATTACKER
+	call MudSlapMud
+	call MudSlapMud
+	call MudSlapMud
+	delay 12
+	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 2, 0, 8, 1
+	waitforvisualfinish
+	end
 
 Move_MUD_SLAP:
 	loadspritegfx ANIM_TAG_MUD_SAND

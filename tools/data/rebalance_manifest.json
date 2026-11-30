@@ -1272,6 +1272,7 @@
           ]
         },
         "SPECIES_GARBODOR": {
+          "level_moves": {"MOVE_DREDGE": 36},
           "abilities": [
             "ABILITY_STENCH",
             "ABILITY_TOXIC_DEBRIS",
@@ -1727,6 +1728,7 @@
           ]
         },
         "SPECIES_GARBODOR_GIGANTAMAX": {
+          "level_moves": {"MOVE_DREDGE": 36},
           "abilities": [
             "ABILITY_STENCH",
             "ABILITY_TOXIC_DEBRIS",
@@ -5294,6 +5296,7 @@
         },
         "SPECIES_CRADILY": {
           "level_moves": {
+            "MOVE_DREDGE": 46,
             "MOVE_POWER_WHIP": 0,
             "MOVE_PAIN_SPLIT": 1,
             "MOVE_SAPPY_SEED": 69

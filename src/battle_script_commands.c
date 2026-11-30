@@ -15969,10 +15969,12 @@ static void Cmd_stockpile(void)
 
     switch (cmd->id)
     {
-    case 0:
+    case 0: // Stockpile
+    case 2: // Dredge adds a stock without raising defenses.
         if (gDisableStructs[gBattlerAttacker].stockpileCounter >= 3)
         {
-            gMoveResultFlags |= MOVE_RESULT_MISSED;
+            if (cmd->id == 0)
+                gMoveResultFlags |= MOVE_RESULT_MISSED;
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CANT_STOCKPILE;
         }
         else
