@@ -288,6 +288,7 @@ static const u8 sText_PkmnMadeItRain[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B
 static const u8 sText_PkmnRaisedSpeed[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_SCR_ACTIVE_ABILITY}\nraised its SPEED!");
 static const u8 sText_SplitInstinctSpeed[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX}'s SPLIT INSTINCT\nsurges its SPEED!");
 static const u8 sText_TidalFloodWashedAway[] = _("{B_ATK_NAME_WITH_PREFIX}'s Tidal Flood\nwashed away the hazards and restored HP!");
+static const u8 sText_RainCheckForecast[] = _("A downpour looms over\n{B_DEF_NAME_WITH_PREFIX}!");
 static const u8 sText_PressureWashClearedHazards[] = _("The jet washed hazards away\nfrom {B_DEF_TEAM2} side!");
 static const u8 sText_PickupClearedHazards[] = _("{B_ATK_NAME_WITH_PREFIX}'s Pickup\ncleared away the hazards!");
 static const u8 sText_DesertShroudSoftened[] = _("{B_DEF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY}\nsoftened the attack!");
@@ -1551,6 +1552,7 @@ const u8 *const gBattleStringsTable[BATTLESTRINGS_COUNT] =
     [STRINGID_IONIZEDMG - BATTLESTRINGS_TABLE_START] = sText_IonizeDmg,
     [STRINGID_PASTURIZEDHEAL - BATTLESTRINGS_TABLE_START] = sText_PasturizedHeal,
     [STRINGID_TIDALFLOODWASHEDAWAY - BATTLESTRINGS_TABLE_START] = sText_TidalFloodWashedAway,
+    [STRINGID_RAINCHECKFORECAST - BATTLESTRINGS_TABLE_START] = sText_RainCheckForecast,
     [STRINGID_PRESSUREWASHCLEAREDHAZARDS - BATTLESTRINGS_TABLE_START] = sText_PressureWashClearedHazards,
     [STRINGID_PICKUPCLEAREDHAZARDS - BATTLESTRINGS_TABLE_START] = sText_PickupClearedHazards,
     [STRINGID_DESERTSHROUDSOFTENED - BATTLESTRINGS_TABLE_START] = sText_DesertShroudSoftened,
@@ -2057,7 +2059,8 @@ const u16 gPartyStatusHealStringIds[] =
 const u16 gFutureMoveUsedStringIds[] =
 {
     [B_MSG_FUTURE_SIGHT] = STRINGID_PKMNFORESAWATTACK,
-    [B_MSG_DOOM_DESIRE]  = STRINGID_PKMNCHOSEXASDESTINY
+    [B_MSG_DOOM_DESIRE]  = STRINGID_PKMNCHOSEXASDESTINY,
+    [B_MSG_RAIN_CHECK]   = STRINGID_RAINCHECKFORECAST,
 };
 
 const u16 gBallEscapeStringIds[] =

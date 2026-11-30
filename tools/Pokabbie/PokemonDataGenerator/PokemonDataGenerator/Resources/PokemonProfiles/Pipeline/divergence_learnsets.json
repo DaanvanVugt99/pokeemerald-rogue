@@ -6664,6 +6664,18 @@
       "level": 39
     },
     {
+      "id": "level-simipour-rain-check",
+      "species": "SPECIES_SIMIPOUR",
+      "move": "MOVE_RAIN_CHECK",
+      "level": 29
+    },
+    {
+      "id": "level-pelipper-rain-check",
+      "species": "SPECIES_PELIPPER",
+      "move": "MOVE_RAIN_CHECK",
+      "level": 38
+    },
+    {
       "id": "level-greedent-fruit-punch",
       "species": "SPECIES_GREEDENT",
       "move": "MOVE_FRUIT_PUNCH",

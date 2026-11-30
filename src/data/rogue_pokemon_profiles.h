@@ -82461,6 +82461,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_PELIPPER[] =
 	{ .move=MOVE_SPIT_UP, .level=28 },
 	{ .move=MOVE_SWALLOW, .level=28 },
 	{ .move=MOVE_FLING, .level=34 },
+	{ .move=MOVE_RAIN_CHECK, .level=38 },
 	{ .move=MOVE_MIST, .level=41 },
 	{ .move=MOVE_ROOST, .level=48 },
 	{ .move=MOVE_HURRICANE, .level=55 },
@@ -155903,6 +155904,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_SIMIPOUR[] =
 	{ .move=MOVE_LEER, .level=1 },
 	{ .move=MOVE_LICK, .level=1 },
 	{ .move=MOVE_FURY_SWIPES, .level=1 },
+	{ .move=MOVE_RAIN_CHECK, .level=29 },
 	{ .move=MOVE_NONE, .level=0 },
 };
 
@@ -312708,10 +312710,10 @@ static const u8 sMoveAdditions_SPECIES_WINGULL[] = {
 };
 static const u8 sMoveAdditions_SPECIES_PELIPPER[] = {
 	0x00,
+	0x80,
 	0x00,
-	0x00,
-	0x10,
-	0x40,
+	0x20,
+	0x80,
 	0x00,
 	0x00,
 	0x00,
@@ -315300,13 +315302,13 @@ static const u8 sMoveAdditions_SPECIES_PANPOUR[] = {
 	0x00,
 };
 static const u8 sMoveAdditions_SPECIES_SIMIPOUR[] = {
+	0x08,
 	0x00,
-	0x00,
-	0x80,
 	0x00,
 	0x01,
+	0x02,
 	0x00,
-	0x10,
+	0x20,
 	0x00,
 };
 static const u8 sMoveAdditions_SPECIES_MUNNA[] = {

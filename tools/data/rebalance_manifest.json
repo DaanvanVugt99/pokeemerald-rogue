@@ -156,6 +156,13 @@
   ],
   "batches": [
     {
+      "id": "rain-check",
+      "decisions": {},
+      "species": {
+        "SPECIES_SIMIPOUR": {"level_moves": {"MOVE_RAIN_CHECK": 29}}
+      }
+    },
+    {
       "id": "fruit-punch",
       "decisions": {},
       "species": {
@@ -2343,7 +2350,7 @@
         "SPECIES_TRUBBISH": {},
         "SPECIES_GRIMER": {},
         "SPECIES_KOFFING": {},
-        "SPECIES_PELIPPER": {},
+        "SPECIES_PELIPPER": {"level_moves": {"MOVE_RAIN_CHECK": 38}},
         "SPECIES_POLIWAG": {},
         "SPECIES_SLOWKING": {},
         "SPECIES_SHUPPET": {},

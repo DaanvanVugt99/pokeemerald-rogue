@@ -769,7 +769,8 @@
 #define STRINGID_CLEARARMORBLOCKSSTATS                773
 
 #define STRINGID_PRESSUREWASHCLEAREDHAZARDS           774
-#define BATTLESTRINGS_COUNT                           775
+#define STRINGID_RAINCHECKFORECAST                    775
+#define BATTLESTRINGS_COUNT                           776
 
 // This is the string id that gBattleStringsTable starts with.
 // String ids before this (e.g. STRINGID_INTROMSG) are not in the table,
@@ -931,6 +932,7 @@
 // gFutureMoveUsedStringIds
 #define B_MSG_FUTURE_SIGHT 0
 #define B_MSG_DOOM_DESIRE  1
+#define B_MSG_RAIN_CHECK   2
 
 // gItemSwapStringIds
 #define B_MSG_ITEM_SWAP_TAKEN 0

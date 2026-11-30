@@ -14839,6 +14839,19 @@ const struct BattleMove gBattleMoves[MOVES_COUNT_DYNAMAX] =
         .slicingMove = TRUE,
     },
 
+    [MOVE_RAIN_CHECK] =
+    {
+        .effect = EFFECT_FUTURE_SIGHT,
+        .type = TYPE_WATER,
+        .power = 90,
+        .accuracy = 100,
+        .pp = 10,
+        .target = MOVE_TARGET_SELECTED,
+        .split = SPLIT_SPECIAL,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+    },
+
     [MOVE_FRUIT_PUNCH] =
     {
         .effect = EFFECT_FRUIT_PUNCH,

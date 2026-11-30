@@ -902,6 +902,7 @@ gBattleAnims_Moves::
 	.4byte Move_LASER_BLADE
 	.4byte Move_BAD_OMEN
 	.4byte Move_FRUIT_PUNCH
+	.4byte Move_RAIN_CHECK
 @@@@ Z MOVES
 	.4byte Move_BREAKNECK_BLITZ
 	.4byte Move_ALL_OUT_PUMMELING
@@ -1069,6 +1070,7 @@ gBattleAnims_General::
 	.4byte General_GalaricaRoundsLoad       @ B_ANIM_GALARICA_ROUNDS_LOAD
 	.4byte General_HeldItemBerry            @ B_ANIM_HELD_ITEM_BERRY
 	.4byte Move_TELEPORT                    @ B_ANIM_FOLD_SPACE_EXIT
+	.4byte General_RainCheckHit             @ B_ANIM_RAIN_CHECK_HIT
 
 	.align 2
 gBattleAnims_Special::
@@ -24686,6 +24688,28 @@ Move_HIGH_JUMP_KICK:
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
 	blendoff
+	end
+
+Move_RAIN_CHECK:
+	loadspritegfx ANIM_TAG_WATER_DROPLET
+	createsprite gLifeDewDropletTemplate, ANIM_TARGET, 2, 0, -4, ANIM_TARGET
+	delay 18
+	playsewithpan SE_M_BUBBLE, SOUND_PAN_TARGET
+	waitforvisualfinish
+	end
+
+General_RainCheckHit:
+	createvisualtask AnimTask_SetAnimTargetToBattlerTarget, 2
+	loadspritegfx ANIM_TAG_RAIN_DROPS
+	loadspritegfx ANIM_TAG_SWEAT_BEAD
+	playsewithpan SE_M_RAIN_DANCE, SOUND_PAN_TARGET
+	createvisualtask AnimTask_CreateRaindrops, 2, 0, 2, 36
+	delay 12
+	playsewithpan SE_M_SURF, SOUND_PAN_TARGET
+	call DiveAttackWaterDroplets
+	call DiveAttackWaterDroplets
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 0, 4, 12, 1
+	waitforvisualfinish
 	end
 
 Move_FRUIT_PUNCH:
