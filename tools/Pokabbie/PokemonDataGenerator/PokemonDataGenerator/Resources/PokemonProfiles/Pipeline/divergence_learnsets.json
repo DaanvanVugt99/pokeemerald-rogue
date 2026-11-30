@@ -6706,6 +6706,18 @@
       "level": 37
     },
     {
+      "id": "level-vanilluxe-brain-freeze",
+      "species": "SPECIES_VANILLUXE",
+      "move": "MOVE_BRAIN_FREEZE",
+      "level": 50
+    },
+    {
+      "id": "level-mr-rime-brain-freeze",
+      "species": "SPECIES_MR_RIME",
+      "move": "MOVE_BRAIN_FREEZE",
+      "level": 58
+    },
+    {
       "id": "level-iron-valiant-laser-blade",
       "species": "SPECIES_IRON_VALIANT",
       "move": "MOVE_LASER_BLADE",

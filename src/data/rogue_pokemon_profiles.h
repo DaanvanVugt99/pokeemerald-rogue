@@ -172737,6 +172737,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_VANILLUXE[] =
 	{ .move=MOVE_ACID_ARMOR, .level=32 },
 	{ .move=MOVE_MIRROR_COAT, .level=38 },
 	{ .move=MOVE_ICE_BEAM, .level=44 },
+	{ .move=MOVE_BRAIN_FREEZE, .level=50 },
 	{ .move=MOVE_BLIZZARD, .level=52 },
 	{ .move=MOVE_SHEER_COLD, .level=60 },
 	{ .move=MOVE_NONE, .level=0 },
@@ -251325,6 +251326,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_MR_RIME[] =
 	{ .move=MOVE_PSYCHIC, .level=48 },
 	{ .move=MOVE_TEETER_DANCE, .level=52 },
 	{ .move=MOVE_FREEZY_FROST, .level=55 },
+	{ .move=MOVE_BRAIN_FREEZE, .level=58 },
 	{ .move=MOVE_NONE, .level=0 },
 };
 
@@ -315929,12 +315931,12 @@ static const u8 sMoveAdditions_SPECIES_VANILLITE[] = {
 };
 static const u8 sMoveAdditions_SPECIES_VANILLUXE[] = {
 	0x00,
+	0x80,
+	0x30,
+	0x44,
+	0x04,
 	0x00,
-	0x18,
-	0x22,
-	0x02,
-	0x00,
-	0x0A,
+	0x14,
 };
 static const u8 sMoveAdditions_SPECIES_DEERLING[] = {
 	0x02,
@@ -318674,8 +318676,8 @@ static const u8 sMoveAdditions_SPECIES_MR_RIME[] = {
 	0x00,
 	0x00,
 	0x00,
+	0xC0,
 	0x40,
-	0x20,
 	0x00,
 	0x00,
 	0x00,

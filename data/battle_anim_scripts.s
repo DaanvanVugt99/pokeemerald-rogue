@@ -904,6 +904,7 @@ gBattleAnims_Moves::
 	.4byte Move_FRUIT_PUNCH
 	.4byte Move_RAIN_CHECK
 	.4byte Move_FIRE_DRILL
+	.4byte Move_BRAIN_FREEZE
 @@@@ Z MOVES
 	.4byte Move_BREAKNECK_BLITZ
 	.4byte Move_ALL_OUT_PUMMELING
@@ -24690,6 +24691,10 @@ Move_HIGH_JUMP_KICK:
 	clearmonbg ANIM_DEF_PARTNER
 	blendoff
 	end
+
+Move_BRAIN_FREEZE:
+	jumpifmoveturn 1, Move_CONFUSION
+	goto Move_ICE_SHARD
 
 Move_FIRE_DRILL:
 	loadspritegfx ANIM_TAG_HORN_HIT

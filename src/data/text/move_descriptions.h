@@ -3400,6 +3400,10 @@ static const u8 sSwirlingBladeDescription[] = _(
     "A whirling blade attack with\n"
     "a high critical-hit ratio.");
 
+static const u8 sBrainFreezeDescription[] = _(
+    "Hits twice, first with Ice,\n"
+    "then with Psychic power.");
+
 static const u8 sFireDrillDescription[] = _(
     "Both sides choose replacements.\n"
     "Moves late.");
@@ -4313,6 +4317,7 @@ const u8 *const gMoveDescriptionPointers[MOVES_COUNT - 1] =
     [MOVE_BRAINSTORM - 1] = sBrainstormDescription,
     [MOVE_SWIRLING_BLADE - 1] = sSwirlingBladeDescription,
     [MOVE_FLAME_RELAY - 1] = sFlameRelayDescription,
+    [MOVE_BRAIN_FREEZE - 1] = sBrainFreezeDescription,
     [MOVE_FIRE_DRILL - 1] = sFireDrillDescription,
     [MOVE_RAIN_CHECK - 1] = sRainCheckDescription,
     [MOVE_FRUIT_PUNCH - 1] = sFruitPunchDescription,

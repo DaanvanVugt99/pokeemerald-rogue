@@ -584,7 +584,8 @@
             30
           ],
           "level_moves": {
-            "MOVE_FREEZY_FROST": 55
+            "MOVE_FREEZY_FROST": 55,
+            "MOVE_BRAIN_FREEZE": 58
           }
         },
         "SPECIES_SNUBBULL": {
@@ -5610,7 +5611,7 @@
       "species": {
         "SPECIES_VANILLITE": {},
         "SPECIES_VANILLISH": {},
-        "SPECIES_VANILLUXE": {}
+        "SPECIES_VANILLUXE": {"level_moves": {"MOVE_BRAIN_FREEZE": 50}}
       }
     },
     {

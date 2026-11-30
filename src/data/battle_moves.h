@@ -14839,6 +14839,18 @@ const struct BattleMove gBattleMoves[MOVES_COUNT_DYNAMAX] =
         .slicingMove = TRUE,
     },
 
+    [MOVE_BRAIN_FREEZE] =
+    {
+        .effect = EFFECT_HIT,
+        .type = TYPE_ICE,
+        .power = 50,
+        .accuracy = 100,
+        .pp = 10,
+        .target = MOVE_TARGET_SELECTED,
+        .split = SPLIT_SPECIAL,
+        .strikeCount = 2,
+    },
+
     [MOVE_FIRE_DRILL] =
     {
         .effect = EFFECT_HIT_SWITCH_TARGET,
