@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Eggs, including the Mystery Egg Courier delivery, are skipped by move tutors and the Move Relearner.
+
 - Fixed Rapid Replica's Speed message naming the copied ability after Transform.
 - On the Trail and Anomalous Fossil rewards now roll all four Unique rarities with the same odds as wild dens.
 - Added On the Trail, a route quiz with generic tracks and inspectable footprints. Any non-legendary species with a visible footprint can be a catchable Unique in the active Pokédex.

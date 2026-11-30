@@ -2168,7 +2168,7 @@ TEST("Mystery Egg Courier uses a party Egg and Day Care delivery reward")
     struct RogueRouteSceneRequest courier;
     u16 originalState = VarGet(VAR_ROGUE_ROUTE_EVENT_STATE);
     u16 originalHistory = VarGet(VAR_ROGUE_ROUTE_EVENT_HISTORY);
-    u8 originalDexVariant = RoguePokedex_GetDexVariant();
+    u8 originalDexVariant = gRogueSaveBlock->activeAdventureConfig.pokedexVariant;
     bool8 originalRunActive = FlagGet(FLAG_ROGUE_RUN_ACTIVE);
     u8 originalPartyCount = gPlayerPartyCount;
     u8 originalRoomId;
@@ -2184,7 +2184,7 @@ TEST("Mystery Egg Courier uses a party Egg and Day Care delivery reward")
     memset(&gRogueRun.wildEncounters, 0, sizeof(gRogueRun.wildEncounters));
     gRogueRun.wildEncounters.species[0] = SPECIES_MIGHTYENA;
     gRogueAdvPath.rooms[0].roomParams.roomIdx = FindRouteForRecipe(ROGUE_ROUTE_SCENE_RECIPE_MYSTERY_EGG_COURIER);
-    RoguePokedex_SetDexVariant(POKEDEX_VARIANT_NATIONAL_MAX);
+    gRogueSaveBlock->activeAdventureConfig.pokedexVariant = POKEDEX_VARIANT_NATIONAL_MAX;
     VarSet(VAR_ROGUE_ROUTE_EVENT_STATE, ROGUE_ROUTE_EVENT_STATE_NOT_STARTED);
     VarSet(VAR_ROGUE_ROUTE_EVENT_HISTORY, 0);
     FlagSet(FLAG_ROGUE_RUN_ACTIVE);
@@ -2221,8 +2221,21 @@ TEST("Mystery Egg Courier uses a party Egg and Day Care delivery reward")
     EXPECT(GetMonData(&gPlayerParty[2], MON_DATA_MODERN_FATEFUL_ENCOUNTER));
     EXPECT_EQ(RogueRouteScenes_GetState(courier.sceneSlot), ROGUE_ROUTE_EVENT_STATE_ACTIVE);
 
+    TeachMoveSetContextTutorMove();
+    EXPECT_EQ(GetNumberOfRelearnableMovesForContext(&gPlayerParty[2]), 0);
+    TeachMoveSetContextRelearnMove();
+    EXPECT_EQ(GetNumberOfRelearnableMovesForContext(&gPlayerParty[2]), 0);
+    EXPECT_EQ(MoveRelearner_FindPartySlot(2, TRUE), 3);
+    EXPECT_EQ(MoveRelearner_FindPartySlot(2, FALSE), 1);
+
     // A normal egg of the same species must not satisfy the courier quest.
     CreateEgg(&gPlayerParty[0], Rogue_GetEggSpecies(SPECIES_POOCHYENA), FALSE);
+    EXPECT_EQ(MoveRelearner_FindPartySlot(0, TRUE), 1);
+    EXPECT_EQ(MoveRelearner_FindPartySlot(0, FALSE), PARTY_SIZE - 1);
+    gPlayerPartyCount = 1;
+    EXPECT_EQ(MoveRelearner_FindPartySlot(0, TRUE), PARTY_SIZE);
+    gPlayerPartyCount = PARTY_SIZE;
+
 
     FlagClear(FLAG_ROGUE_RUN_ACTIVE);
     EXPECT(!ShouldEggHatch());
@@ -2243,7 +2256,7 @@ TEST("Mystery Egg Courier uses a party Egg and Day Care delivery reward")
     ClearBag();
     VarSet(VAR_ROGUE_ROUTE_EVENT_STATE, originalState);
     VarSet(VAR_ROGUE_ROUTE_EVENT_HISTORY, originalHistory);
-    RoguePokedex_SetDexVariant(originalDexVariant);
+    gRogueSaveBlock->activeAdventureConfig.pokedexVariant = originalDexVariant;
     RestoreFlag(FLAG_ROGUE_RUN_ACTIVE, originalRunActive);
     memcpy(gRogueRun.adventureQuests, originalQuests, sizeof(originalQuests));
     memcpy(gPlayerParty, originalParty, sizeof(originalParty));

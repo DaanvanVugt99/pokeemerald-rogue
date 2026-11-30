@@ -14,6 +14,7 @@ void TeachMoveFromContextFromTask(u8 taskId);
 void TeachMoveFromSummaryScreen(MainCallback returnCallback);
 void CB2_InitLearnMove(void);
 
+u8 MoveRelearner_FindPartySlot(u8 start, bool8 forward);
 u8 GetNumberOfRelearnableMovesForContext(struct Pokemon* mon);
 void MoveRelearnerShowHideHearts(s32);
 

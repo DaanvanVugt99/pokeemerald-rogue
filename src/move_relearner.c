@@ -489,6 +489,30 @@ void TeachMoveRelearnerMove(void)
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
 }
 
+static bool8 CanReceiveMoveLesson(struct Pokemon *mon)
+{
+    u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+    return species != SPECIES_NONE && species != SPECIES_EGG;
+}
+
+// Search from start (inclusive), wrapping in the requested direction.
+u8 MoveRelearner_FindPartySlot(u8 start, bool8 forward)
+{
+    u8 i;
+    if (start >= gPlayerPartyCount)
+        start = 0;
+    for (i = 0; i < gPlayerPartyCount; ++i)
+    {
+        if (CanReceiveMoveLesson(&gPlayerParty[start]))
+            return start;
+        if (forward)
+            start = (start + 1) % gPlayerPartyCount;
+        else
+            start = start == 0 ? gPlayerPartyCount - 1 : start - 1;
+    }
+    return PARTY_SIZE;
+}
+
 static void GatherLearnableMoves(struct Pokemon* mon)
 {
     if(sMoveRelearnerMenuSate.teachMoveState == TEACH_STATE_EGG_MOVES)
@@ -534,6 +558,9 @@ static void GatherLearnableMoves(struct Pokemon* mon)
 
 u8 GetNumberOfRelearnableMovesForContext(struct Pokemon* mon)
 {
+    if (!CanReceiveMoveLesson(mon))
+        return 0;
+
     if(sMoveRelearnerMenuSate.teachMoveState == TEACH_STATE_EGG_MOVES)
     {
         return sMoveRelearnerStruct->numMenuChoices = GetEggMoves(mon, sMoveRelearnerStruct->movesToLearn);
@@ -606,12 +633,20 @@ static void Task_WaitForFadeOutFromPartyMenu(u8 taskId)
 
 void CB2_InitLearnMove(void)
 {
+    u8 slot = MoveRelearner_FindPartySlot(gSpecialVar_0x8004, TRUE);
+    if (slot == PARTY_SIZE)
+    {
+        gSpecialVar_0x8006 = FALSE;
+        SetMainCallback2(CB2_ReturnToField);
+        return;
+    }
+
     ResetSpriteData();
     FreeAllSpritePalettes();
     ResetTasks();
     ClearScheduledBgCopiesToVram();
     sMoveRelearnerStruct = AllocZeroed(sizeof(*sMoveRelearnerStruct));
-    sMoveRelearnerStruct->partyMon = gSpecialVar_0x8004;
+    sMoveRelearnerStruct->partyMon = slot;
     SetVBlankCallback(VBlankCB_MoveRelearner);
 
     gSpecialVar_0x8006 = FALSE;
@@ -1117,22 +1152,18 @@ static void HandleInput(bool8 showContest)
             break;
         }
 
-        // Cycle through mons
+        {
+            bool8 forward = JOY_NEW(DPAD_RIGHT) || GetLRKeysPressed() == MENU_R_PRESSED;
+            u8 current = sMoveRelearnerStruct->partyMon;
+            u8 start = forward ? current + 1 : (current == 0 ? gPlayerPartyCount - 1 : current - 1);
+            u8 next = MoveRelearner_FindPartySlot(start, forward);
+            if (next == PARTY_SIZE || next == current)
+                break;
+            sMoveRelearnerStruct->partyMon = next;
+        }
         PlaySE(SE_SELECT);
         sMoveRelearnerStruct->state = MENU_STATE_SETUP_BATTLE_MODE;
         sMoveRelearnerMenuSate.showContestInfo = FALSE;
-
-        if(JOY_NEW(DPAD_RIGHT))
-        {
-            sMoveRelearnerStruct->partyMon = (sMoveRelearnerStruct->partyMon + 1) % gPlayerPartyCount;
-        }
-        else // JOY_NEW(DPAD_LEFT)
-        {
-            if(sMoveRelearnerStruct->partyMon == 0)
-                sMoveRelearnerStruct->partyMon = gPlayerPartyCount - 1;
-            else
-                --sMoveRelearnerStruct->partyMon;
-        }
 
         CreateLearnableMovesList();
         DestroyListMenuTask(sMoveRelearnerStruct->moveListMenuTask, &sMoveRelearnerMenuSate.listOffset, &sMoveRelearnerMenuSate.listRow);
@@ -1211,7 +1242,7 @@ static void CreateUISprites(void)
 
     for(i = 0; i < PARTY_SIZE; ++i)
     {
-        if(GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) != SPECIES_NONE)
+        if (CanReceiveMoveLesson(&gPlayerParty[i]))
         {
             sMoveRelearnerStruct->partySpriteIds[i] = CreateMonIcon(
                 GetMonData(&gPlayerParty[i], MON_DATA_SPECIES), 
@@ -1493,7 +1524,7 @@ void MoveRelearnerShowHideHearts(s32 moveId)
     
     for(i = 0; i < PARTY_SIZE; ++i)
     {
-        if(GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) != SPECIES_NONE)
+        if (sMoveRelearnerStruct->partySpriteIds[i] != SPRITE_NONE)
         {
             gSprites[sMoveRelearnerStruct->partySpriteIds[i]].invisible = (sMoveRelearnerStruct->partyMon != i);
         }
