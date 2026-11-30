@@ -156,6 +156,13 @@
   ],
   "batches": [
     {
+      "id": "pressure-wash",
+      "decisions": {},
+      "species": {
+        "SPECIES_CLAWITZER": {"level_moves": {"MOVE_PRESSURE_WASH": 46}}
+      }
+    },
+    {
       "id": "additional-move-access-2026-09-14",
       "decisions": {},
       "species": {
@@ -3117,6 +3124,8 @@
             0
           ],
           "level_moves": {
+            "MOVE_SNIPE_SHOT": 39,
+            "MOVE_PRESSURE_WASH": 62,
             "MOVE_SIGNAL_BEAM": 29,
             "MOVE_ICICLE_SPEAR": 33,
             "MOVE_ZAP_CANNON": 65,
@@ -7318,9 +7327,9 @@
         "SPECIES_CHARIZARD_MEGA_Y": {"add_tutors": ["MOVE_DUAL_WINGBEAT"]},
         "SPECIES_SQUIRTLE": {"abilities": ["ABILITY_TORRENT", "ABILITY_RAIN_DISH", "ABILITY_SHELL_ARMOR"]},
         "SPECIES_WARTORTLE": {"abilities": ["ABILITY_TORRENT", "ABILITY_RAIN_DISH", "ABILITY_SHELL_ARMOR"]},
-        "SPECIES_BLASTOISE": {"abilities": ["ABILITY_TORRENT", "ABILITY_RAIN_DISH", "ABILITY_SHELL_ARMOR"]},
-        "SPECIES_BLASTOISE_GIGANTAMAX": {"abilities": ["ABILITY_TORRENT", "ABILITY_RAIN_DISH", "ABILITY_SHELL_ARMOR"]},
-        "SPECIES_BLASTOISE_MEGA": {}
+        "SPECIES_BLASTOISE": {"level_moves": {"MOVE_PRESSURE_WASH": 52}, "abilities": ["ABILITY_TORRENT", "ABILITY_RAIN_DISH", "ABILITY_SHELL_ARMOR"]},
+        "SPECIES_BLASTOISE_GIGANTAMAX": {"level_moves": {"MOVE_PRESSURE_WASH": 52}, "abilities": ["ABILITY_TORRENT", "ABILITY_RAIN_DISH", "ABILITY_SHELL_ARMOR"]},
+        "SPECIES_BLASTOISE_MEGA": {"level_moves": {"MOVE_PRESSURE_WASH": 52}}
       }
     },
     {

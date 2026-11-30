@@ -5194,6 +5194,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_BLASTOISE[] =
 	{ .move=MOVE_SHELL_SMASH, .level=35 },
 	{ .move=MOVE_IRON_DEFENSE, .level=42 },
 	{ .move=MOVE_HYDRO_PUMP, .level=49 },
+	{ .move=MOVE_PRESSURE_WASH, .level=52 },
 	{ .move=MOVE_WAVE_CRASH, .level=56 },
 	{ .move=MOVE_NONE, .level=0 },
 };
@@ -64795,11 +64796,12 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_OCTILLERY[] =
 	{ .move=MOVE_BULLET_SEED, .level=30 },
 	{ .move=MOVE_ICICLE_SPEAR, .level=33 },
 	{ .move=MOVE_ICE_BEAM, .level=36 },
+	{ .move=MOVE_SNIPE_SHOT, .level=39 },
 	{ .move=MOVE_HYDRO_PUMP, .level=42 },
 	{ .move=MOVE_OCTOLOCK, .level=46 },
 	{ .move=MOVE_SOAK, .level=48 },
 	{ .move=MOVE_HYPER_BEAM, .level=54 },
-	{ .move=MOVE_SNIPE_SHOT, .level=62 },
+	{ .move=MOVE_PRESSURE_WASH, .level=62 },
 	{ .move=MOVE_ZAP_CANNON, .level=65 },
 	{ .move=MOVE_NO_RETREAT, .level=70 },
 	{ .move=MOVE_NONE, .level=0 },
@@ -205238,6 +205240,7 @@ static struct LevelUpMove const sLevelUpMoves_SPECIES_CLAWITZER[] =
 	{ .move=MOVE_WATER_PULSE, .level=30 },
 	{ .move=MOVE_SWORDS_DANCE, .level=35 },
 	{ .move=MOVE_AURA_SPHERE, .level=42 },
+	{ .move=MOVE_PRESSURE_WASH, .level=46 },
 	{ .move=MOVE_BOUNCE, .level=49 },
 	{ .move=MOVE_SHELL_SIDE_ARM, .level=54 },
 	{ .move=MOVE_MUDDY_WATER, .level=56 },
@@ -309737,15 +309740,15 @@ static const u8 sMoveAdditions_SPECIES_WARTORTLE[] = {
 };
 static const u8 sMoveAdditions_SPECIES_BLASTOISE[] = {
 	0x00,
+	0x40,
 	0x00,
 	0x00,
 	0x00,
-	0x80,
-	0x10,
+	0x21,
 	0x00,
-	0x20,
+	0x40,
 	0x00,
-	0x02,
+	0x04,
 	0x00,
 };
 static const u8 sMoveAdditions_SPECIES_CATERPIE[] = {
@@ -312099,13 +312102,13 @@ static const u8 sMoveAdditions_SPECIES_REMORAID[] = {
 static const u8 sMoveAdditions_SPECIES_OCTILLERY[] = {
 	0x00,
 	0x50,
-	0x72,
+	0xE5,
 	0x00,
 	0x00,
 	0x00,
 	0x00,
 	0x00,
-	0x08,
+	0x10,
 };
 static const u8 sMoveAdditions_SPECIES_DELIBIRD[] = {
 	0xF6,
@@ -317010,12 +317013,12 @@ static const u8 sMoveAdditions_SPECIES_CLAUNCHER[] = {
 };
 static const u8 sMoveAdditions_SPECIES_CLAWITZER[] = {
 	0x00,
-	0x20,
-	0x00,
-	0x20,
-	0x00,
+	0x50,
 	0x00,
 	0x40,
+	0x00,
+	0x00,
+	0x80,
 	0x00,
 };
 static const u8 sMoveAdditions_SPECIES_HELIOPTILE[] = {

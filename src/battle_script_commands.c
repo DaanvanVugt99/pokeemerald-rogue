@@ -21931,6 +21931,13 @@ void BS_TrySetOctolock(void)
     }
 }
 
+void BS_ClearPressureWashHazards(void)
+{
+    NATIVE_ARGS();
+    gBattleCommunication[0] = ClearSideEntryHazards(GetBattlerSide(gBattlerTarget));
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
 void BS_SetGlaiveRush(void)
 {
     NATIVE_ARGS();

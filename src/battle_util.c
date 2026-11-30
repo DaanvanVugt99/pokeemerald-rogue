@@ -142,7 +142,6 @@ static inline bool32 IsFinalMultiHitStrike(void);
 static bool32 TrySetCounterpunchWobbuffetForm(u32 battler, u16 targetSpecies);
 static bool32 TryTriggerCounterpunchAfterCounterMove(u32 battler, u32 move);
 static bool32 TryTriggerCounterpunchAfterPunchingMove(u32 battler, u32 move);
-static bool32 ClearSideEntryHazards(u32 side);
 static void StartAbilityCalledMoveScript(void);
 static void StartAbilityCalledMoveScriptAt(const u8 *script);
 static bool32 ShouldTriggerAdaptiveSlime(u32 battler, u32 move);
@@ -8966,7 +8965,7 @@ bool32 IsFinalTargetOfMultiTargetMove(void)
     return TRUE;
 }
 
-static bool32 ClearSideEntryHazards(u32 side)
+bool32 ClearSideEntryHazards(u32 side)
 {
     bool32 hazardsCleared = FALSE;
 

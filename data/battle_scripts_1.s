@@ -469,6 +469,7 @@ gBattleScriptsForMoveEffects::
 	.4byte BattleScript_EffectSpicyExtract            @ EFFECT_SPICY_EXTRACT
 	.4byte BattleScript_EffectPsychicNoiseHit         @ EFFECT_PSYCHIC_NOISE
 	.4byte BattleScript_EffectHit                     @ EFFECT_DRAGON_DARTS
+	.4byte BattleScript_EffectPressureWash            @ EFFECT_PRESSURE_WASH
 
 BattleScript_EffectGlaiveRush::
 	call BattleScript_EffectHit_Ret
@@ -3754,6 +3755,15 @@ BattleScript_TryFaintMon::
 BattleScript_MoveEnd::
 	moveendall
 	end
+
+BattleScript_EffectPressureWash:
+	call BattleScript_EffectHitNoEffect_Ret
+	jumpifmovehadnoeffect BattleScript_MoveEnd
+	callnative BS_ClearPressureWashHazards
+	jumpifbyte CMP_EQUAL, gBattleCommunication, FALSE, BattleScript_TryFaintMon
+	printstring STRINGID_PRESSUREWASHCLEAREDHAZARDS
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_TryFaintMon
 
 BattleScript_EffectHit_Ret::
 	call BattleScript_EffectHitNoEffect_Ret

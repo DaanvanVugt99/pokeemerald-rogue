@@ -768,7 +768,8 @@
 
 #define STRINGID_CLEARARMORBLOCKSSTATS                773
 
-#define BATTLESTRINGS_COUNT                           774
+#define STRINGID_PRESSUREWASHCLEAREDHAZARDS           774
+#define BATTLESTRINGS_COUNT                           775
 
 // This is the string id that gBattleStringsTable starts with.
 // String ids before this (e.g. STRINGID_INTROMSG) are not in the table,

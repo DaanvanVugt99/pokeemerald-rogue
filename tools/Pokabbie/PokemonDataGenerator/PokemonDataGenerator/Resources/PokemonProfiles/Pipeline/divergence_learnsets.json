@@ -6661,7 +6661,25 @@
       "id": "retained-level-octillery-snipe_shot",
       "species": "SPECIES_OCTILLERY",
       "move": "MOVE_SNIPE_SHOT",
+      "level": 39
+    },
+    {
+      "id": "level-octillery-pressure-wash",
+      "species": "SPECIES_OCTILLERY",
+      "move": "MOVE_PRESSURE_WASH",
       "level": 62
+    },
+    {
+      "id": "level-clawitzer-pressure-wash",
+      "species": "SPECIES_CLAWITZER",
+      "move": "MOVE_PRESSURE_WASH",
+      "level": 46
+    },
+    {
+      "id": "level-blastoise-pressure-wash",
+      "species": "SPECIES_BLASTOISE",
+      "move": "MOVE_PRESSURE_WASH",
+      "level": 52
     },
     {
       "id": "retained-level-omanyte-shell_side_arm",

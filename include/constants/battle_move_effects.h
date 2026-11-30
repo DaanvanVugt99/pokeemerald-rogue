@@ -451,6 +451,8 @@
 #define EFFECT_PSYCHIC_NOISE                445
 #define EFFECT_DRAGON_DARTS                 446
 
-#define NUM_BATTLE_MOVE_EFFECTS             447
+#define EFFECT_PRESSURE_WASH                447
+
+#define NUM_BATTLE_MOVE_EFFECTS             448
 
 #endif  // GUARD_CONSTANTS_BATTLE_MOVE_EFFECTS_H

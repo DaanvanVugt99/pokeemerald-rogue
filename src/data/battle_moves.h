@@ -14839,6 +14839,17 @@ const struct BattleMove gBattleMoves[MOVES_COUNT_DYNAMAX] =
         .slicingMove = TRUE,
     },
 
+    [MOVE_PRESSURE_WASH] =
+    {
+        .effect = EFFECT_PRESSURE_WASH,
+        .power = 100,
+        .type = TYPE_WATER,
+        .accuracy = 100,
+        .pp = 10,
+        .target = MOVE_TARGET_SELECTED,
+        .split = SPLIT_SPECIAL,
+    },
+
     [MOVE_FLAME_RELAY] =
     {
         .effect = EFFECT_HIT_ESCAPE,
