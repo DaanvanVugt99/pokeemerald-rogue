@@ -924,7 +924,8 @@
             "ABILITY_SOLID_ROCK"
           ],
           "level_moves": {
-            "MOVE_SHADOW_SNEAK": 41
+            "MOVE_SHADOW_SNEAK": 41,
+            "MOVE_PETRIFY": 53
           },
           "stat_delta": [
             10,
@@ -966,6 +967,7 @@
           ]
         },
         "SPECIES_CURSOLA": {
+          "level_moves": {"MOVE_PETRIFY": 42},
           "abilities": [
             "ABILITY_WEAK_ARMOR",
             "ABILITY_UNBURDEN",
@@ -7158,7 +7160,7 @@
       "species": {
         "SPECIES_SNIVY": {"abilities": ["ABILITY_OVERGROW", "ABILITY_MULTISCALE", "ABILITY_CONTRARY"]},
         "SPECIES_SERVINE": {"abilities": ["ABILITY_OVERGROW", "ABILITY_MULTISCALE", "ABILITY_CONTRARY"], "level_moves": {"MOVE_DRAGON_BREATH": 0}},
-        "SPECIES_SERPERIOR": {"abilities": ["ABILITY_OVERGROW", "ABILITY_MULTISCALE", "ABILITY_CONTRARY"], "level_moves": {"MOVE_DRAGON_BREATH": 1, "MOVE_DRAGON_PULSE": 0, "MOVE_DRAGON_RUSH": 75}},
+        "SPECIES_SERPERIOR": {"abilities": ["ABILITY_OVERGROW", "ABILITY_MULTISCALE", "ABILITY_CONTRARY"], "level_moves": {"MOVE_DRAGON_BREATH": 1, "MOVE_DRAGON_PULSE": 0, "MOVE_DRAGON_RUSH": 75, "MOVE_PETRIFY": 62}},
         "SPECIES_TEPIG": {"abilities": ["ABILITY_BLAZE", "ABILITY_THICK_FAT", "ABILITY_SHEER_FORCE"]},
         "SPECIES_PIGNITE": {"abilities": ["ABILITY_BLAZE", "ABILITY_THICK_FAT", "ABILITY_SHEER_FORCE"], "types": ["TYPE_FIRE", "TYPE_GROUND"], "level_moves": {"MOVE_MUD_SHOT": 0, "MOVE_ARM_THRUST": 1, "MOVE_ODOR_SLEUTH": 9}, "add_tutors": ["MOVE_EARTHQUAKE"]},
         "SPECIES_EMBOAR": {"stat_delta": [5, 2, 15, -30, 15, 0], "types": ["TYPE_FIRE", "TYPE_GROUND"], "abilities": ["ABILITY_BLAZE", "ABILITY_THICK_FAT", "ABILITY_MOLD_BREAKER"], "level_moves": {"MOVE_HIGH_HORSEPOWER": 0, "MOVE_MUD_SHOT": 1, "MOVE_HAMMER_ARM": 1, "MOVE_ODOR_SLEUTH": 9, "MOVE_CROSS_CHOP": 68}, "add_tutors": ["MOVE_SLACK_OFF"]},

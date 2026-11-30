@@ -14193,7 +14193,8 @@ static void Cmd_various(void)
     {
         VARIOUS_ARGS(const u8 *failInstr);
         if ((GetBattlerType(gBattlerTarget, 0, FALSE) == gBattleMoves[gCurrentMove].type
-            && GetBattlerType(gBattlerTarget, 1, FALSE) == gBattleMoves[gCurrentMove].type)
+            && GetBattlerType(gBattlerTarget, 1, FALSE) == gBattleMoves[gCurrentMove].type
+            && gBattleMons[gBattlerTarget].type3 == TYPE_MYSTERY)
             || IsTerastallized(gBattlerTarget)
             || (gBattleMoves[gCurrentMove].type == TYPE_WATER
                 && GetBattlerHoldEffect(gBattlerTarget, TRUE) == HOLD_EFFECT_RAINCOAT

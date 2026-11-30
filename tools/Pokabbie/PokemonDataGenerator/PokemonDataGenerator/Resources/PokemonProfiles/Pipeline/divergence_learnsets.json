@@ -6664,6 +6664,24 @@
       "level": 39
     },
     {
+      "id": "level-cursola-petrify",
+      "species": "SPECIES_CURSOLA",
+      "move": "MOVE_PETRIFY",
+      "level": 42
+    },
+    {
+      "id": "level-runerigus-petrify",
+      "species": "SPECIES_RUNERIGUS",
+      "move": "MOVE_PETRIFY",
+      "level": 53
+    },
+    {
+      "id": "level-serperior-petrify",
+      "species": "SPECIES_SERPERIOR",
+      "move": "MOVE_PETRIFY",
+      "level": 62
+    },
+    {
       "id": "level-swellow-mach-wing",
       "species": "SPECIES_SWELLOW",
       "move": "MOVE_MACH_WING",

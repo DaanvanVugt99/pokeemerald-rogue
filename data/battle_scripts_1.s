@@ -472,6 +472,20 @@ gBattleScriptsForMoveEffects::
 	.4byte BattleScript_EffectPressureWash            @ EFFECT_PRESSURE_WASH
 	.4byte BattleScript_EffectShortchange             @ EFFECT_SHORTCHANGE
 	.4byte BattleScript_EffectDredge                  @ EFFECT_DREDGE
+	.4byte BattleScript_EffectPetrify                 @ EFFECT_PETRIFY
+
+BattleScript_EffectPetrify:
+	attackcanceler
+	jumpifsubstituteblocks BattleScript_HitFromAccCheck
+	call BattleScript_HitNoEffectFromAccCheck_Ret
+	jumpifmovehadnoeffect BattleScript_MoveEnd
+	jumpifhasnohp BS_TARGET, BattleScript_TryFaintMon
+	jumpifability BS_TARGET, ABILITY_MULTITYPE, BattleScript_MoveEnd
+	jumpifability BS_TARGET, ABILITY_RKS_SYSTEM, BattleScript_MoveEnd
+	trysoak BattleScript_MoveEnd
+	printstring STRINGID_TARGETCHANGEDTYPE
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
 
 BattleScript_EffectDredge:
 	call BattleScript_EffectHitNoEffect_Ret

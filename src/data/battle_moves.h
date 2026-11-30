@@ -14839,6 +14839,17 @@ const struct BattleMove gBattleMoves[MOVES_COUNT_DYNAMAX] =
         .slicingMove = TRUE,
     },
 
+    [MOVE_PETRIFY] =
+    {
+        .effect = EFFECT_PETRIFY,
+        .type = TYPE_ROCK,
+        .power = 50,
+        .accuracy = 100,
+        .pp = 10,
+        .target = MOVE_TARGET_SELECTED,
+        .split = SPLIT_SPECIAL,
+    },
+
     [MOVE_MACH_WING] =
     {
         .effect = EFFECT_HIT,

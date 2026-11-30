@@ -897,6 +897,7 @@ gBattleAnims_Moves::
 	.4byte Move_SHORTCHANGE
 	.4byte Move_DREDGE
 	.4byte Move_JETSTREAM                     @ MOVE_MACH_WING
+	.4byte Move_PETRIFY
 @@@@ Z MOVES
 	.4byte Move_BREAKNECK_BLITZ
 	.4byte Move_ALL_OUT_PUMMELING
@@ -20843,6 +20844,20 @@ Move_KINESIS:
 	playsewithpan SE_M_SWAGGER2, SOUND_PAN_ATTACKER
 	waitforvisualfinish
 	call UnsetPsychicBg
+	end
+
+Move_PETRIFY:
+	loadspritegfx ANIM_TAG_EYE_SPARKLE
+	createsprite gEyeSparkleSpriteTemplate, ANIM_ATTACKER, 0, -12, -8
+	createsprite gEyeSparkleSpriteTemplate, ANIM_ATTACKER, 0, 12, -8
+	playsewithpan SE_M_LEER, SOUND_PAN_ATTACKER
+	delay 12
+	createvisualtask AnimTask_BlendBattleAnimPal, 5, F_PAL_TARGET, 1, 0, 12, RGB(13, 13, 14)
+	playsewithpan SE_M_HARDEN, SOUND_PAN_TARGET
+	waitforvisualfinish
+	delay 12
+	createvisualtask AnimTask_BlendBattleAnimPal, 5, F_PAL_TARGET, 1, 12, 0, RGB(13, 13, 14)
+	waitforvisualfinish
 	end
 
 Move_GLARE:

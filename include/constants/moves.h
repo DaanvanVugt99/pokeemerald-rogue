@@ -935,7 +935,9 @@
 
 #define MOVE_MACH_WING 869
 
-#define MOVES_COUNT_GEN9 870
+#define MOVE_PETRIFY 870
+
+#define MOVES_COUNT_GEN9 871
 
 #define MOVES_COUNT         MOVES_COUNT_GEN9
 
