@@ -146,6 +146,40 @@ static const u16 *GetBattleTintLayers(u16 species)
         [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED,
         [7] = RGB_RED,
     };
+    static const u16 bunnelby[16] = {
+        [5] = RGB_RED, [6] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN,
+    };
+    static const u16 diggersby[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [10] = RGB_RED,
+        [5] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN, [14] = RGB_GREEN,
+    };
+    static const u16 flittle[16] = {
+        [4] = RGB_RED, [5] = RGB_RED, [7] = RGB_RED,
+        [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN,
+    };
+    static const u16 espathra[16] = {
+        [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
+        [1] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN,
+    };
+    static const u16 alakazamMega[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
+        [10] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 rattataAlolan[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [4] = RGB_RED,
+        [9] = RGB_GREEN, [10] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 raticateAlolan[16] = {
+        [1] = RGB_RED, [3] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
+        [8] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 kartana[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [12] = RGB_RED,
+        [13] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+        [11] = RGB_GREEN,
+    };
     static const u16 trapinch[16] = {
         [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
     };
@@ -470,6 +504,14 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_RESHIRAM: return reshiram;
     case SPECIES_UNOWN: return unown;
     case SPECIES_DITTO: return ditto;
+    case SPECIES_BUNNELBY: return bunnelby;
+    case SPECIES_DIGGERSBY: return diggersby;
+    case SPECIES_FLITTLE: return flittle;
+    case SPECIES_ESPATHRA: return espathra;
+    case SPECIES_ALAKAZAM_MEGA: return alakazamMega;
+    case SPECIES_RATTATA_ALOLAN: return rattataAlolan;
+    case SPECIES_RATICATE_ALOLAN: return raticateAlolan;
+    case SPECIES_KARTANA: return kartana;
     case SPECIES_TRAPINCH: return trapinch;
     case SPECIES_VIBRAVA: return vibrava;
     case SPECIES_FLYGON: return flygon;

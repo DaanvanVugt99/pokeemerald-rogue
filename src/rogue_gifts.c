@@ -2799,7 +2799,10 @@ static u8 ModifyShinyType(u8 type)
 // Normalize each material separately on both battle sprites and icons.
 static bool8 HasSharedTintRamps(u16 species)
 {
-    return species == SPECIES_TRAPINCH || species == SPECIES_VIBRAVA || species == SPECIES_FLYGON
+    return species == SPECIES_BUNNELBY || species == SPECIES_DIGGERSBY || species == SPECIES_FLITTLE
+        || species == SPECIES_ESPATHRA || species == SPECIES_ALAKAZAM_MEGA || species == SPECIES_KARTANA
+        || species == SPECIES_RATTATA_ALOLAN || species == SPECIES_RATICATE_ALOLAN
+        || species == SPECIES_TRAPINCH || species == SPECIES_VIBRAVA || species == SPECIES_FLYGON
         || species == SPECIES_MISMAGIUS || species == SPECIES_AEGISLASH_SHIELD || species == SPECIES_AEGISLASH_BLADE
         || species == SPECIES_CRUSTLE || species == SPECIES_METAGROSS || species == SPECIES_FLOATZEL
         || species == SPECIES_CASTFORM_NORMAL || species == SPECIES_GEODUDE_ALOLAN || species == SPECIES_RESHIRAM

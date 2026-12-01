@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Refined Unique battle and icon masks for the Bunnelby, Flittle and Alolan Rattata lines, Mega Alakazam and Kartana.
+
 - Updated Unique recolor masks for Trapinch, Vibrava, and Flygon across battle sprites and party icons.
 
 - Inspecting a Unique Pokémon in the party or battle Pokédex shows its appearance and typing. Press A on Stats to compare it with its ordinary Divergence species. Type badges and ability names mark additions to the displayed setup only.
