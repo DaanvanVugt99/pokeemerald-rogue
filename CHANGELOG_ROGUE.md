@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Aligned Unique body and bulb or flower masks across Bulbasaur, Ivysaur, Venusaur and its Mega and Gigantamax forms, including party icons.
+
 - Refined Unique battle and icon masks for the Bunnelby, Flittle and Alolan Rattata lines, Mega Alakazam and Kartana.
 
 - Updated Unique recolor masks for Trapinch, Vibrava, and Flygon across battle sprites and party icons.

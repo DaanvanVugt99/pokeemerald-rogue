@@ -180,6 +180,26 @@ static const u16 *GetBattleTintLayers(u16 species)
         [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
         [11] = RGB_GREEN,
     };
+    static const u16 bulbasaur[16] = {
+        [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [15] = RGB_RED,
+        [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN,
+    };
+    static const u16 ivysaur[16] = {
+        [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED,
+        [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
+    };
+    static const u16 venusaur[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
+        [5] = RGB_GREEN, [6] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 venusaurMega[16] = {
+        [8] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
+        [2] = RGB_GREEN, [3] = RGB_GREEN,
+    };
+    static const u16 venusaurGigantamax[16] = {
+        [3] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [11] = RGB_RED,
+        [4] = RGB_GREEN, [10] = RGB_GREEN, [12] = RGB_GREEN,
+    };
     static const u16 trapinch[16] = {
         [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
     };
@@ -512,6 +532,11 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_RATTATA_ALOLAN: return rattataAlolan;
     case SPECIES_RATICATE_ALOLAN: return raticateAlolan;
     case SPECIES_KARTANA: return kartana;
+    case SPECIES_BULBASAUR: return bulbasaur;
+    case SPECIES_IVYSAUR: return ivysaur;
+    case SPECIES_VENUSAUR: return venusaur;
+    case SPECIES_VENUSAUR_MEGA: return venusaurMega;
+    case SPECIES_VENUSAUR_GIGANTAMAX: return venusaurGigantamax;
     case SPECIES_TRAPINCH: return trapinch;
     case SPECIES_VIBRAVA: return vibrava;
     case SPECIES_FLYGON: return flygon;
