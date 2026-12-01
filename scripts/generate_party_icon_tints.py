@@ -142,6 +142,11 @@ def project(front_path, icon_path, battle_palette, icon_palette, layers):
 # Hand-mapped when the small icon shares too few colors for spatial projection.
 # Values are the primary and secondary icon palette slots, respectively.
 ICON_REGION_OVERRIDES = {
+    "SPECIES_ESPEON": ((11, 12), (1, 4, 10)),          # Coat / ear interiors and gem.
+    "SPECIES_CASTFORM_SANDY": ((14,), (1, 2)),         # Sand funnel / face.
+    "SPECIES_CLEFABLE": ((10, 11), (6, 14)),           # Body / wings and ear tips.
+    "SPECIES_LYCANROC_DUSK": ((6, 7), (1, 2, 3)),      # Orange fur / pale mane and tail.
+    "SPECIES_TAUROS_PALDEAN_COMBAT_BREED": ((1, 14), (2,)), # Body / horn highlights.
     "SPECIES_BEARTIC": ((1, 2, 3), (8, 9, 12)),       # Fur / icicle beard.
     "SPECIES_GLACEON": ((12,), (8, 9)),                # Coat / dark markings.
     "SPECIES_QUAGSIRE": ((3, 12, 13), (1, 9)),         # Skin / dorsal ridge.

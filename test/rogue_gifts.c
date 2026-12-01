@@ -183,9 +183,14 @@ TEST("Unique tint materials preserve Clefairy's dark ears and light coat")
     EXPECT(GET_B(battle[0][14]) < GET_B(battle[0][11]));
 }
 
-TEST("Unique tint materials keep the five revised party icons split on visible features")
+TEST("Unique tint materials keep revised party icons split on visible features")
 {
     static const struct { u16 species; u8 primary, secondary; } cases[] = {
+        { SPECIES_ESPEON, 12, 4 },
+        { SPECIES_CASTFORM_SANDY, 14, 2 },
+        { SPECIES_CLEFABLE, 11, 6 },
+        { SPECIES_LYCANROC_DUSK, 7, 2 },
+        { SPECIES_TAUROS_PALDEAN_COMBAT_BREED, 1, 2 },
         { SPECIES_BEARTIC, 3, 12 },
         { SPECIES_GLACEON, 12, 9 },
         { SPECIES_QUAGSIRE, 12, 9 },

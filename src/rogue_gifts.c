@@ -2796,10 +2796,17 @@ static u8 ModifyShinyType(u8 type)
 // Battle sprites share palette indices across frames and front/back views.
 #include "data/rogue_battle_tint_layers.h"
 
-// These species use one brightness ramp for the secondary material on both sprites and icons.
+// Normalize each material separately on both battle sprites and icons.
+static bool8 HasSharedTintRamps(u16 species)
+{
+    return species == SPECIES_ESPEON || species == SPECIES_CASTFORM_SANDY
+        || species == SPECIES_CLEFABLE || species == SPECIES_LYCANROC_DUSK
+        || species == SPECIES_TAUROS_PALDEAN_COMBAT_BREED;
+}
+
 static bool8 HasSharedSecondaryTintRamp(u16 species)
 {
-    return species == SPECIES_BEARTIC || species == SPECIES_GLACEON || species == SPECIES_QUAGSIRE
+    return HasSharedTintRamps(species) || species == SPECIES_BEARTIC || species == SPECIES_GLACEON || species == SPECIES_QUAGSIRE
         || species == SPECIES_ZAPDOS || species == SPECIES_CASTFORM_RAINY
         || species == SPECIES_LYCANROC_MIDNIGHT || species == SPECIES_PERSIAN
         || species == SPECIES_GOLEM || species == SPECIES_CLEFAIRY
@@ -2859,7 +2866,7 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
         // Treat these differently hued materials as one shaded tint ramp.
         u16 valuePalette[16];
         u16 valueLayer = RGB_BLACK;
-        if (colorsToApply[0] != RGB_ALPHA && (normalizePrimary || battleSpriteSpecies == SPECIES_QUAGSIRE || battleSpriteSpecies == SPECIES_BEARTIC
+        if (colorsToApply[0] != RGB_ALPHA && (normalizePrimary || HasSharedTintRamps(battleSpriteSpecies) || battleSpriteSpecies == SPECIES_QUAGSIRE || battleSpriteSpecies == SPECIES_BEARTIC
          || battleSpriteSpecies == SPECIES_CLEFAIRY || battleSpriteSpecies == SPECIES_ABSOL || battleSpriteSpecies == SPECIES_PYUKUMUKU
          || battleSpriteSpecies == SPECIES_FROSLASS || battleSpriteSpecies == SPECIES_FROSLASS_MEGA))
             valueLayer = RGB_RED;
@@ -2879,8 +2886,8 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
             inputPal = valuePalette;
         }
         Rogue_GenerateWhitePointsPerLayers(inputPal, layers, layerWhitePoints, gDefaultPaletteLayerMasks);
-        // Keep the original value contrast between Clefairy's dark ears and pale body.
-        if (battleSpriteSpecies == SPECIES_CLEFAIRY)
+        // Keep the original contrast between the pale body and darker accents.
+        if (battleSpriteSpecies == SPECIES_CLEFAIRY || battleSpriteSpecies == SPECIES_CLEFABLE)
             layerWhitePoints[0] = layerWhitePoints[1] = RGB_WHITE;
         Rogue_ModifyPaletteByLayersHueShift(inputPal, layers, layerWhitePoints, outputPal, gDefaultPaletteLayerMasks, colorsToApply);
         return TRUE;
