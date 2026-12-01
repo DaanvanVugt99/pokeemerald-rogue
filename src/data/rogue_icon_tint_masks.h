@@ -726,9 +726,9 @@ static const u32 sPartyIconTintMasks[NUM_SPECIES] = {
     [SPECIES_SIMIPOUR] = 0x00c00032,
     [SPECIES_MUNNA] = 0x40000f48,
     [SPECIES_MUSHARNA] = 0x83000c40,
-    [SPECIES_PIDOVE] = 0x00000420,
-    [SPECIES_TRANQUILL] = 0x00a00c40,
-    [SPECIES_UNFEZANT] = 0xc0122580,
+    [SPECIES_PIDOVE] = 0x40000006,
+    [SPECIES_TRANQUILL] = 0x40000006,
+    [SPECIES_UNFEZANT] = 0x00104006,
     [SPECIES_BLITZLE] = 0x03004002,
     [SPECIES_ZEBSTRIKA] = 0x03004002,
     [SPECIES_ROGGENROLA] = 0x0030c3c2,
@@ -1539,7 +1539,7 @@ static u32 GetPartyIconTintMask(u16 species, u8 gender)
         case SPECIES_WOBBUFFET: return 0x04401300;
         case SPECIES_HIPPOWDON: return 0xc0022000;
         case SPECIES_SNOVER: return 0x42208016;
-        case SPECIES_UNFEZANT: return 0xc0022600;
+        case SPECIES_UNFEZANT: return 0x02004006;
         case SPECIES_FRILLISH: return 0x0000618c;
         case SPECIES_JELLICENT: return 0x0000618e;
         case SPECIES_PYROAR: return 0x0700c0d8;

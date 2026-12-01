@@ -258,6 +258,18 @@ static const u16 *GetBattleTintLayers(u16 species)
         [9] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [15] = RGB_RED,
         [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
     };
+    static const u16 pidove[16] = {
+        [1] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED,
+        [2] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN,
+    };
+    static const u16 tranquill[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED, [13] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN,
+    };
+    static const u16 unfezant[16] = {
+        [4] = RGB_RED, [7] = RGB_RED, [12] = RGB_RED, [14] = RGB_RED,
+        [5] = RGB_GREEN, [9] = RGB_GREEN,
+    };
     static const u16 trapinch[16] = {
         [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
     };
@@ -516,6 +528,12 @@ static const u16 *GetBattleTintLayers(u16 species)
     if (species >= SPECIES_UNOWN_B && species <= SPECIES_UNOWN_QMARK)
         return unown;
 
+    if (species == SPECIES_PIDOVE)
+        return pidove;
+    if (species == SPECIES_TRANQUILL)
+        return tranquill;
+    if (species == SPECIES_UNFEZANT)
+        return unfezant;
     if (species == SPECIES_SNEASEL_HISUIAN)
         return sneaselHisuian;
     if (species == SPECIES_SNEASLER)

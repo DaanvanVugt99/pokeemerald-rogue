@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Updated Unique plumage and party-icon masks for Pidove, Tranquill, and both sexes of Unfezant.
+
 - Split Unique tints across the coats and accent colors of both Sneasel lines, including party icons.
 
 - Updated Unique recolors for Piloswine, Suicune, Ponyta, Charmeleon, Pom-Pom Oricorio, and selected relatives. Both Swinub rolls tint its full coat, and Charmander’s face highlight follows its body tint. Charizard and Mega Charizard Y carry the secondary belly and tail-flame tint through evolution.

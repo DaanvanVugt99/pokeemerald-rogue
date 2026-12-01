@@ -174,6 +174,10 @@ ICON_REGION_OVERRIDES = {
     "SPECIES_SNEASLER": ((4, 5), (1, 10, 13)),
     "SPECIES_SNEASEL": ((1, 12, 13), (6, 10, 11)),
     "SPECIES_WEAVILE": ((1, 8), (6, 10)),
+    "SPECIES_PIDOVE": ((1, 2), (14,)),
+    "SPECIES_TRANQUILL": ((1, 2), (14,)),
+    "SPECIES_UNFEZANT_FEMALE": ((1, 2, 14), (9,)),
+    "SPECIES_UNFEZANT": ((1, 2, 14), (4,)),
     "SPECIES_TRAPINCH": ((7, 10, 11), ()),
     "SPECIES_VIBRAVA": ((9, 11, 12), (4, 5, 6)),
     "SPECIES_FLYGON": ((4, 5, 6), (7, 8, 13)),
@@ -234,8 +238,10 @@ def generate(classify):
                     for _, slot in art.getcolors():
                         if slot and layers[slot]:
                             visible_layers[layers[slot]].add(slot)
-            if name in ICON_REGION_OVERRIDES:
-                primary, secondary = ICON_REGION_OVERRIDES[name]
+            override = ICON_REGION_OVERRIDES.get(name + "_FEMALE") if suffix else None
+            override = override or ICON_REGION_OVERRIDES.get(name)
+            if override:
+                primary, secondary = override
                 mask = sum(1 << slot for slot in primary) | sum(1 << (16 + slot) for slot in secondary)
             else:
                 mask = project(front, icon, palette, icon_palette, tuple(layers))
