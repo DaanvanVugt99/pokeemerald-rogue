@@ -2804,7 +2804,7 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
         // Treat these differently hued materials as one shaded tint ramp.
         u16 valuePalette[16];
         u16 valueLayer = RGB_BLACK;
-        if (type1 != TYPE_NONE && (normalizePrimary || battleSpriteSpecies == SPECIES_ABSOL
+        if (type1 != TYPE_NONE && (normalizePrimary || battleSpriteSpecies == SPECIES_ABSOL || battleSpriteSpecies == SPECIES_PYUKUMUKU
          || battleSpriteSpecies == SPECIES_FROSLASS || battleSpriteSpecies == SPECIES_FROSLASS_MEGA))
             valueLayer = RGB_RED;
         else if (type2 != TYPE_NONE && (battleSpriteSpecies == SPECIES_SNORUNT
@@ -2841,7 +2841,7 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
 {
     u32 mask = GetPartyIconTintMask(species, gender);
     u16 layers[16];
-    bool8 normalizePrimary = species == SPECIES_DREEPY || species == SPECIES_DRAGAPULT;
+    bool8 normalizePrimary = species == SPECIES_DREEPY || species == SPECIES_DRAGAPULT || species == SPECIES_PYUKUMUKU;
     // Dragapult's darkest icon shade also outlines the entire silhouette.
     if (species == SPECIES_DRAGAPULT)
         mask &= ~(1u << 15);

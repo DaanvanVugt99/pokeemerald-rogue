@@ -109,6 +109,10 @@ static const u16 *GetBattleTintLayers(u16 species)
         [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED,
         [1] = RGB_GREEN, [2] = RGB_GREEN, [4] = RGB_GREEN, [9] = RGB_GREEN,
     };
+    static const u16 pyukumuku[16] = {
+        [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [4] = RGB_GREEN,
+    };
     switch (species)
     {
     case SPECIES_DREEPY: return dreepy;
@@ -118,6 +122,7 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_ARCANINE: return arcanine;
     case SPECIES_GROWLITHE_HISUIAN: return growlitheHisuian;
     case SPECIES_ARCANINE_HISUIAN: return arcanineHisuian;
+    case SPECIES_PYUKUMUKU: return pyukumuku;
     case SPECIES_TORCHIC: return torchic;
     case SPECIES_COMBUSKEN: return combusken;
     case SPECIES_BLAZIKEN: return blaziken;
