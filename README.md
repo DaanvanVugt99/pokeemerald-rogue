@@ -45,4 +45,8 @@ Then run a focused check or the full split suites:
 Run a focused check during development. Use the full split suites for CI and
 release validation.
 
+After editing Pokémon icon art, front sprites, palettes, or Unique battle masks,
+regenerate the party icon masks with `python3 scripts/generate_party_icon_tints.py`
+(Pillow and a host C compiler required). Add `--check` to verify the generated table.
+
 [Release notes](CHANGELOG_ROGUE.md) · [Third-party notices](NOTICE.md)

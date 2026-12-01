@@ -1,0 +1,195 @@
+"""Generate Unique icon masks from the actual species artwork. Requires Pillow and a host C compiler."""
+import argparse
+import ctypes
+import math
+import re
+import subprocess
+import tempfile
+from collections import Counter, defaultdict
+from functools import lru_cache
+from pathlib import Path
+
+from PIL import Image, ImageOps
+
+from generate_species_change_report import (
+    evaluate_expression, find_matching_brace, preprocess_species_table, species_key_by_id,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = ROOT / "src/data/rogue_icon_tint_masks.h"
+PALETTE = ctypes.c_uint16 * 16
+
+
+def battle_classifier(directory):
+    # Compile the same hue classifier and custom masks that the ROM uses.
+    (directory / "global.h").write_text("""
+#include <stdint.h>
+typedef uint8_t u8, bool8;
+typedef uint16_t u16;
+typedef uint32_t u32;
+typedef int32_t s32;
+typedef int64_t s64;
+#define TRUE 1
+#define FALSE 0
+#define min(a,b) ((a)<(b)?(a):(b))
+#define max(a,b) ((a)>(b)?(a):(b))
+""")
+    wrapper = directory / "classifier.c"
+    wrapper.write_text("""
+#include <stddef.h>
+#include "global.h"
+#include "constants/species.h"
+#include "constants/rgb.h"
+#include "data/rogue_battle_tint_layers.h"
+#include "rogue_colour_utils.h"
+void classify(u16 species, const u16 *palette, u16 *output)
+{
+    const u16 *custom = GetBattleTintLayers(species);
+    if (custom == NULL)
+        Rogue_GenerateLayerPaletteByHue(palette, palette, output);
+    else
+        for (int i = 0; i < 16; ++i)
+            output[i] = custom[i];
+}
+""")
+    library = directory / "classifier.so"
+    subprocess.run(["cc", "-shared", "-fPIC", "-I", directory, "-Iinclude", "-Isrc",
+                    wrapper, "src/rogue_colour_utils.c", "-o", library], cwd=ROOT, check=True)
+    return ctypes.CDLL(str(library)).classify
+
+
+@lru_cache(None)
+def read_palette(path):
+    if path.exists():
+        colors = [tuple(map(int, line.split())) for line in path.read_text().splitlines()[3:19]]
+    else:
+        with Image.open(path.with_suffix(".png")) as im:
+            values = im.getpalette()
+        colors = list(zip(values[0::3], values[1::3], values[2::3]))[:16]
+    return tuple((r >> 3) | ((g >> 3) << 5) | ((b >> 3) << 10) for r, g, b in colors)
+
+
+@lru_cache(None)
+def lab(color):
+    channels = [((color >> shift) & 31) * 255 // 31 / 255 for shift in (0, 5, 10)]
+    r, g, b = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in channels]
+    def curve(v):
+        return v ** (1 / 3) if v > .008856 else 7.787 * v + 16 / 116
+    x = curve((.412456*r + .357576*g + .180438*b) / .95047)
+    y = curve(.212673*r + .715152*g + .072175*b)
+    z = curve((.019334*r + .119192*g + .950304*b) / 1.08883)
+    return 116*y - 16, 500*(x-y), 200*(y-z)
+
+
+def positions(frame):
+    groups = defaultdict(list)
+    left, top, right, bottom = frame.getbbox()
+    for y in range(top, bottom):
+        for x in range(left, right):
+            slot = frame.getpixel((x, y))
+            if slot:
+                groups[slot].append(((x-left+.5)/(right-left), (y-top+.5)/(bottom-top)))
+    return groups
+
+
+@lru_cache(None)
+def gaussian(offset):
+    return math.exp(-offset**2 / (2 * .16**2))
+
+
+@lru_cache(None)
+def project(front_path, icon_path, battle_palette, icon_palette, layers):
+    with Image.open(front_path) as front:
+        battle = positions(ImageOps.mirror(front.crop((0, 0, 64, 64))))
+    with Image.open(icon_path) as icon:
+        frames = [positions(icon.crop((0, y, 32, y+32))) for y in range(0, icon.height, 32)]
+    pixels = dict(frames[0])
+    for frame in frames[1:]:
+        for slot, coords in frame.items():
+            pixels.setdefault(slot, coords)  # Include animation-only shades.
+
+    # Factor the two-dimensional Gaussian by row so icons sharing an x coordinate
+    # reuse the horizontal sums for each battle shade.
+    rows = defaultdict(lambda: defaultdict(list))
+    for slot, coords in battle.items():
+        for x, y in coords:
+            rows[slot][y].append(x)
+
+    @lru_cache(None)
+    def row_weights(slot, x):
+        return [(y, sum(gaussian(x-u) for u in xs)) for y, xs in rows[slot].items()]
+
+    mask = 0
+    for slot, coords in pixels.items():
+        distances = {j: math.dist(lab(icon_palette[slot]), lab(battle_palette[j])) for j in battle}
+        closest = min(distances.values())
+        weights = {j: math.exp(-(dist**2-closest**2)/(2*13**2))
+                   for j, dist in distances.items() if dist <= closest+35}
+        votes = Counter()
+        for x, y in coords:
+            scores = Counter()
+            for j, weight in weights.items():
+                scores[layers[j]] += weight * sum(w * gaussian(y-v) for v, w in row_weights(j, x))
+            total = sum(scores.values())
+            for layer, score in scores.items():
+                votes[layer] += score / total
+        layer = votes.most_common(1)[0][0]
+        if layer:
+            mask |= 1 << (slot + (16 if layer == 992 else 0))
+    return mask
+
+
+def generate(classify):
+    graphics = (ROOT / "src/data/graphics/pokemon.h").read_text()
+    paths = dict(re.findall(r'(gMon\w+)\[\]\s*=\s*INCBIN_U(?:8|32)\(\s*"([^"]+)"', graphics))
+    names = species_key_by_id(ROOT)
+    table = preprocess_species_table(ROOT).split("gSpeciesInfo[] =", 1)[1]
+    table = table[:find_matching_brace(table, table.index("{"))]
+    entries = re.split(r'\[\s*([\d\s+()\-]+)\s*\]\s*=\s*\{', table)
+    normal, female = {}, {}
+    for expression, entry in zip(entries[1::2], entries[2::2]):
+        species = evaluate_expression(expression)
+        fields = dict(re.findall(r'\.(\w+)\s*=\s*(\w+)', entry))
+        if fields.get("iconSprite") in (None, "gMonIcon_Egg", "gMonIcon_QuestionMark"):
+            continue
+        name = names.get(species, str(species))
+        for suffix in ("", "Female"):
+            if suffix and not any(k+suffix in fields for k in ("frontPic", "palette", "iconSprite")):
+                continue
+            def path(field, ending, source):
+                symbol = fields.get(field+suffix, fields[field])
+                return ROOT / (paths[symbol].removesuffix(ending).removesuffix(".4bpp") + source)
+            front = path("frontPic", ".4bpp.lz", ".png")
+            icon = path("iconSprite", ".iconlz", ".png")
+            palette = read_palette(path("palette", ".gbapal.lz", ".pal"))
+            index = fields["iconPalIndex"+suffix] if "iconSprite"+suffix in fields else fields["iconPalIndex"]
+            icon_palette = read_palette(ROOT / f"graphics/pokemon/icon_palettes/pal{index}.pal")
+            layers = PALETTE()
+            classify(species, PALETTE(*palette), layers)
+            mask = project(front, icon, palette, icon_palette, tuple(layers))
+            if not suffix:
+                normal[name] = mask
+            elif mask != normal[name]:
+                female[name] = mask
+    lines = ["// Generated by scripts/generate_party_icon_tints.py",
+             "static const u32 sPartyIconTintMasks[NUM_SPECIES] = {"]
+    lines += [f"    [{n}] = 0x{v:08x}," for n, v in normal.items()]
+    lines += ["};", "", "static u32 GetPartyIconTintMask(u16 species, u8 gender)", "{",
+              "    if (gender == MON_FEMALE)", "    {", "        switch (species)", "        {"]
+    lines += [f"        case {n}: return 0x{v:08x};" for n, v in female.items()]
+    lines += ["        }", "    }", "    return sPartyIconTintMasks[species];", "}"]
+    print(f"{len(normal)} species/forms, {len(female)} distinct female masks")
+    return "\n".join(lines)+"\n"
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory() as temp:
+        result = generate(battle_classifier(Path(temp)))
+    if args.check:
+        if result != OUTPUT.read_text():
+            raise SystemExit("Generated party icon masks are stale")
+    else:
+        OUTPUT.write_text(result)

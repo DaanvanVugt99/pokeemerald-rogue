@@ -2767,92 +2767,9 @@ static u8 ModifyShinyType(u8 type)
 }
 
 // Battle sprites share palette indices across frames and front/back views.
-static const u16 *GetBattleTintLayers(u16 species)
-{
-    static const u16 absol[16] = {
-        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
-        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
-    };
-    static const u16 starly[16] = {
-        [3] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED,
-        [1] = RGB_GREEN, [13] = RGB_GREEN,
-    };
-    static const u16 staravia[16] = {
-        [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
-        [1] = RGB_GREEN, [2] = RGB_GREEN, [4] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
-    };
-    static const u16 staraptor[16] = {
-        [5] = RGB_RED, [6] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
-        [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
-        [1] = RGB_GREEN, [2] = RGB_GREEN, [4] = RGB_GREEN, [7] = RGB_GREEN,
-    };
-    static const u16 sealeo[16] = {
-        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED,
-        [8] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN,
-    };
-    static const u16 walrein[16] = {
-        [4] = RGB_RED, [7] = RGB_RED, [10] = RGB_RED,
-        [3] = RGB_GREEN, [6] = RGB_GREEN,
-    };
-    static const u16 litleo[16] = {
-        [2] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED,
-        [1] = RGB_GREEN, [3] = RGB_GREEN, [6] = RGB_GREEN,
-    };
-    static const u16 pyroar[16] = {
-        [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [15] = RGB_RED,
-        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN,
-    };
-    static const u16 sandygast[16] = {
-        [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
-        [5] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN, [12] = RGB_GREEN,
-    };
-    static const u16 palossand[16] = {
-        [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
-        [1] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
-        [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
-    };
-    static const u16 snorunt[16] = {
-        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
-        [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
-    };
-    static const u16 glalie[16] = {
-        [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
-        [10] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN,
-    };
-    static const u16 glalieMega[16] = {
-        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
-        [2] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
-    };
-    static const u16 froslass[16] = {
-        [4] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
-        [1] = RGB_GREEN, [2] = RGB_GREEN, [5] = RGB_GREEN,
-    };
-    static const u16 froslassMega[16] = {
-        [11] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
-        [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
-    };
-    switch (species)
-    {
-    case SPECIES_SNORUNT: return snorunt;
-    case SPECIES_GLALIE: return glalie;
-    case SPECIES_GLALIE_MEGA: return glalieMega;
-    case SPECIES_FROSLASS: return froslass;
-    case SPECIES_FROSLASS_MEGA: return froslassMega;
-    case SPECIES_SEALEO: return sealeo;
-    case SPECIES_WALREIN: return walrein;
-    case SPECIES_SANDYGAST: return sandygast;
-    case SPECIES_PALOSSAND: return palossand;
-    case SPECIES_LITLEO: return litleo;
-    case SPECIES_PYROAR: return pyroar;
-    case SPECIES_ABSOL: return absol;
-    case SPECIES_STARLY: return starly;
-    case SPECIES_STARAVIA: return staravia;
-    case SPECIES_STARAPTOR: return staraptor;
-    default: return NULL;
-    }
-}
+#include "data/rogue_battle_tint_layers.h"
 
-bool8 RogueGift_TryApplyPaletteModify(u32 id, bool8 isShiny, u16 const* inputPal, u16 battleSpriteSpecies, u16* outputPal)
+static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 battleSpriteSpecies, const u16 *layers, u16* outputPal)
 {
     u8 type1 = RogueGift_GetCustomMonType(id, 0);
     u8 type2 = RogueGift_GetCustomMonType(id, 1);
@@ -2879,7 +2796,6 @@ bool8 RogueGift_TryApplyPaletteModify(u32 id, bool8 isShiny, u16 const* inputPal
         if(type2 != TYPE_NONE)
             colorsToApply[1] = sTypeTintColors[type2];
 
-        const u16 *layers = GetBattleTintLayers(battleSpriteSpecies);
         if (layers == NULL)
         {
             Rogue_GenerateLayerPaletteByHue(inputPal, inputPal, layerPal);
@@ -2910,4 +2826,27 @@ bool8 RogueGift_TryApplyPaletteModify(u32 id, bool8 isShiny, u16 const* inputPal
     }
 
     return FALSE;
+}
+
+bool8 RogueGift_TryApplyPaletteModify(u32 id, bool8 isShiny, u16 const* inputPal, u16 battleSpriteSpecies, u16* outputPal)
+{
+    return ApplyPaletteTint(id, isShiny, inputPal, battleSpriteSpecies, GetBattleTintLayers(battleSpriteSpecies), outputPal);
+}
+
+#include "data/rogue_icon_tint_masks.h"
+
+bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 species, u8 gender, u16 *output)
+{
+    u32 mask = GetPartyIconTintMask(species, gender);
+    u16 layers[16];
+    for (u8 i = 0; i < ARRAY_COUNT(layers); ++i)
+    {
+        if (mask & (1u << i))
+            layers[i] = RGB_RED;
+        else if (mask & (1u << (16 + i)))
+            layers[i] = RGB_GREEN;
+        else
+            layers[i] = RGB_BLACK;
+    }
+    return ApplyPaletteTint(id, shiny, palette, SPECIES_NONE, layers, output);
 }

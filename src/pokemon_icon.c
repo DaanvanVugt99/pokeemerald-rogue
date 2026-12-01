@@ -1886,7 +1886,7 @@ const u16 *GetColoredMonIconPalette(u16 species, u32 personality, u8 gender, boo
     if (species != SPECIES_EGG)
     {
         uniqueId = RogueGift_GetCustomMonIdBySpecies(species, otId);
-        if (uniqueId != 0 && RogueGift_TryApplyPaletteModify(uniqueId, shiny, palette, SPECIES_NONE, tintedPalette))
+        if (uniqueId != 0 && RogueGift_TryTintPartyIcon(uniqueId, shiny, palette, iconSpecies, gender, tintedPalette))
             return tintedPalette;
     }
 

@@ -9,6 +9,7 @@
 #include "event_data.h"
 #include "overworld.h"
 #include "party_menu.h"
+#include "pokemon_icon.h"
 #include "pokemon.h"
 #include "random.h"
 #include "rogue.h"
@@ -86,6 +87,27 @@ static RogueGiftId DynamicTypeCustomMonId(u32 type, u32 typeSlot, u32 typeMoveCh
     u32 rarity = ability ? UNIQUE_RARITY_EPIC : move1 ? UNIQUE_RARITY_RARE : UNIQUE_RARITY_COMMON;
     return TestGift(type | (typeSlot << 5) | (typeMoveChoice << 6) | (ability << 17)
         | (rarity << 26) | (TEST_FORMAT_MON_TYPE << 28), move1, move2);
+}
+
+TEST("Unique party icons match the battle split on the Ralts line")
+{
+    static const u16 species[] = {SPECIES_RALTS, SPECIES_KIRLIA, SPECIES_GARDEVOIR};
+    for (u8 i = 0; i < ARRAY_COUNT(species); ++i)
+    {
+        u16 tinted[16];
+        const u16 *base = GetColoredMonIconPalette(species[i], 0, MON_FEMALE, FALSE, 0, tinted);
+        EXPECT(base != tinted);
+        for (u8 secondary = 0; secondary < 2; ++secondary)
+        {
+            u32 id = DynamicTypeCustomMonId(TYPE_DARK, secondary, 0, MOVE_NONE, MOVE_NONE, ABILITY_NONE);
+            EXPECT(GetColoredMonIconPalette(species[i], 0, MON_FEMALE, FALSE, id, tinted) == tinted);
+            // Green hair is primary on Kirlia and secondary on its relatives.
+            EXPECT_EQ(tinted[5] != base[5], (species[i] == SPECIES_KIRLIA) != secondary);
+            // Kirlia's skirt stays white. The dress on either side belongs to primary.
+            EXPECT_EQ(tinted[3] != base[3], species[i] != SPECIES_KIRLIA && !secondary);
+            EXPECT_EQ(tinted[0], base[0]);
+        }
+    }
 }
 
 TEST("Absol Psychic tint separates the white fur and dark markings")

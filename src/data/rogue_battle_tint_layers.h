@@ -1,0 +1,84 @@
+static const u16 *GetBattleTintLayers(u16 species)
+{
+    static const u16 absol[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
+    };
+    static const u16 starly[16] = {
+        [3] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED,
+        [1] = RGB_GREEN, [13] = RGB_GREEN,
+    };
+    static const u16 staravia[16] = {
+        [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [4] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
+    };
+    static const u16 staraptor[16] = {
+        [5] = RGB_RED, [6] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
+        [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [4] = RGB_GREEN, [7] = RGB_GREEN,
+    };
+    static const u16 sealeo[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED,
+        [8] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN,
+    };
+    static const u16 walrein[16] = {
+        [4] = RGB_RED, [7] = RGB_RED, [10] = RGB_RED,
+        [3] = RGB_GREEN, [6] = RGB_GREEN,
+    };
+    static const u16 litleo[16] = {
+        [2] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED,
+        [1] = RGB_GREEN, [3] = RGB_GREEN, [6] = RGB_GREEN,
+    };
+    static const u16 pyroar[16] = {
+        [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [15] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN,
+    };
+    static const u16 sandygast[16] = {
+        [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
+        [5] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 palossand[16] = {
+        [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
+        [1] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
+        [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
+    };
+    static const u16 snorunt[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 glalie[16] = {
+        [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
+        [10] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 glalieMega[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
+        [2] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 froslass[16] = {
+        [4] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [5] = RGB_GREEN,
+    };
+    static const u16 froslassMega[16] = {
+        [11] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    switch (species)
+    {
+    case SPECIES_SNORUNT: return snorunt;
+    case SPECIES_GLALIE: return glalie;
+    case SPECIES_GLALIE_MEGA: return glalieMega;
+    case SPECIES_FROSLASS: return froslass;
+    case SPECIES_FROSLASS_MEGA: return froslassMega;
+    case SPECIES_SEALEO: return sealeo;
+    case SPECIES_WALREIN: return walrein;
+    case SPECIES_SANDYGAST: return sandygast;
+    case SPECIES_PALOSSAND: return palossand;
+    case SPECIES_LITLEO: return litleo;
+    case SPECIES_PYROAR: return pyroar;
+    case SPECIES_ABSOL: return absol;
+    case SPECIES_STARLY: return starly;
+    case SPECIES_STARAVIA: return staravia;
+    case SPECIES_STARAPTOR: return staraptor;
+    default: return NULL;
+    }
+}
