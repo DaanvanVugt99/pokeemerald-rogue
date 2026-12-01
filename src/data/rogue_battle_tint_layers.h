@@ -113,6 +113,14 @@ static const u16 *GetBattleTintLayers(u16 species)
         [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
         [1] = RGB_GREEN, [2] = RGB_GREEN, [4] = RGB_GREEN,
     };
+    static const u16 swirlix[16] = {
+        [3] = RGB_RED, [4] = RGB_RED, [6] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [5] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 slurpuff[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
+        [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN,
+    };
     switch (species)
     {
     case SPECIES_DREEPY: return dreepy;
@@ -123,6 +131,8 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_GROWLITHE_HISUIAN: return growlitheHisuian;
     case SPECIES_ARCANINE_HISUIAN: return arcanineHisuian;
     case SPECIES_PYUKUMUKU: return pyukumuku;
+    case SPECIES_SWIRLIX: return swirlix;
+    case SPECIES_SLURPUFF: return slurpuff;
     case SPECIES_TORCHIC: return torchic;
     case SPECIES_COMBUSKEN: return combusken;
     case SPECIES_BLAZIKEN: return blaziken;
