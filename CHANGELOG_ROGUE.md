@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Inspecting a Unique Pokémon in the party or battle Pokédex shows its appearance and typing. Press A on Stats to compare it with its ordinary Divergence species. Type badges and ability names mark additions to the displayed setup only.
+
 - Improved secondary Unique tint coverage on Mismagius, both Aegislash formes, Crustle, Metagross, and Floatzel.
 
 - Updated Unique tints for normal Castform, Alolan Geodude, Reshiram, and every Unown glyph. Ditto uses two whole-body shades.

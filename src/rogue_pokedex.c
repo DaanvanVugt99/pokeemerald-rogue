@@ -242,6 +242,8 @@ static const u8 sText_SkillNone[] = _("NONE");
 #endif
 
 static const u8 sText_RideStar[] = _("{STAR_ICON}");
+static const u8 sText_CompareSpecies[] = _("{A_BUTTON} Species");
+static const u8 sText_CompareUnique[] = _("{A_BUTTON} Unique");
 static const u8 sText_Inspect[] = _("{A_BUTTON} Inspect");
 static const u8 sText_InspectBack[] = _("{A_BUTTON} Back");
 static const u8 sText_NoBaseline[] = _("No baseline");
@@ -363,6 +365,7 @@ struct PokedexMenu
     u16 viewBaseSpecies;
     u16 listScrollAmount;
     bool8 isInspectModeActive;
+    bool8 refreshPortrait;
     u8 partySlot;
 };
 
@@ -452,6 +455,7 @@ static const u32 sPageFormsTilemap[] = INCBIN_U32("graphics/rogue_pokedex/page_f
 // above share the same tilemap
 static const u32 sPageTiles[] = INCBIN_U32("graphics/rogue_pokedex/page_tiles.4bpp.lz");
 
+#define MON_ENTRY_ICON_PAL_TAG 0xF610
 #define SAFARI_MARKER_TILE_BASE 0x60
 #define SAFARI_MARKER_PAL_NUM 2
 #define SAFARI_OUT_OF_DEX_ICON_PAL_TAG_BASE 0xF600
@@ -512,14 +516,21 @@ static u32 GetOtIdAtSlot(u8 slot)
     }
 }
 
-static RogueGiftId GetViewedGiftId(void)
+static struct Pokemon *GetViewedMon(void)
 {
-    if (!sPokedexMenu->viewOtId)
-        return CUSTOM_MON_NONE;
+    if (sPokedexViewReq.view != DEX_VIEW_SPECIFIC_MON || !sPokedexMenu->viewOtId
+        || GetSpeciesAtSlot(sPokedexMenu->partySlot) != sPokedexMenu->viewBaseSpecies)
+        return NULL;
     u8 slot = sPokedexMenu->partySlot;
     struct Pokemon *mon = sPokedexViewReq.inBattleScreen
         ? &GetBattlerParty(slot)[gBattlerPartyIndexes[slot]] : &gPlayerParty[slot];
-    return RogueGift_GetCustomMonId(mon);
+    return mon;
+}
+
+static RogueGiftId GetViewedGiftId(void)
+{
+    struct Pokemon *mon = GetViewedMon();
+    return mon ? RogueGift_GetCustomMonId(mon) : CUSTOM_MON_NONE;
 }
 
 static u32 GetHpAtSlot(u8 slot)
@@ -878,7 +889,8 @@ static void InitPageResources(u8 fromPage, u8 toPage)
 static void DestroyPageResources(u8 fromPage, u8 toPage)
 {    
     bool8 keepPortrait = IsMonEntryPage(fromPage) && IsMonEntryPage(toPage)
-        && sPokedexMenu->lastCrySpecies == sPokedexMenu->viewBaseSpecies;
+        && sPokedexMenu->lastCrySpecies == sPokedexMenu->viewBaseSpecies
+        && !sPokedexMenu->refreshPortrait;
 
     switch (fromPage)
     {
@@ -945,6 +957,7 @@ static void Task_SetupPage(u8 taskId)
     if (gTasks[taskId].tDoFade)
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP);
     DestroyPageResources(sPokedexMenu->currentPage, sPokedexMenu->desiredPage);
+    sPokedexMenu->refreshPortrait = FALSE;
     InitPageResources(sPokedexMenu->currentPage, sPokedexMenu->desiredPage);
     
     sPokedexMenu->currentPage = sPokedexMenu->desiredPage;
@@ -1537,6 +1550,31 @@ u16 RoguePokedex_GetAbilitySlot(u16 species, u8 slot, u32 otId)
     return gRogueSpeciesInfo[species].abilities[slot];
 }
 
+// Type badges start at screen x=138. Leave room before each badge for its marker.
+#define STATS_TYPE_X(slot) (138 + 36 * (slot))
+
+static void GetStatsPageTypes(u16 species, bool8 unique, const struct RogueSpeciesBaseline *baseline,
+                              u8 types[2], u8 reference[2])
+{
+    for (u8 i = 0; i < 2; ++i)
+    {
+        u8 regular = RoguePokedex_GetSpeciesType(species, i);
+        reference[i] = !unique && baseline ? baseline->types[i] : regular;
+        if (sPokedexMenu->isInspectModeActive)
+            types[i] = reference[i];
+        else
+            types[i] = unique ? GetTypeBySpecies(species, i, sPokedexMenu->viewOtId) : regular;
+    }
+}
+
+static bool8 ContainsAbility(const u16 *abilities, u8 count, u16 ability)
+{
+    for (u8 i = 0; i < count; ++i)
+        if (abilities[i] == ability)
+            return TRUE;
+    return FALSE;
+}
+
 static void DisplayMonStatsText(void)
 {
     static const u8 *const labels[NUM_STATS] =
@@ -1553,43 +1591,56 @@ static void DisplayMonStatsText(void)
     u8 best, worst;
     u16 bst = 0, originalBst = 0;
     u16 species = sPokedexMenu->viewBaseSpecies;
-    const struct RogueSpeciesBaseline *baseline = Rogue_GetSpeciesBaseline(species);
+    RogueGiftId gift = GetViewedGiftId();
+    const struct RogueSpeciesBaseline *baseline = gift ? NULL : Rogue_GetSpeciesBaseline(species);
     const u8 headerColor[3] = { TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY };
     const u8 statColor[3] = { TEXT_COLOR_TRANSPARENT, TEXT_COLOR_BLUE, TEXT_COLOR_LIGHT_GRAY };
-    bool8 typesChanged = baseline != NULL
-        && (RoguePokedex_GetSpeciesType(species, 0) != baseline->types[0]
-         || RoguePokedex_GetSpeciesType(species, 1) != baseline->types[1]);
-    u16 prevAbility = ABILITY_NONE;
+    u8 types[2], referenceTypes[2];
+    u16 abilities[NUM_ABILITY_SLOTS], referenceAbilities[NUM_ABILITY_SLOTS];
+    bool8 markAdditions = !sPokedexMenu->isInspectModeActive && (gift || baseline);
+    bool8 customAbilities = gift && RogueGift_GetCustomMonAbilityCount(gift);
 
     AddTitleText(sTitle_Stats);
     FillWindowPixelBuffer(WIN_MON_PAGE_CONTENT, PIXEL_FILL(0));
-    StringCopy(gStringVar4, sPokedexMenu->isInspectModeActive && baseline != NULL ? sText_OriginalTypes : sText_Types);
-    if (typesChanged)
-        StringAppend(gStringVar4, sText_Changed);
-    AddTextPrinterParameterized4(WIN_MON_PAGE_CONTENT, FONT_SMALL_NARROW, 4, 1,
-        0, 0, headerColor, TEXT_SKIP_DRAW, gStringVar4);
+    GetStatsPageTypes(species, gift != CUSTOM_MON_NONE, baseline, types, referenceTypes);
+    for (i = 0; i < ARRAY_COUNT(types); ++i)
+        if (markAdditions && (!i || types[i] != types[0])
+            && types[i] != referenceTypes[0] && types[i] != referenceTypes[1])
+            AddTextPrinterParameterized4(WIN_MON_PAGE_CONTENT, FONT_SMALL_NARROW,
+                STATS_TYPE_X(i) - 5 - 8 * sMonEntryWinTemplates[WIN_MON_PAGE_CONTENT].tilemapLeft,
+                1, 0, 0, headerColor, TEXT_SKIP_DRAW, sText_Changed);
+    AddTextPrinterParameterized4(WIN_MON_PAGE_CONTENT, FONT_SMALL_NARROW, 4, 1, 0, 0, headerColor,
+        TEXT_SKIP_DRAW, sPokedexMenu->isInspectModeActive && baseline ? sText_OriginalTypes : sText_Types);
     AddTextPrinterParameterized4(WIN_MON_PAGE_CONTENT, FONT_SMALL_NARROW, 4, 17,
         0, 0, headerColor, TEXT_SKIP_DRAW,
         sPokedexMenu->isInspectModeActive && baseline != NULL ? sText_OriginalAbilities : sText_Abilities);
     for (i = 0; i < NUM_ABILITY_SLOTS; ++i)
     {
-        u16 current = RoguePokedex_GetAbilitySlot(species, i, sPokedexMenu->viewOtId);
-        u16 ability = sPokedexMenu->isInspectModeActive && baseline != NULL ? baseline->abilities[i] : current;
-        bool8 changed = baseline != NULL && current != baseline->abilities[i];
-        StringCopy(gStringVar4, changed ? sText_Changed : gText_EmptyString2);
-        if (ability != ABILITY_NONE && ability != prevAbility)
-            StringAppend(gStringVar4, gAbilityNames[ability]);
+        u16 regular = RoguePokedex_GetAbilitySlot(species, i, 0);
+        referenceAbilities[i] = baseline ? baseline->abilities[i] : regular;
+        abilities[i] = sPokedexMenu->isInspectModeActive ? referenceAbilities[i]
+            : customAbilities ? RogueGift_GetCustomMonAbility(gift, i) : regular;
+    }
+    for (i = 0; i < NUM_ABILITY_SLOTS; ++i)
+    {
+        u16 ability = abilities[i];
+        if (ability == ABILITY_NONE || ContainsAbility(abilities, i, ability))
+            StringCopy(gStringVar4, gText_Dash);
         else
-            StringAppend(gStringVar4, gText_Dash);
+        {
+            bool8 added = markAdditions && !ContainsAbility(referenceAbilities, NUM_ABILITY_SLOTS, ability);
+            StringCopy(gStringVar4, added ? sText_Changed : gText_EmptyString2);
+            StringAppend(gStringVar4, gAbilityNames[ability]);
+        }
         // Long Ability names must not intrude into the stat column.
         AddTextPrinterParameterized4(WIN_MON_PAGE_CONTENT,
             GetStringWidth(FONT_SMALL_NARROW, gStringVar4, 0) <= 66 ? FONT_SMALL_NARROW : FONT_NARROWER,
             4, 33 + 16 * i,
             0, 0, statColor, TEXT_SKIP_DRAW, gStringVar4);
-        prevAbility = ability;
     }
     AddTextPrinterParameterized4(WIN_MON_PAGE_CONTENT, FONT_SMALL_NARROW, 4, 113, 0, 0,
-        headerColor, TEXT_SKIP_DRAW, baseline == NULL ? sText_NoBaseline
+        headerColor, TEXT_SKIP_DRAW, gift ? (sPokedexMenu->isInspectModeActive ? sText_CompareUnique : sText_CompareSpecies)
+            : baseline == NULL ? sText_NoBaseline
             : (sPokedexMenu->isInspectModeActive ? sText_InspectBack : sText_Inspect));
     GatherSpeciesStatsArray(species, stats);
     best = stats[RoguePokedex_GetSpeciesBestStat(species)];
@@ -1613,7 +1664,7 @@ static void DisplayMonStatsText(void)
 
 static u16 GetMonEntryUniqueAbility(void)
 {
-    return GetUniqueAbilityBySpeciesAndOtId(sPokedexMenu->viewBaseSpecies, sPokedexMenu->viewOtId);
+    return GetUniqueAbilityBySpeciesAndOtId(sPokedexMenu->viewBaseSpecies, GetViewedMon() ? sPokedexMenu->viewOtId : 0);
 }
 
 static void BufferWrappedPokedexAbilityDescription(u8 *dst, const u8 *src, u32 maxWidth)
@@ -1774,7 +1825,7 @@ static u16 GetMaxMoveScrollOffset()
         ++count;
     }
 
-    if (RoguePokedex_GetAddedAbilityTutorMove(species, sPokedexMenu->viewOtId) != MOVE_NONE)
+    if (RoguePokedex_GetAddedAbilityTutorMove(species, GetViewedMon() ? sPokedexMenu->viewOtId : 0) != MOVE_NONE)
         ++count;
 
     return count - min(count, MAX_LIST_DISPLAY_COUNT);
@@ -1852,7 +1903,7 @@ static void DisplayMonMovesText()
     }
 
     // Tutor moves granted by the Pokémon's unique Ability
-    u16 abilityTutorMove = RoguePokedex_GetAddedAbilityTutorMove(species, sPokedexMenu->viewOtId);
+    u16 abilityTutorMove = RoguePokedex_GetAddedAbilityTutorMove(species, GetViewedMon() ? sPokedexMenu->viewOtId : 0);
     if (abilityTutorMove != MOVE_NONE)
     {
         if (listIndex >= sPokedexMenu->listScrollAmount && displayCount < MAX_LIST_DISPLAY_COUNT)
@@ -3830,20 +3881,25 @@ u32 GetPokedexMonPersonality(u16 species);
 
 static void MonInfo_CreateSprites(bool8 includeType)
 {
+    bool8 unique = GetViewedGiftId() != CUSTOM_MON_NONE;
+    bool8 showUnique = unique && !(includeType && sPokedexMenu->isInspectModeActive);
     if (sPokedexMenu->pageSprites[MON_SPRITE_FRONT_PIC] == SPRITE_NONE)
     {
-        // display as shiny if we have seen it
-        bool8 isShiny = GetSpeciesDisplayDexFlag(sPokedexMenu->viewBaseSpecies, FLAG_GET_CAUGHT_SHINY);
+        struct Pokemon *mon = unique ? GetViewedMon() : NULL;
+        u32 personality = mon ? GetMonData(mon, MON_DATA_PERSONALITY) : GetPokedexMonPersonality(sPokedexMenu->viewBaseSpecies);
+        u8 gender = mon ? GetMonGender(mon) : GetGenderForSpecies(sPokedexMenu->viewBaseSpecies, 0);
+        u32 otId = showUnique ? sPokedexMenu->viewOtId : NON_SHINY_PLACEHOLDER;
+        bool8 isShiny = mon ? IsMonShiny(mon) : GetSpeciesDisplayDexFlag(sPokedexMenu->viewBaseSpecies, FLAG_GET_CAUGHT_SHINY);
 
         LoadMonIconPalettes();
         LoadCompactTypeBadges();
 
         sPokedexMenu->pageSprites[MON_SPRITE_FRONT_PIC] = CreateMonPicSprite_Affine(
             sPokedexMenu->viewBaseSpecies,
-            NON_SHINY_PLACEHOLDER,
-            GetPokedexMonPersonality(sPokedexMenu->viewBaseSpecies),
+            otId,
+            personality,
 #ifdef ROGUE_EXPANSION
-            GetGenderForSpecies(sPokedexMenu->viewBaseSpecies, 0),
+            gender,
 #endif
             isShiny,
             MON_PIC_AFFINE_FRONT,
@@ -3856,20 +3912,28 @@ static void MonInfo_CreateSprites(bool8 includeType)
 #endif
         );
 
-        sPokedexMenu->pageSprites[MON_SPRITE_ICON] = CreateMonIcon(sPokedexMenu->viewBaseSpecies, SpriteCallbackDummy, 48, 8, 0, 0, MON_MALE);
+        sPokedexMenu->pageSprites[MON_SPRITE_ICON] = CreateMonIcon(sPokedexMenu->viewBaseSpecies, SpriteCallbackDummy, 48, 8, 0, mon ? personality : 0, mon ? gender : MON_MALE);
+        if (mon && sPokedexMenu->pageSprites[MON_SPRITE_ICON] < MAX_SPRITES)
+        {
+            u16 tinted[16];
+            struct SpritePalette pal = {
+                .data = GetColoredMonIconPalette(sPokedexMenu->viewBaseSpecies, personality, gender, isShiny, otId, tinted),
+                .tag = MON_ENTRY_ICON_PAL_TAG,
+            };
+            u8 index = LoadSpritePalette(&pal);
+            if (index != 0xFF)
+                gSprites[sPokedexMenu->pageSprites[MON_SPRITE_ICON]].oam.paletteNum = index;
+        }
     }
 
     if(includeType)
     {
         const struct RogueSpeciesBaseline *baseline = Rogue_GetSpeciesBaseline(sPokedexMenu->viewBaseSpecies);
-        bool8 inspect = sPokedexMenu->desiredPage == PAGE_MON_STATS
-            && sPokedexMenu->isInspectModeActive && baseline != NULL;
-        u8 type1 = inspect ? baseline->types[0] : RoguePokedex_GetSpeciesType(sPokedexMenu->viewBaseSpecies, 0);
-        u8 type2 = inspect ? baseline->types[1] : RoguePokedex_GetSpeciesType(sPokedexMenu->viewBaseSpecies, 1);
-        sPokedexMenu->pageSprites[MON_SPRITE_TYPE1] = CreateCompactTypeBadge(type1, 138, 27);
-
-        if(type1 != type2)
-            sPokedexMenu->pageSprites[MON_SPRITE_TYPE2] = CreateCompactTypeBadge(type2, 166, 27);
+        u8 types[2], reference[2];
+        GetStatsPageTypes(sPokedexMenu->viewBaseSpecies, unique, baseline, types, reference);
+        sPokedexMenu->pageSprites[MON_SPRITE_TYPE1] = CreateCompactTypeBadge(types[0], STATS_TYPE_X(0), 27);
+        if (types[0] != types[1])
+            sPokedexMenu->pageSprites[MON_SPRITE_TYPE2] = CreateCompactTypeBadge(types[1], STATS_TYPE_X(1), 27);
     }
 }
 
@@ -3947,6 +4011,7 @@ static u16 MonStats_GetMonNeighbour(u16 currViewSpecies, s8 offset)
         }
         while(GetSpeciesAtSlot(sPokedexMenu->partySlot) == SPECIES_NONE || GetHpAtSlot(sPokedexMenu->partySlot) == 0);
 
+        sPokedexMenu->refreshPortrait = TRUE;
         sPokedexMenu->viewBaseSpecies = SPECIES_NONE; // force it here so it always suceeds
         sPokedexMenu->viewOtId = GetOtIdAtSlot(sPokedexMenu->partySlot);
 
@@ -4133,6 +4198,14 @@ static bool8 MonInfo_HandleInput(u8 taskId)
         PlaySE(SE_PIN);
     }
 
+    if (sPokedexViewReq.view == DEX_VIEW_SPECIFIC_MON
+        && (viewSpecies != sPokedexMenu->viewBaseSpecies || (GetViewedGiftId() && sPokedexMenu->desiredPage != PAGE_MON_STATS)))
+    {
+        if (sPokedexMenu->isInspectModeActive)
+            sPokedexMenu->refreshPortrait = TRUE;
+        sPokedexMenu->isInspectModeActive = FALSE;
+    }
+
     if(viewSpecies != sPokedexMenu->viewBaseSpecies)
     {
         sPokedexMenu->viewBaseSpecies = viewSpecies;
@@ -4148,8 +4221,9 @@ static void MonStats_HandleInput(u8 taskId)
     if (MonInfo_HandleInput(taskId))
         return;
 
-    if (JOY_NEW(A_BUTTON) && Rogue_GetSpeciesBaseline(sPokedexMenu->viewBaseSpecies) != NULL)
+    if (JOY_NEW(A_BUTTON) && (GetViewedGiftId() || Rogue_GetSpeciesBaseline(sPokedexMenu->viewBaseSpecies) != NULL))
     {
+        sPokedexMenu->refreshPortrait = GetViewedGiftId() != CUSTOM_MON_NONE;
         sPokedexMenu->isInspectModeActive = !sPokedexMenu->isInspectModeActive;
         PlaySE(SE_SELECT);
         gTasks[taskId].func = Task_SwapToPage;
