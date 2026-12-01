@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Split Shellder and Cloyster’s Unique tints between the outer shell and the exposed interior, including their party icons.
+
 - Updated Unique plumage and party-icon masks for Pidove, Tranquill, and both sexes of Unfezant.
 
 - Split Unique tints across the coats and accent colors of both Sneasel lines, including party icons.

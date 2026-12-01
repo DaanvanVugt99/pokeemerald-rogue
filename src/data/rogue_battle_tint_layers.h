@@ -270,6 +270,15 @@ static const u16 *GetBattleTintLayers(u16 species)
         [4] = RGB_RED, [7] = RGB_RED, [12] = RGB_RED, [14] = RGB_RED,
         [5] = RGB_GREEN, [9] = RGB_GREEN,
     };
+    static const u16 shellder[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN,
+    };
+    static const u16 cloyster[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+        [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN,
+    };
     static const u16 trapinch[16] = {
         [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
     };
@@ -528,6 +537,10 @@ static const u16 *GetBattleTintLayers(u16 species)
     if (species >= SPECIES_UNOWN_B && species <= SPECIES_UNOWN_QMARK)
         return unown;
 
+    if (species == SPECIES_SHELLDER)
+        return shellder;
+    if (species == SPECIES_CLOYSTER)
+        return cloyster;
     if (species == SPECIES_PIDOVE)
         return pidove;
     if (species == SPECIES_TRANQUILL)

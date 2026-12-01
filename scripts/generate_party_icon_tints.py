@@ -178,6 +178,8 @@ ICON_REGION_OVERRIDES = {
     "SPECIES_TRANQUILL": ((1, 2), (14,)),
     "SPECIES_UNFEZANT_FEMALE": ((1, 2, 14), (9,)),
     "SPECIES_UNFEZANT": ((1, 2, 14), (4,)),
+    "SPECIES_SHELLDER": ((1, 11, 12), (7, 10)),
+    "SPECIES_CLOYSTER": ((1, 4, 11, 12), (2, 14)),
     "SPECIES_TRAPINCH": ((7, 10, 11), ()),
     "SPECIES_VIBRAVA": ((9, 11, 12), (4, 5, 6)),
     "SPECIES_FLYGON": ((4, 5, 6), (7, 8, 13)),

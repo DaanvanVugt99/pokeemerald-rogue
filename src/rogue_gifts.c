@@ -2799,7 +2799,8 @@ static u8 ModifyShinyType(u8 type)
 // Normalize each material separately on both battle sprites and icons.
 static bool8 HasSharedTintRamps(u16 species)
 {
-    return species == SPECIES_PIDOVE || species == SPECIES_TRANQUILL || species == SPECIES_UNFEZANT
+    return species == SPECIES_SHELLDER || species == SPECIES_CLOYSTER
+        || species == SPECIES_PIDOVE || species == SPECIES_TRANQUILL || species == SPECIES_UNFEZANT
         || species == SPECIES_SNEASEL || species == SPECIES_WEAVILE
         || species == SPECIES_SNEASEL_HISUIAN || species == SPECIES_SNEASLER
         || species == SPECIES_PILOSWINE || species == SPECIES_SWINUB || species == SPECIES_SUICUNE

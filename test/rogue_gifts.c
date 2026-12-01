@@ -267,6 +267,8 @@ TEST("Unique tint materials keep revised party icons split on visible features")
         { SPECIES_PIDOVE, 2, 14 },
         { SPECIES_TRANQUILL, 2, 14 },
         { SPECIES_UNFEZANT, 2, 9 },
+        { SPECIES_SHELLDER, 11, 7 },
+        { SPECIES_CLOYSTER, 11, 14 },
         { SPECIES_VIBRAVA, 11, 5 },
         { SPECIES_FLYGON, 5, 13 },
         { SPECIES_MISMAGIUS, 11, 12 },
