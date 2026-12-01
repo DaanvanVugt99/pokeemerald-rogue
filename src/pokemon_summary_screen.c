@@ -2019,6 +2019,16 @@ enum SummaryInk {
     INK_BLUE, INK_PORTRAIT, INK_SELECTED, INK_GREEN, INK_RED, INK_MOVE_MARKER, INK_HEART, INK_PORTRAIT_STRIPE,
 };
 
+// Bank 1 uses this ink for rarity text. Banks 2 onward use it for move markers.
+#define INK_RARITY INK_MOVE_MARKER
+static const u16 sUniqueRarityColors[] = {
+    [UNIQUE_RARITY_COMMON] = RGB(23, 24, 25),
+    [UNIQUE_RARITY_RARE] = RGB(13, 23, 31),
+    [UNIQUE_RARITY_EPIC] = RGB(25, 16, 31),
+    [UNIQUE_RARITY_LEGENDARY] = RGB(31, 19, 7),
+    [UNIQUE_RARITY_EXOTIC] = RGB(12, 27, 24),
+};
+
 static const u16 sSummaryPalette[16] = {
     RGB(0,0,0), RGB(4,5,5), RGB(6,7,8), RGB(2,3,3), RGB(10,11,12),
     RGB(30,30,29), RGB(23,24,25), RGB(30,24,14), RGB(21,25,28), RGB(24,25,26),
@@ -2251,7 +2261,8 @@ static void DrawSummaryInfo(void)
     else if (gift && RogueGift_DisplayCustomMonRarity(gift))
     {
         Label(88,36,sText_UniqueMon,INK_GOLD);
-        RightLabel(230,36,s->OTName,INK_BLUE);
+        LoadPalette(&sUniqueRarityColors[RogueGift_GetCustomMonRarity(gift)], BG_PLTT_ID(1) + INK_RARITY, sizeof(u16));
+        RightLabel(230,36,s->OTName,INK_RARITY);
     }
     else
     {
