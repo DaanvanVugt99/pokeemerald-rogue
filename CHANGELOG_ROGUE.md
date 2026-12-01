@@ -5,6 +5,12 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Split regular Alakazam’s yellow fur and brown armor on both sprites and icons and added distinct regions for Clefairy, both Persian forms, Golem, and Midnight Lycanroc. Clefairy’s primary tint covers its pale coat and its secondary tint covers its darker ear tips.
+
+- Pokémon with a single tintable region now use two whole-body Unique shades per type on battle sprites and party icons. Aligned breast, limb, and flank tints across the Pidgey, Mankey, and Remoraid families.
+
+- Added distinct Unique tint regions for Vulpix’s curls and tails, Pidgey’s breast, Mankey’s extremities, and Octillery’s spots.
+
 - Added distinct secondary Unique tints to Swablu, Altaria, Psyduck, Krabby, Kingler, Abra, Budew, Elekid, Poliwhirl, and Poliwrath. Either tint roll colors Kakuna’s whole shell.
 
 - Updated Unique tint regions for Chien-Pao, Winter Sawsbuck, Weedle, Dratini, and Ribombee.

@@ -101,11 +101,86 @@ TEST("Kakuna uses the full shell for either Unique tint slot")
     }
     EXPECT(battle[1][3] != RGB(30, 25, 6));
     EXPECT(icon[1][9] != gMonIconPaletteTable[2].data[9]);
-    for (u8 i = 0; i < 16; ++i)
+    EXPECT(battle[0][3] != battle[1][3]);
+    EXPECT(icon[0][9] != icon[1][9]);
+    EXPECT_EQ(icon[0][3], icon[1][3]); // Eye highlight.
+}
+
+TEST("Ninetales uses two distinct whole-coat shades for a Unique type")
+{
+    u16 battle[2][16], icon[2][16];
+    for (u8 type = 0; type < NUMBER_OF_MON_TYPES; ++type)
     {
-        EXPECT_EQ(battle[0][i], battle[1][i]);
-        EXPECT_EQ(icon[0][i], icon[1][i]);
+        if (!IS_STANDARD_TYPE(type))
+            continue;
+        for (u8 slot = 0; slot < 2; ++slot)
+        {
+            u32 id = DynamicTypeCustomMonId(type, slot, 0, MOVE_NONE, MOVE_NONE, ABILITY_NONE);
+            const u32 *source = GetMonSpritePalFromSpecies(SPECIES_NINETALES, MON_MALE, FALSE, id);
+            EXPECT(Rogue_ModifyPaletteDecompress(source, battle[slot]));
+            EXPECT(GetColoredMonIconPalette(SPECIES_NINETALES, 0, MON_MALE, FALSE, id, icon[slot]) == icon[slot]);
+        }
+        EXPECT(battle[0][12] != battle[1][12]);
+        EXPECT(icon[0][11] != icon[1][11]);
+        EXPECT_EQ(battle[0][2], battle[1][2]);
+        EXPECT_EQ(icon[0][15], icon[1][15]);
     }
+}
+
+TEST("Single-region Unique rolls both tint Onix on regular and shiny sprites")
+{
+    for (u8 shiny = 0; shiny <= 1; ++shiny)
+    {
+        u16 battle[2][16], icon[2][16];
+        for (u8 slot = 0; slot < 2; ++slot)
+        {
+            u32 id = DynamicTypeCustomMonId(TYPE_WATER, slot, 0, MOVE_NONE, MOVE_NONE, ABILITY_NONE);
+            const u32 *source = GetMonSpritePalFromSpecies(SPECIES_ONIX, MON_MALE, shiny, id);
+            EXPECT(Rogue_ModifyPaletteDecompress(source, battle[slot]));
+            EXPECT(GetColoredMonIconPalette(SPECIES_ONIX, 0, MON_MALE, shiny, id, icon[slot]) == icon[slot]);
+        }
+        EXPECT(battle[0][12] != battle[1][12]);
+        EXPECT(icon[0][2] != icon[1][2]);
+        EXPECT_EQ(battle[0][0], battle[1][0]);
+    }
+}
+
+TEST("Unique tint materials separate Alakazam's yellow fur and brown armor")
+{
+    u16 tinted[16];
+    const u16 *base = GetColoredMonIconPalette(SPECIES_ALAKAZAM, 0, MON_MALE, FALSE, 0, tinted);
+    for (u8 slot = 0; slot < 2; ++slot)
+    {
+        u32 id = DynamicTypeCustomMonId(TYPE_WATER, slot, 0, MOVE_NONE, MOVE_NONE, ABILITY_NONE);
+        u16 battle[16];
+        const u32 *source = GetMonSpritePalFromSpecies(SPECIES_ALAKAZAM, MON_MALE, FALSE, id);
+        EXPECT(Rogue_ModifyPaletteDecompress(source, battle));
+        EXPECT_EQ(battle[7] != RGB(15, 11, 1), slot == 1); // Brown armor shadow.
+        EXPECT_EQ(battle[12] != RGB(31, 29, 3), slot == 0); // Yellow fur.
+        EXPECT(GetColoredMonIconPalette(SPECIES_ALAKAZAM, 0, MON_MALE, FALSE, id, tinted) == tinted);
+        EXPECT_EQ(tinted[9] != base[9], slot == 0);
+        EXPECT_EQ(tinted[6] != base[6], slot == 1);
+        EXPECT_EQ(tinted[7] != base[7], slot == 1);
+        EXPECT_EQ(tinted[2], base[2]);
+    }
+}
+
+TEST("Unique tint materials preserve Clefairy's dark ears and light coat")
+{
+    u16 battle[2][16], icon[2][16];
+    for (u8 slot = 0; slot < 2; ++slot)
+    {
+        u32 id = DynamicTypeCustomMonId(TYPE_WATER, slot, 0, MOVE_NONE, MOVE_NONE, ABILITY_NONE);
+        const u32 *source = GetMonSpritePalFromSpecies(SPECIES_CLEFAIRY, MON_MALE, FALSE, id);
+        EXPECT(Rogue_ModifyPaletteDecompress(source, battle[slot]));
+        EXPECT(GetColoredMonIconPalette(SPECIES_CLEFAIRY, 0, MON_MALE, FALSE, id, icon[slot]) == icon[slot]);
+    }
+    EXPECT_EQ(battle[1][11], RGB(31, 26, 23)); // Secondary preserves the pink coat.
+    EXPECT_EQ(battle[0][6], RGB(19, 16, 14)); // Primary preserves the brown ear.
+    EXPECT(GET_B(battle[1][6]) < GET_B(battle[0][11]));
+    EXPECT(GET_B(icon[1][6]) < GET_B(icon[0][11]));
+    EXPECT(GET_B(battle[1][8]) < GET_B(battle[1][6]));
+    EXPECT(GET_B(battle[0][14]) < GET_B(battle[0][11]));
 }
 
 TEST("Unique party icons match the battle split on the Ralts line")

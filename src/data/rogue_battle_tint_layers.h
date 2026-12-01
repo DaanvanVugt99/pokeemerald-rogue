@@ -1,5 +1,65 @@
 static const u16 *GetBattleTintLayers(u16 species)
 {
+    static const u16 ninetales[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
+        [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED,
+        [14] = RGB_RED,
+    };
+    static const u16 pidgeotto[16] = {
+        [9] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [6] = RGB_GREEN,
+        [7] = RGB_GREEN,
+    };
+    static const u16 pidgeot[16] = {
+        [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED, [3] = RGB_GREEN,
+        [4] = RGB_GREEN, [5] = RGB_GREEN,
+    };
+    static const u16 pidgeotMega[16] = {
+        [6] = RGB_RED, [8] = RGB_RED, [10] = RGB_RED, [5] = RGB_GREEN,
+        [9] = RGB_GREEN,
+    };
+    static const u16 primeape[16] = {
+        [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
+        [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 annihilape[16] = {
+        [1] = RGB_RED, [3] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
+        [4] = RGB_GREEN, [10] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN,
+        [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 remoraid[16] = {
+        [3] = RGB_RED, [4] = RGB_RED, [7] = RGB_RED, [1] = RGB_GREEN,
+        [2] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    // The automatic hue classifier picks out just one gray on this form.
+    static const u16 castformEclipse[16] = {
+        [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [6] = RGB_RED,
+        [11] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+    };
+    static const u16 alakazam[16] = {
+        [11] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [5] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN,
+    };
+    static const u16 clefairy[16] = {
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN,
+        [11] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+    };
+    static const u16 persian[16] = {
+        [11] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
+        [4] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 persianAlolan[16] = {
+        [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED,
+        [6] = RGB_RED, [7] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [8] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
+    };
+    static const u16 golem[16] = {
+        [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 lycanrocMidnight[16] = {
+        [8] = RGB_RED, [10] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED,
+        [2] = RGB_GREEN, [3] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN, [11] = RGB_GREEN,
+    };
     static const u16 absol[16] = {
         [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
         [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
@@ -207,6 +267,22 @@ static const u16 *GetBattleTintLayers(u16 species)
         [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
         [7] = RGB_RED,
     };
+    static const u16 vulpix[16] = {
+        [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
+        [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
+    };
+    static const u16 pidgey[16] = {
+        [11] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 mankey[16] = {
+        [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
+        [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
+    };
+    static const u16 octillery[16] = {
+        [2] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED, [8] = RGB_RED,
+        [1] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [11] = RGB_GREEN,
+    };
     switch (species)
     {
     case SPECIES_DREEPY: return dreepy;
@@ -239,6 +315,24 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_POLIWHIRL: return poliwhirl;
     case SPECIES_POLIWRATH: return poliwrath;
     case SPECIES_KAKUNA: return kakuna;
+    case SPECIES_NINETALES: return ninetales;
+    case SPECIES_PIDGEOTTO: return pidgeotto;
+    case SPECIES_PIDGEOT: return pidgeot;
+    case SPECIES_PIDGEOT_MEGA: return pidgeotMega;
+    case SPECIES_PRIMEAPE: return primeape;
+    case SPECIES_ANNIHILAPE: return annihilape;
+    case SPECIES_REMORAID: return remoraid;
+    case SPECIES_CASTFORM_ECLIPSE: return castformEclipse;
+    case SPECIES_ALAKAZAM: return alakazam;
+    case SPECIES_CLEFAIRY: return clefairy;
+    case SPECIES_PERSIAN: return persian;
+    case SPECIES_PERSIAN_ALOLAN: return persianAlolan;
+    case SPECIES_GOLEM: return golem;
+    case SPECIES_LYCANROC_MIDNIGHT: return lycanrocMidnight;
+    case SPECIES_VULPIX: return vulpix;
+    case SPECIES_PIDGEY: return pidgey;
+    case SPECIES_MANKEY: return mankey;
+    case SPECIES_OCTILLERY: return octillery;
     case SPECIES_TORCHIC: return torchic;
     case SPECIES_COMBUSKEN: return combusken;
     case SPECIES_BLAZIKEN: return blaziken;

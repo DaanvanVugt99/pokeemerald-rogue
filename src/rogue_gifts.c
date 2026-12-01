@@ -1276,6 +1276,33 @@ const u16 sTypeTintColors[NUMBER_OF_MON_TYPES] =
 #endif
 };
 
+// Alternate coat colors for whole-body secondary rolls.
+static const u16 sSecondaryCoatColors[NUMBER_OF_MON_TYPES] =
+{
+    [TYPE_NORMAL] = RGB_RANGE_255_TO_31(200, 176, 154),
+    [TYPE_FIGHTING] = RGB_RANGE_255_TO_31(235, 90, 54),
+    [TYPE_FLYING] = RGB_RANGE_255_TO_31(108, 146, 224),
+    [TYPE_POISON] = RGB_RANGE_255_TO_31(167, 68, 207),
+    [TYPE_GROUND] = RGB_RANGE_255_TO_31(211, 158, 92),
+    [TYPE_ROCK] = RGB_RANGE_255_TO_31(160, 133, 109),
+    [TYPE_BUG] = RGB_RANGE_255_TO_31(124, 177, 62),
+    [TYPE_GHOST] = RGB_RANGE_255_TO_31(160, 136, 208),
+    [TYPE_STEEL] = RGB_RANGE_255_TO_31(156, 185, 211),
+    [TYPE_MYSTERY] = RGB_RANGE_255_TO_31(194, 185, 223),
+    [TYPE_FIRE] = RGB_RANGE_255_TO_31(255, 93, 61),
+    [TYPE_WATER] = RGB_RANGE_255_TO_31(44, 190, 160),
+    [TYPE_GRASS] = RGB_RANGE_255_TO_31(60, 184, 102),
+    [TYPE_ELECTRIC] = RGB_RANGE_255_TO_31(255, 176, 54),
+    [TYPE_PSYCHIC] = RGB_RANGE_255_TO_31(245, 113, 160),
+    [TYPE_ICE] = RGB_RANGE_255_TO_31(110, 195, 235),
+    [TYPE_DRAGON] = RGB_RANGE_255_TO_31(116, 80, 224),
+    [TYPE_DARK] = RGB_RANGE_255_TO_31(112, 89, 126),
+#ifdef ROGUE_EXPANSION
+    [TYPE_FAIRY] = RGB_RANGE_255_TO_31(226, 130, 202),
+    [TYPE_STELLAR] = RGB_RANGE_255_TO_31(87, 195, 184),
+#endif
+};
+
 #include "data/rogue/custom_mons.h"
 
 enum
@@ -2772,7 +2799,11 @@ static u8 ModifyShinyType(u8 type)
 // These species use one brightness ramp for the secondary material on both sprites and icons.
 static bool8 HasSharedSecondaryTintRamp(u16 species)
 {
-    return species == SPECIES_SWABLU || species == SPECIES_ALTARIA
+    return species == SPECIES_LYCANROC_MIDNIGHT || species == SPECIES_PERSIAN
+        || species == SPECIES_GOLEM || species == SPECIES_CLEFAIRY
+        || species == SPECIES_VULPIX || species == SPECIES_PIDGEY
+        || species == SPECIES_MANKEY || species == SPECIES_OCTILLERY
+        || species == SPECIES_SWABLU || species == SPECIES_ALTARIA
         || species == SPECIES_PSYDUCK || species == SPECIES_KRABBY
         || species == SPECIES_KINGLER || species == SPECIES_ABRA || species == SPECIES_BUDEW
         || species == SPECIES_ELEKID || species == SPECIES_POLIWHIRL || species == SPECIES_POLIWRATH
@@ -2784,17 +2815,12 @@ static bool8 HasSharedSecondaryTintRamp(u16 species)
         || species == SPECIES_GROWLITHE_HISUIAN || species == SPECIES_ARCANINE_HISUIAN;
 }
 
-static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 battleSpriteSpecies, const u16 *layers, bool8 normalizePrimary, u16* outputPal)
+#include "data/rogue_icon_tint_masks.h"
+
+static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 battleSpriteSpecies, const u16 *layers, bool8 wholeBody, bool8 normalizePrimary, u16* outputPal)
 {
     u8 type1 = RogueGift_GetCustomMonType(id, 0);
     u8 type2 = RogueGift_GetCustomMonType(id, 1);
-
-    // Kakuna has one continuous shell. Either Unique slot colors that shell.
-    if (battleSpriteSpecies == SPECIES_KAKUNA && type1 == TYPE_NONE)
-    {
-        type1 = type2;
-        type2 = TYPE_NONE;
-    }
 
     if(type1 != TYPE_NONE || type2 != TYPE_NONE)
     {
@@ -2816,7 +2842,12 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
             colorsToApply[0] = sTypeTintColors[type1];
 
         if(type2 != TYPE_NONE)
-            colorsToApply[1] = sTypeTintColors[type2];
+        {
+            if (wholeBody && type1 == TYPE_NONE)
+                colorsToApply[0] = sSecondaryCoatColors[type2];
+            else
+                colorsToApply[1] = sTypeTintColors[type2];
+        }
 
         if (layers == NULL)
         {
@@ -2826,7 +2857,7 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
         // Treat these differently hued materials as one shaded tint ramp.
         u16 valuePalette[16];
         u16 valueLayer = RGB_BLACK;
-        if (type1 != TYPE_NONE && (normalizePrimary || battleSpriteSpecies == SPECIES_ABSOL || battleSpriteSpecies == SPECIES_PYUKUMUKU
+        if (colorsToApply[0] != RGB_ALPHA && (normalizePrimary || battleSpriteSpecies == SPECIES_CLEFAIRY || battleSpriteSpecies == SPECIES_ABSOL || battleSpriteSpecies == SPECIES_PYUKUMUKU
          || battleSpriteSpecies == SPECIES_FROSLASS || battleSpriteSpecies == SPECIES_FROSLASS_MEGA))
             valueLayer = RGB_RED;
         else if (type2 != TYPE_NONE && (battleSpriteSpecies == SPECIES_SNORUNT
@@ -2845,6 +2876,9 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
             inputPal = valuePalette;
         }
         Rogue_GenerateWhitePointsPerLayers(inputPal, layers, layerWhitePoints, gDefaultPaletteLayerMasks);
+        // Keep the original value contrast between Clefairy's dark ears and pale body.
+        if (battleSpriteSpecies == SPECIES_CLEFAIRY)
+            layerWhitePoints[0] = layerWhitePoints[1] = RGB_WHITE;
         Rogue_ModifyPaletteByLayersHueShift(inputPal, layers, layerWhitePoints, outputPal, gDefaultPaletteLayerMasks, colorsToApply);
         return TRUE;
     }
@@ -2854,10 +2888,18 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
 
 bool8 RogueGift_TryApplyPaletteModify(u32 id, bool8 isShiny, u16 const* inputPal, u16 battleSpriteSpecies, u16* outputPal)
 {
-    return ApplyPaletteTint(id, isShiny, inputPal, battleSpriteSpecies, GetBattleTintLayers(battleSpriteSpecies), FALSE, outputPal);
+    u16 mask = GetWholeBodyTintMask(battleSpriteSpecies);
+    u16 coatLayers[16];
+    const u16 *layers = GetBattleTintLayers(battleSpriteSpecies);
+    if (mask)
+    {
+        for (u8 i = 0; i < ARRAY_COUNT(coatLayers); ++i)
+            coatLayers[i] = mask & (1u << i) ? RGB_RED : RGB_BLACK;
+        layers = coatLayers;
+    }
+    return ApplyPaletteTint(id, isShiny, inputPal, battleSpriteSpecies, layers, mask != 0, FALSE, outputPal);
 }
 
-#include "data/rogue_icon_tint_masks.h"
 
 bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 species, u8 gender, u16 *output)
 {
@@ -2865,6 +2907,9 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
     u16 layers[16];
     bool8 normalizePrimary = species == SPECIES_KAKUNA || species == SPECIES_ABRA
         || species == SPECIES_DREEPY || species == SPECIES_DRAGAPULT || species == SPECIES_PYUKUMUKU;
+    bool8 wholeBody = GetWholeBodyTintMask(species) != 0;
+    if (wholeBody)
+        mask = (mask | (mask >> 16)) & 0xFFFF;
     // Dragapult's darkest icon shade also outlines the entire silhouette.
     if (species == SPECIES_DRAGAPULT)
         mask &= ~(1u << 15);
@@ -2873,6 +2918,20 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
         mask = (mask & ~(1u << 12)) | (1u << 28);
     if (species == SPECIES_ARCANINE_HISUIAN)
         mask &= ~(1u << 31); // Shared outline on the icon.
+    if (species == SPECIES_NINETALES)
+        mask &= ~(1u << 8); // Red eye on the party icon.
+    if (species == SPECIES_MANKEY)
+        mask = (mask & ~(1u << 9)) | (1u << 25); // Brown fists, feet and tail tip.
+    if (species == SPECIES_CLEFAIRY)
+        mask = (1u << 10) | (1u << 11) | (1u << 22); // Pink body and brown ear tips.
+    if (species == SPECIES_GOLEM)
+        mask = (mask & ~0x6u) | (0x6u << 16); // Gray rock plates.
+    if (species == SPECIES_PERSIAN)
+        mask |= 1u << 24; // Forehead jewel shadow.
+    if (species == SPECIES_PERSIAN_ALOLAN)
+        mask = (mask & ~0x30u) | (0x30u << 16); // Blue forehead jewel.
+    if (species == SPECIES_ALAKAZAM)
+        mask = 0x0300u | (0x00C0u << 16); // Yellow fur and brown armor.
     if (species == SPECIES_ABRA)
         mask = (mask & ~(1u << 6)) | (1u << 22); // Brown shoulder and chest plates.
     if (species == SPECIES_KAKUNA)
@@ -2887,6 +2946,6 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
             layers[i] = RGB_BLACK;
     }
     // These icon layers also mix neutral and colored shades of one material.
-    u16 tintSpecies = (HasSharedSecondaryTintRamp(species) || species == SPECIES_KAKUNA) ? species : SPECIES_NONE;
-    return ApplyPaletteTint(id, shiny, palette, tintSpecies, layers, normalizePrimary, output);
+    u16 tintSpecies = HasSharedSecondaryTintRamp(species) ? species : SPECIES_NONE;
+    return ApplyPaletteTint(id, shiny, palette, tintSpecies, layers, wholeBody, normalizePrimary, output);
 }
