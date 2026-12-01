@@ -114,7 +114,7 @@ static const u8 sSolidRockDescription[] = _("Weakens “supereffective”, more 
 static const u8 sSlowStartDescription[] = _("Takes a while to get going.");
 static const u8 sScrappyDescription[] = _("Hits Ghost-type Pokémon.");
 static const u8 sStormDrainDescription[] = _("Draws in Water moves.");
-static const u8 sIceBodyDescription[] = _("HP recovery in Hail or Snow.");
+static const u8 sIceBodyDescription[] = _("May freeze on contact. Heals in snow.");
 #if B_SNOW_WARNING < GEN_9
 static const u8 sSnowWarningDescription[] = _("Hail; immune to it");
 #elif B_SNOW_WARNING >= GEN_9
@@ -3905,7 +3905,7 @@ static const u8 sInsomniaLongDescription[] = _("Prevents sleep and stops other P
 static const u8 sSlowStartLongDescription[] = _("On switch-in, this Pokemon's Attack and Speed are halved for 5 turns.");
 static const u8 sScrappyLongDescription[] = _("Fighting, Normal moves hit Ghost. Immune to Intimidate.");
 static const u8 sStormDrainLongDescription[] = _("This Pokemon draws Water moves to itself to raise Sp. Atk by 1; Water immunity.");
-static const u8 sIceBodyLongDescription[] = _("If Snow is active, this Pokemon heals 1/16 of its max HP each turn.");
+static const u8 sIceBodyLongDescription[] = _("Contact hits have a 10% chance to freeze the attacker. In hail or snow, this Pokemon heals 1/16 of its max HP each turn.");
 #if B_SNOW_WARNING < GEN_9
 static const u8 sSnowWarningLongDescription[] = _("On switch-in, this Pokemon summons Hail and is immune to its damage.");
 #elif B_SNOW_WARNING >= GEN_9

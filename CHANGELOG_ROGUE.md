@@ -5,6 +5,7 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Ice Body now has a 10% chance to freeze a contact attacker and still restores 1/16 max HP each turn in hail or snow.
 - Updated Unique battle-sprite tints for Starly, Staravia, Staraptor.
 
 - Legendary Unique Pokémon now draw ability synergy moves from learnable moves across the game. Broad synergies favor moves outside the evolution family and give physical, special, and status options a chance to roll. Exact move pairings are preserved. Synergy rolls account for species-locked attacks and variable move types, and evolved recipients use the same family exclusions as their base stage.
