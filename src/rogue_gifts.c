@@ -2769,7 +2769,7 @@ static u8 ModifyShinyType(u8 type)
 // Battle sprites share palette indices across frames and front/back views.
 #include "data/rogue_battle_tint_layers.h"
 
-static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 battleSpriteSpecies, const u16 *layers, u16* outputPal)
+static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 battleSpriteSpecies, const u16 *layers, bool8 normalizePrimary, u16* outputPal)
 {
     u8 type1 = RogueGift_GetCustomMonType(id, 0);
     u8 type2 = RogueGift_GetCustomMonType(id, 1);
@@ -2804,10 +2804,11 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
         // Treat these differently hued materials as one shaded tint ramp.
         u16 valuePalette[16];
         u16 valueLayer = RGB_BLACK;
-        if (type1 != TYPE_NONE && (battleSpriteSpecies == SPECIES_ABSOL
+        if (type1 != TYPE_NONE && (normalizePrimary || battleSpriteSpecies == SPECIES_ABSOL
          || battleSpriteSpecies == SPECIES_FROSLASS || battleSpriteSpecies == SPECIES_FROSLASS_MEGA))
             valueLayer = RGB_RED;
         else if (type2 != TYPE_NONE && (battleSpriteSpecies == SPECIES_SNORUNT
+              || battleSpriteSpecies == SPECIES_DRAKLOAK || battleSpriteSpecies == SPECIES_DRAGAPULT
               || battleSpriteSpecies == SPECIES_SANDYGAST || battleSpriteSpecies == SPECIES_PALOSSAND))
             valueLayer = RGB_GREEN;
         if (valueLayer != RGB_BLACK)
@@ -2830,7 +2831,7 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
 
 bool8 RogueGift_TryApplyPaletteModify(u32 id, bool8 isShiny, u16 const* inputPal, u16 battleSpriteSpecies, u16* outputPal)
 {
-    return ApplyPaletteTint(id, isShiny, inputPal, battleSpriteSpecies, GetBattleTintLayers(battleSpriteSpecies), outputPal);
+    return ApplyPaletteTint(id, isShiny, inputPal, battleSpriteSpecies, GetBattleTintLayers(battleSpriteSpecies), FALSE, outputPal);
 }
 
 #include "data/rogue_icon_tint_masks.h"
@@ -2839,6 +2840,10 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
 {
     u32 mask = GetPartyIconTintMask(species, gender);
     u16 layers[16];
+    bool8 normalizePrimary = species == SPECIES_DREEPY || species == SPECIES_DRAGAPULT;
+    // Dragapult's darkest icon shade also outlines the entire silhouette.
+    if (species == SPECIES_DRAGAPULT)
+        mask &= ~(1u << 15);
     for (u8 i = 0; i < ARRAY_COUNT(layers); ++i)
     {
         if (mask & (1u << i))
@@ -2848,5 +2853,5 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
         else
             layers[i] = RGB_BLACK;
     }
-    return ApplyPaletteTint(id, shiny, palette, SPECIES_NONE, layers, output);
+    return ApplyPaletteTint(id, shiny, palette, SPECIES_NONE, layers, normalizePrimary, output);
 }
