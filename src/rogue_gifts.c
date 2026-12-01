@@ -2811,8 +2811,33 @@ static const u16 *GetBattleTintLayers(u16 species)
         [1] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
         [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
     };
+    static const u16 snorunt[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 glalie[16] = {
+        [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
+        [10] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 glalieMega[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
+        [2] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 froslass[16] = {
+        [4] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [5] = RGB_GREEN,
+    };
+    static const u16 froslassMega[16] = {
+        [11] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+    };
     switch (species)
     {
+    case SPECIES_SNORUNT: return snorunt;
+    case SPECIES_GLALIE: return glalie;
+    case SPECIES_GLALIE_MEGA: return glalieMega;
+    case SPECIES_FROSLASS: return froslass;
+    case SPECIES_FROSLASS_MEGA: return froslassMega;
     case SPECIES_SEALEO: return sealeo;
     case SPECIES_WALREIN: return walrein;
     case SPECIES_SANDYGAST: return sandygast;
@@ -2863,9 +2888,11 @@ bool8 RogueGift_TryApplyPaletteModify(u32 id, bool8 isShiny, u16 const* inputPal
         // Treat these differently hued materials as one shaded tint ramp.
         u16 valuePalette[16];
         u16 valueLayer = RGB_BLACK;
-        if (battleSpriteSpecies == SPECIES_ABSOL && type1 != TYPE_NONE)
+        if (type1 != TYPE_NONE && (battleSpriteSpecies == SPECIES_ABSOL
+         || battleSpriteSpecies == SPECIES_FROSLASS || battleSpriteSpecies == SPECIES_FROSLASS_MEGA))
             valueLayer = RGB_RED;
-        else if ((battleSpriteSpecies == SPECIES_SANDYGAST || battleSpriteSpecies == SPECIES_PALOSSAND) && type2 != TYPE_NONE)
+        else if (type2 != TYPE_NONE && (battleSpriteSpecies == SPECIES_SNORUNT
+              || battleSpriteSpecies == SPECIES_SANDYGAST || battleSpriteSpecies == SPECIES_PALOSSAND))
             valueLayer = RGB_GREEN;
         if (valueLayer != RGB_BLACK)
         {
