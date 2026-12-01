@@ -142,6 +142,8 @@ def project(front_path, icon_path, battle_palette, icon_palette, layers):
 # Hand-mapped when the small icon shares too few colors for spatial projection.
 # Values are the primary and secondary icon palette slots, respectively.
 ICON_REGION_OVERRIDES = {
+    "SPECIES_BLITZLE": ((1, 14), (8, 9)),              # Dark coat / original electric accents.
+    "SPECIES_ZEBSTRIKA": ((1, 14), (8, 9)),
     "SPECIES_CUBONE": ((6, 7), (1, 2, 3)),             # Brown hide / bone.
     "SPECIES_MAROWAK": ((6, 7), (1, 2, 3)),            # Brown hide / bone.
     "SPECIES_MAROWAK_ALOLAN": ((1,), (2, 3)),          # Dark hide / bone. Keep flames green.

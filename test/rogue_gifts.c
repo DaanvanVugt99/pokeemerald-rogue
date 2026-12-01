@@ -200,6 +200,8 @@ TEST("Unique tint materials keep Cubone's skull and club together on a Steel sec
 TEST("Unique tint materials keep revised party icons split on visible features")
 {
     static const struct { u16 species; u8 primary, secondary; } cases[] = {
+        { SPECIES_BLITZLE, 1, 8 },
+        { SPECIES_ZEBSTRIKA, 1, 8 },
         { SPECIES_CUBONE, 7, 3 },
         { SPECIES_MAROWAK, 7, 3 },
         { SPECIES_MAROWAK_ALOLAN, 1, 3 },

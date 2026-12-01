@@ -115,6 +115,15 @@ static const u16 *GetBattleTintLayers(u16 species)
         [15] = RGB_RED,
         [5] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN,
     };
+    // Keep the yellow inspection-frame electricity on its original secondary ramp.
+    static const u16 blitzle[16] = {
+        [1] = RGB_RED, [3] = RGB_RED, [5] = RGB_RED, [10] = RGB_RED,
+        [7] = RGB_GREEN, [8] = RGB_GREEN,
+    };
+    static const u16 zebstrika[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [8] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [11] = RGB_GREEN, [12] = RGB_GREEN,
+    };
     static const u16 absol[16] = {
         [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
         [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
@@ -397,6 +406,8 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_CUBONE: return cubone;
     case SPECIES_MAROWAK: return marowak;
     case SPECIES_MAROWAK_ALOLAN: return marowakAlolan;
+    case SPECIES_BLITZLE: return blitzle;
+    case SPECIES_ZEBSTRIKA: return zebstrika;
     case SPECIES_VULPIX: return vulpix;
     case SPECIES_PIDGEY: return pidgey;
     case SPECIES_MANKEY: return mankey;
