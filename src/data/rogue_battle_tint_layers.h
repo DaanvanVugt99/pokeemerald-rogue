@@ -146,6 +146,17 @@ static const u16 *GetBattleTintLayers(u16 species)
         [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED,
         [7] = RGB_RED,
     };
+    static const u16 trapinch[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
+    };
+    static const u16 vibrava[16] = {
+        [7] = RGB_RED, [8] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED,
+        [5] = RGB_GREEN, [6] = RGB_GREEN, [13] = RGB_GREEN,
+    };
+    static const u16 flygon[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [5] = RGB_RED, [10] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [9] = RGB_GREEN, [11] = RGB_GREEN,
+    };
     static const u16 mismagius[16] = {
         [4] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
         [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN,
@@ -459,6 +470,9 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_RESHIRAM: return reshiram;
     case SPECIES_UNOWN: return unown;
     case SPECIES_DITTO: return ditto;
+    case SPECIES_TRAPINCH: return trapinch;
+    case SPECIES_VIBRAVA: return vibrava;
+    case SPECIES_FLYGON: return flygon;
     case SPECIES_MISMAGIUS: return mismagius;
     case SPECIES_AEGISLASH_SHIELD:
     case SPECIES_AEGISLASH_BLADE: return aegislash;

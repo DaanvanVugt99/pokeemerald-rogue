@@ -504,9 +504,9 @@ static const u32 sPartyIconTintMasks[NUM_SPECIES] = {
     [SPECIES_SPOINK] = 0xc0060c00,
     [SPECIES_GRUMPIG] = 0x00001880,
     [SPECIES_SPINDA] = 0x0080fa02,
-    [SPECIES_TRAPINCH] = 0x000c4c80,
-    [SPECIES_VIBRAVA] = 0x80005872,
-    [SPECIES_FLYGON] = 0x400021f0,
+    [SPECIES_TRAPINCH] = 0x00000c80,
+    [SPECIES_VIBRAVA] = 0x00701a00,
+    [SPECIES_FLYGON] = 0x21800070,
     [SPECIES_CACNEA] = 0x00000670,
     [SPECIES_CACTURNE] = 0x00000630,
     [SPECIES_SWABLU] = 0x430e1000,
@@ -1553,6 +1553,8 @@ static u16 GetWholeBodyTintMask(u16 species)
 {
     switch (species)
     {
+    case SPECIES_TRAPINCH:
+        return 0x001e;
     case SPECIES_METAPOD:
         return 0x007e;
     case SPECIES_DITTO:

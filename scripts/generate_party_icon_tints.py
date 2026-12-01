@@ -147,6 +147,9 @@ ICON_REGION_OVERRIDES = {
     "SPECIES_CRUSTLE": ((6, 7), (8, 9)),
     "SPECIES_AEGISLASH_SHIELD": ((8, 9), (6,)),
     "SPECIES_AEGISLASH_BLADE": ((8, 9), (6,)),
+    "SPECIES_TRAPINCH": ((7, 10, 11), ()),
+    "SPECIES_VIBRAVA": ((9, 11, 12), (4, 5, 6)),
+    "SPECIES_FLYGON": ((4, 5, 6), (7, 8, 13)),
     "SPECIES_MISMAGIUS": ((1, 11), (12,)),
     "SPECIES_CASTFORM_NORMAL": ((1, 2), (3,)),        # Cloud body / white face.
     "SPECIES_GEODUDE_ALOLAN": ((1, 2), (14,)),      # Stone / iron filings (shared dark gray).

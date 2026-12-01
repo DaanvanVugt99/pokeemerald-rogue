@@ -221,6 +221,8 @@ TEST("Unique tint materials keep revised party icons split on visible features")
         { SPECIES_CASTFORM_NORMAL, 2, 3 },
         { SPECIES_GEODUDE_ALOLAN, 2, 14 },
         { SPECIES_RESHIRAM, 3, 2 },
+        { SPECIES_VIBRAVA, 11, 5 },
+        { SPECIES_FLYGON, 5, 13 },
         { SPECIES_MISMAGIUS, 11, 12 },
         { SPECIES_AEGISLASH_SHIELD, 9, 6 },
         { SPECIES_AEGISLASH_BLADE, 9, 6 },
