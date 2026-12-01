@@ -2808,6 +2808,7 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
          || battleSpriteSpecies == SPECIES_FROSLASS || battleSpriteSpecies == SPECIES_FROSLASS_MEGA))
             valueLayer = RGB_RED;
         else if (type2 != TYPE_NONE && (battleSpriteSpecies == SPECIES_SNORUNT
+              || battleSpriteSpecies == SPECIES_GROWLITHE_HISUIAN || battleSpriteSpecies == SPECIES_ARCANINE_HISUIAN
               || battleSpriteSpecies == SPECIES_DRAKLOAK || battleSpriteSpecies == SPECIES_DRAGAPULT
               || battleSpriteSpecies == SPECIES_SANDYGAST || battleSpriteSpecies == SPECIES_PALOSSAND))
             valueLayer = RGB_GREEN;
@@ -2844,6 +2845,8 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
     // Dragapult's darkest icon shade also outlines the entire silhouette.
     if (species == SPECIES_DRAGAPULT)
         mask &= ~(1u << 15);
+    if (species == SPECIES_ARCANINE_HISUIAN)
+        mask &= ~(1u << 31); // Shared outline on the icon.
     for (u8 i = 0; i < ARRAY_COUNT(layers); ++i)
     {
         if (mask & (1u << i))
@@ -2853,5 +2856,8 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
         else
             layers[i] = RGB_BLACK;
     }
-    return ApplyPaletteTint(id, shiny, palette, SPECIES_NONE, layers, normalizePrimary, output);
+    // The Hisuian icons use gray and olive shades for the same stone mane.
+    u16 tintSpecies = species == SPECIES_GROWLITHE_HISUIAN || species == SPECIES_ARCANINE_HISUIAN
+        ? species : SPECIES_NONE;
+    return ApplyPaletteTint(id, shiny, palette, tintSpecies, layers, normalizePrimary, output);
 }
