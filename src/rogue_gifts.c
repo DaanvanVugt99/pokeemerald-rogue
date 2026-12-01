@@ -2769,6 +2769,10 @@ static u8 ModifyShinyType(u8 type)
 // Battle sprites share palette indices across frames and front/back views.
 static const u16 *GetBattleTintLayers(u16 species)
 {
+    static const u16 absol[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
+    };
     static const u16 starly[16] = {
         [3] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED,
         [1] = RGB_GREEN, [13] = RGB_GREEN,
@@ -2784,6 +2788,7 @@ static const u16 *GetBattleTintLayers(u16 species)
     };
     switch (species)
     {
+    case SPECIES_ABSOL: return absol;
     case SPECIES_STARLY: return starly;
     case SPECIES_STARAVIA: return staravia;
     case SPECIES_STARAPTOR: return staraptor;
@@ -2823,6 +2828,19 @@ bool8 RogueGift_TryApplyPaletteModify(u32 id, bool8 isShiny, u16 const* inputPal
         {
             Rogue_GenerateLayerPaletteByHue(inputPal, inputPal, layerPal);
             layers = layerPal;
+        }
+        // White has no hue. Use the coat's brightness ramp so its blue-grey
+        // shadows follow the chosen tint instead of rotating to another hue.
+        u16 coatPalette[16];
+        if (battleSpriteSpecies == SPECIES_ABSOL && type1 != TYPE_NONE)
+        {
+            for (u8 i = 0; i < ARRAY_COUNT(coatPalette); ++i)
+            {
+                u16 color = inputPal[i];
+                u8 value = max(GET_R(color), max(GET_G(color), GET_B(color)));
+                coatPalette[i] = layers[i] == RGB_RED ? RGB(value, value, value) : color;
+            }
+            inputPal = coatPalette;
         }
         Rogue_GenerateWhitePointsPerLayers(inputPal, layers, layerWhitePoints, gDefaultPaletteLayerMasks);
         Rogue_ModifyPaletteByLayersHueShift(inputPal, layers, layerWhitePoints, outputPal, gDefaultPaletteLayerMasks, colorsToApply);

@@ -88,6 +88,22 @@ static RogueGiftId DynamicTypeCustomMonId(u32 type, u32 typeSlot, u32 typeMoveCh
         | (rarity << 26) | (TEST_FORMAT_MON_TYPE << 28), move1, move2);
 }
 
+TEST("Absol Psychic tint separates the white fur and dark markings")
+{
+    for (u8 layer = 0; layer < 2; ++layer)
+    {
+        u16 palette[16];
+        u32 otId = DynamicTypeCustomMonId(TYPE_PSYCHIC, layer, 0, MOVE_NONE, MOVE_NONE, ABILITY_NONE);
+        const u32 *spritePal = GetMonSpritePalFromSpecies(SPECIES_ABSOL, MON_MALE, FALSE, otId);
+        EXPECT(Rogue_ModifyPaletteDecompress(spritePal, palette));
+        EXPECT_EQ(palette[7], layer == 0 ? 32029 : RGB_WHITE); // coat highlight
+        EXPECT_EQ(palette[9], layer == 0 ? 25848 : 27350); // coat shadow
+        EXPECT_EQ(palette[3], layer == 1 ? 32029 : 21998); // horn highlight
+        EXPECT_EQ(palette[5], RGB_BLACK); // outline
+        EXPECT_EQ(palette[12], 4281); // eye
+    }
+}
+
 TEST("Starly family Fairy battle palettes match the approved secondary masks")
 {
     static const struct {
