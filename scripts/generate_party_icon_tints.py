@@ -142,6 +142,9 @@ def project(front_path, icon_path, battle_palette, icon_palette, layers):
 # Hand-mapped when the small icon shares too few colors for spatial projection.
 # Values are the primary and secondary icon palette slots, respectively.
 ICON_REGION_OVERRIDES = {
+    "SPECIES_CUBONE": ((6, 7), (1, 2, 3)),             # Brown hide / bone.
+    "SPECIES_MAROWAK": ((6, 7), (1, 2, 3)),            # Brown hide / bone.
+    "SPECIES_MAROWAK_ALOLAN": ((1,), (2, 3)),          # Dark hide / bone. Keep flames green.
     "SPECIES_ESPEON": ((11, 12), (1, 4, 10)),          # Coat / ear interiors and gem.
     "SPECIES_CASTFORM_SANDY": ((14,), (1, 2)),         # Sand funnel / face.
     "SPECIES_CLEFABLE": ((10, 11), (6, 14)),           # Body / wings and ear tips.

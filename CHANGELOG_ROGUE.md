@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Split Unique tints on Cubone and both Marowak forms between the body and bone equipment.
+
 - Added separate Unique tint regions for Espeon, Sandy Castform, Clefable, Dusk Lycanroc, and Combat Breed Tauros.
 
 - Added separate Unique tint regions for Beartic, Glaceon, Quagsire, Kantonian Zapdos, and Rainy Castform.

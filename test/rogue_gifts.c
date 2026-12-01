@@ -183,9 +183,26 @@ TEST("Unique tint materials preserve Clefairy's dark ears and light coat")
     EXPECT(GET_B(battle[0][14]) < GET_B(battle[0][11]));
 }
 
+TEST("Unique tint materials keep Cubone's skull and club together on a Steel secondary roll")
+{
+    u16 tinted[16];
+    u32 id = DynamicTypeCustomMonId(TYPE_STEEL, 1, 0, MOVE_NONE, MOVE_NONE, ABILITY_NONE);
+    const u32 *source = GetMonSpritePalFromSpecies(SPECIES_CUBONE, MON_MALE, FALSE, id);
+    EXPECT(Rogue_ModifyPaletteDecompress(source, tinted));
+    EXPECT_EQ(GET_R(tinted[5]), GET_G(tinted[5])); // Bright bone on both skull and club.
+    EXPECT_EQ(GET_G(tinted[5]), GET_B(tinted[5]));
+    EXPECT(GET_R(tinted[5]) < 31);
+    EXPECT_EQ(tinted[7], RGB(GET_R(tinted[7]), GET_R(tinted[7]), GET_R(tinted[7])));
+    EXPECT(GET_R(tinted[7]) < GET_R(tinted[5]));
+    EXPECT_EQ(tinted[3], RGB(18, 13, 11)); // Brown hide shadow.
+}
+
 TEST("Unique tint materials keep revised party icons split on visible features")
 {
     static const struct { u16 species; u8 primary, secondary; } cases[] = {
+        { SPECIES_CUBONE, 7, 3 },
+        { SPECIES_MAROWAK, 7, 3 },
+        { SPECIES_MAROWAK_ALOLAN, 1, 3 },
         { SPECIES_ESPEON, 12, 4 },
         { SPECIES_CASTFORM_SANDY, 14, 2 },
         { SPECIES_CLEFABLE, 11, 6 },
