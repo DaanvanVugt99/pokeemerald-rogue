@@ -159,6 +159,54 @@ static const u16 *GetBattleTintLayers(u16 species)
         [7] = RGB_RED, [9] = RGB_RED, [11] = RGB_RED,
         [6] = RGB_GREEN, [8] = RGB_GREEN, [15] = RGB_GREEN,
     };
+    static const u16 swablu[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
+    };
+    static const u16 altaria[16] = {
+        [1] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
+        [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
+    };
+    static const u16 psyduck[16] = {
+        [11] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
+    };
+    static const u16 krabby[16] = {
+        [11] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [4] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN,
+    };
+    static const u16 kingler[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
+        [5] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [10] = RGB_GREEN,
+        [11] = RGB_GREEN,
+    };
+    static const u16 abra[16] = {
+        [9] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED,
+        [14] = RGB_RED,
+        [4] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN,
+    };
+    static const u16 budew[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [12] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN,
+    };
+    static const u16 elekid[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [10] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [11] = RGB_GREEN,
+    };
+    static const u16 poliwhirl[16] = {
+        [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [8] = RGB_GREEN,
+        [9] = RGB_GREEN,
+    };
+    static const u16 poliwrath[16] = {
+        [7] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [8] = RGB_GREEN,
+        [9] = RGB_GREEN,
+    };
+    static const u16 kakuna[16] = {
+        [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
+        [7] = RGB_RED,
+    };
     switch (species)
     {
     case SPECIES_DREEPY: return dreepy;
@@ -180,6 +228,17 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_WEEDLE: return weedle;
     case SPECIES_DRATINI: return dratini;
     case SPECIES_RIBOMBEE: return ribombee;
+    case SPECIES_SWABLU: return swablu;
+    case SPECIES_ALTARIA: return altaria;
+    case SPECIES_PSYDUCK: return psyduck;
+    case SPECIES_KRABBY: return krabby;
+    case SPECIES_KINGLER: return kingler;
+    case SPECIES_ABRA: return abra;
+    case SPECIES_BUDEW: return budew;
+    case SPECIES_ELEKID: return elekid;
+    case SPECIES_POLIWHIRL: return poliwhirl;
+    case SPECIES_POLIWRATH: return poliwrath;
+    case SPECIES_KAKUNA: return kakuna;
     case SPECIES_TORCHIC: return torchic;
     case SPECIES_COMBUSKEN: return combusken;
     case SPECIES_BLAZIKEN: return blaziken;

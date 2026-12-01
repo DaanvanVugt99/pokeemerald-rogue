@@ -2772,7 +2772,11 @@ static u8 ModifyShinyType(u8 type)
 // These species use one brightness ramp for the secondary material on both sprites and icons.
 static bool8 HasSharedSecondaryTintRamp(u16 species)
 {
-    return species == SPECIES_CHIEN_PAO || species == SPECIES_SAWSBUCK_WINTER
+    return species == SPECIES_SWABLU || species == SPECIES_ALTARIA
+        || species == SPECIES_PSYDUCK || species == SPECIES_KRABBY
+        || species == SPECIES_KINGLER || species == SPECIES_ABRA || species == SPECIES_BUDEW
+        || species == SPECIES_ELEKID || species == SPECIES_POLIWHIRL || species == SPECIES_POLIWRATH
+        || species == SPECIES_CHIEN_PAO || species == SPECIES_SAWSBUCK_WINTER
         || species == SPECIES_DRATINI || species == SPECIES_RIBOMBEE
         || species == SPECIES_SCORBUNNY || species == SPECIES_RABOOT
         || species == SPECIES_CINDERACE || species == SPECIES_CINDERACE_GIGANTAMAX
@@ -2784,6 +2788,13 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
 {
     u8 type1 = RogueGift_GetCustomMonType(id, 0);
     u8 type2 = RogueGift_GetCustomMonType(id, 1);
+
+    // Kakuna has one continuous shell. Either Unique slot colors that shell.
+    if (battleSpriteSpecies == SPECIES_KAKUNA && type1 == TYPE_NONE)
+    {
+        type1 = type2;
+        type2 = TYPE_NONE;
+    }
 
     if(type1 != TYPE_NONE || type2 != TYPE_NONE)
     {
@@ -2852,12 +2863,20 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
 {
     u32 mask = GetPartyIconTintMask(species, gender);
     u16 layers[16];
-    bool8 normalizePrimary = species == SPECIES_DREEPY || species == SPECIES_DRAGAPULT || species == SPECIES_PYUKUMUKU;
+    bool8 normalizePrimary = species == SPECIES_KAKUNA || species == SPECIES_ABRA
+        || species == SPECIES_DREEPY || species == SPECIES_DRAGAPULT || species == SPECIES_PYUKUMUKU;
     // Dragapult's darkest icon shade also outlines the entire silhouette.
     if (species == SPECIES_DRAGAPULT)
         mask &= ~(1u << 15);
+    // The bill and webbed feet share this shadow on Psyduck's icon.
+    if (species == SPECIES_PSYDUCK)
+        mask = (mask & ~(1u << 12)) | (1u << 28);
     if (species == SPECIES_ARCANINE_HISUIAN)
         mask &= ~(1u << 31); // Shared outline on the icon.
+    if (species == SPECIES_ABRA)
+        mask = (mask & ~(1u << 6)) | (1u << 22); // Brown shoulder and chest plates.
+    if (species == SPECIES_KAKUNA)
+        mask &= ~(1u << 3); // White eye highlight.
     for (u8 i = 0; i < ARRAY_COUNT(layers); ++i)
     {
         if (mask & (1u << i))
@@ -2868,6 +2887,6 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
             layers[i] = RGB_BLACK;
     }
     // These icon layers also mix neutral and colored shades of one material.
-    u16 tintSpecies = HasSharedSecondaryTintRamp(species) ? species : SPECIES_NONE;
+    u16 tintSpecies = (HasSharedSecondaryTintRamp(species) || species == SPECIES_KAKUNA) ? species : SPECIES_NONE;
     return ApplyPaletteTint(id, shiny, palette, tintSpecies, layers, normalizePrimary, output);
 }

@@ -89,6 +89,25 @@ static RogueGiftId DynamicTypeCustomMonId(u32 type, u32 typeSlot, u32 typeMoveCh
         | (rarity << 26) | (TEST_FORMAT_MON_TYPE << 28), move1, move2);
 }
 
+TEST("Kakuna uses the full shell for either Unique tint slot")
+{
+    u16 battle[2][16], icon[2][16];
+    for (u8 layer = 0; layer < 2; ++layer)
+    {
+        u32 id = DynamicTypeCustomMonId(TYPE_WATER, layer, 0, MOVE_NONE, MOVE_NONE, ABILITY_NONE);
+        const u32 *source = GetMonSpritePalFromSpecies(SPECIES_KAKUNA, MON_MALE, FALSE, id);
+        EXPECT(Rogue_ModifyPaletteDecompress(source, battle[layer]));
+        EXPECT(GetColoredMonIconPalette(SPECIES_KAKUNA, 0, MON_MALE, FALSE, id, icon[layer]) == icon[layer]);
+    }
+    EXPECT(battle[1][3] != RGB(30, 25, 6));
+    EXPECT(icon[1][9] != gMonIconPaletteTable[2].data[9]);
+    for (u8 i = 0; i < 16; ++i)
+    {
+        EXPECT_EQ(battle[0][i], battle[1][i]);
+        EXPECT_EQ(icon[0][i], icon[1][i]);
+    }
+}
+
 TEST("Unique party icons match the battle split on the Ralts line")
 {
     static const u16 species[] = {SPECIES_RALTS, SPECIES_KIRLIA, SPECIES_GARDEVOIR};

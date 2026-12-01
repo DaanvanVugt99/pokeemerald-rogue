@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Added distinct secondary Unique tints to Swablu, Altaria, Psyduck, Krabby, Kingler, Abra, Budew, Elekid, Poliwhirl, and Poliwrath. Either tint roll colors Kakuna’s whole shell.
+
 - Updated Unique tint regions for Chien-Pao, Winter Sawsbuck, Weedle, Dratini, and Ribombee.
 
 - Scorbunny, Raboot, and both Cinderace forms now use their pale fur for the secondary Unique tint.
