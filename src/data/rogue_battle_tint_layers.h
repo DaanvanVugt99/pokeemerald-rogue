@@ -200,6 +200,64 @@ static const u16 *GetBattleTintLayers(u16 species)
         [3] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [11] = RGB_RED,
         [4] = RGB_GREEN, [10] = RGB_GREEN, [12] = RGB_GREEN,
     };
+    static const u16 piloswine[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED,
+        [14] = RGB_RED,
+    };
+    static const u16 swinub[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
+    };
+    static const u16 suicune[16] = {
+        [1] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [13] = RGB_RED,
+        [5] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN,
+    };
+    static const u16 ponyta[16] = {
+        [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
+        [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
+    };
+    static const u16 rapidash[16] = {
+        [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
+        [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
+    };
+    static const u16 charizard[16] = {
+        [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
+        [5] = RGB_GREEN, [6] = RGB_GREEN, [11] = RGB_GREEN,
+        [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 charizardMegaY[16] = {
+        [1] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [15] = RGB_RED,
+        [3] = RGB_GREEN, [7] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+        [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN,
+    };
+    static const u16 charmander[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
+        [4] = RGB_GREEN, [5] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 charmeleon[16] = {
+        [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
+        [8] = RGB_GREEN, [9] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN,
+        [15] = RGB_GREEN,
+    };
+    static const u16 oricorioPomPom[16] = {
+        [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [7] = RGB_GREEN,
+    };
+    static const u16 sneaselHisuian[16] = {
+        [2] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED,
+        [7] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 sneasler[16] = {
+        [2] = RGB_RED, [4] = RGB_RED, [6] = RGB_RED,
+        [1] = RGB_GREEN, [3] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 sneasel[16] = {
+        [3] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED, [8] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [4] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 weavile[16] = {
+        [9] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [15] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
+    };
     static const u16 trapinch[16] = {
         [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
     };
@@ -458,6 +516,14 @@ static const u16 *GetBattleTintLayers(u16 species)
     if (species >= SPECIES_UNOWN_B && species <= SPECIES_UNOWN_QMARK)
         return unown;
 
+    if (species == SPECIES_SNEASEL_HISUIAN)
+        return sneaselHisuian;
+    if (species == SPECIES_SNEASLER)
+        return sneasler;
+    if (species == SPECIES_SNEASEL)
+        return sneasel;
+    if (species == SPECIES_WEAVILE)
+        return weavile;
     switch (species)
     {
     case SPECIES_DREEPY: return dreepy;
@@ -537,6 +603,16 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_VENUSAUR: return venusaur;
     case SPECIES_VENUSAUR_MEGA: return venusaurMega;
     case SPECIES_VENUSAUR_GIGANTAMAX: return venusaurGigantamax;
+    case SPECIES_PILOSWINE: return piloswine;
+    case SPECIES_SWINUB: return swinub;
+    case SPECIES_SUICUNE: return suicune;
+    case SPECIES_PONYTA: return ponyta;
+    case SPECIES_RAPIDASH: return rapidash;
+    case SPECIES_CHARIZARD: return charizard;
+    case SPECIES_CHARIZARD_MEGA_Y: return charizardMegaY;
+    case SPECIES_CHARMANDER: return charmander;
+    case SPECIES_CHARMELEON: return charmeleon;
+    case SPECIES_ORICORIO_POM_POM: return oricorioPomPom;
     case SPECIES_TRAPINCH: return trapinch;
     case SPECIES_VIBRAVA: return vibrava;
     case SPECIES_FLYGON: return flygon;

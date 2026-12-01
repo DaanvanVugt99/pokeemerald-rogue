@@ -212,6 +212,24 @@ TEST("Ditto uses two distinct whole-body Unique shades on its sprite and icon")
     EXPECT_EQ(battle[0][6], battle[1][6]);
 }
 
+TEST("Unique tint materials keep Swinub stripes on the coat and Charmander highlights on the face")
+{
+    u16 fur[2][16], icon[2][16], skin[2][16];
+    for (u8 slot = 0; slot < 2; ++slot)
+    {
+        u32 id = DynamicTypeCustomMonId(TYPE_WATER, slot, 0, MOVE_NONE, MOVE_NONE, ABILITY_NONE);
+        EXPECT(Rogue_ModifyPaletteDecompress(GetMonSpritePalFromSpecies(SPECIES_SWINUB, MON_MALE, FALSE, id), fur[slot]));
+        EXPECT(GetColoredMonIconPalette(SPECIES_SWINUB, 0, MON_MALE, FALSE, id, icon[slot]) == icon[slot]);
+        EXPECT(Rogue_ModifyPaletteDecompress(GetMonSpritePalFromSpecies(SPECIES_CHARMANDER, MON_MALE, FALSE, id), skin[slot]));
+    }
+    EXPECT(fur[0][3] != fur[1][3]);
+    EXPECT(fur[0][5] != fur[1][5]);
+    EXPECT(icon[0][6] != icon[1][6]);
+    EXPECT(icon[0][7] != icon[1][7]);
+    EXPECT_EQ(skin[1][6], RGB(31, 24, 12));
+    EXPECT(skin[0][6] != skin[1][6]);
+}
+
 TEST("Unique tint materials keep revised party icons split on visible features")
 {
     static const struct { u16 species; u8 primary, secondary; } cases[] = {
@@ -234,6 +252,18 @@ TEST("Unique tint materials keep revised party icons split on visible features")
         { SPECIES_VENUSAUR, 11, 7 },
         { SPECIES_VENUSAUR_MEGA, 11, 7 },
         { SPECIES_VENUSAUR_GIGANTAMAX, 8, 6 },
+        { SPECIES_SUICUNE, 4, 11 },
+        { SPECIES_PONYTA, 3, 8 },
+        { SPECIES_RAPIDASH, 3, 8 },
+        { SPECIES_CHARMANDER, 6, 4 },
+        { SPECIES_CHARIZARD, 6, 11 },
+        { SPECIES_CHARIZARD_MEGA_Y, 6, 11 },
+        { SPECIES_CHARMELEON, 6, 4 },
+        { SPECIES_ORICORIO_POM_POM, 9, 5 },
+        { SPECIES_SNEASEL_HISUIAN, 1, 8 },
+        { SPECIES_SNEASLER, 4, 1 },
+        { SPECIES_SNEASEL, 1, 6 },
+        { SPECIES_WEAVILE, 1, 6 },
         { SPECIES_VIBRAVA, 11, 5 },
         { SPECIES_FLYGON, 5, 13 },
         { SPECIES_MISMAGIUS, 11, 12 },

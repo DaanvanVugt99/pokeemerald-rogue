@@ -2799,7 +2799,13 @@ static u8 ModifyShinyType(u8 type)
 // Normalize each material separately on both battle sprites and icons.
 static bool8 HasSharedTintRamps(u16 species)
 {
-    return species == SPECIES_BULBASAUR || species == SPECIES_IVYSAUR || species == SPECIES_VENUSAUR
+    return species == SPECIES_SNEASEL || species == SPECIES_WEAVILE
+        || species == SPECIES_SNEASEL_HISUIAN || species == SPECIES_SNEASLER
+        || species == SPECIES_PILOSWINE || species == SPECIES_SWINUB || species == SPECIES_SUICUNE
+        || species == SPECIES_PONYTA || species == SPECIES_RAPIDASH || species == SPECIES_CHARMANDER
+        || species == SPECIES_CHARMELEON || species == SPECIES_CHARIZARD || species == SPECIES_CHARIZARD_MEGA_Y
+        || species == SPECIES_ORICORIO_POM_POM
+        || species == SPECIES_BULBASAUR || species == SPECIES_IVYSAUR || species == SPECIES_VENUSAUR
         || species == SPECIES_VENUSAUR_MEGA || species == SPECIES_VENUSAUR_GIGANTAMAX
         || species == SPECIES_BUNNELBY || species == SPECIES_DIGGERSBY || species == SPECIES_FLITTLE
         || species == SPECIES_ESPATHRA || species == SPECIES_ALAKAZAM_MEGA || species == SPECIES_KARTANA
