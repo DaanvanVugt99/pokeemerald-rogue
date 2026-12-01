@@ -2769,6 +2769,17 @@ static u8 ModifyShinyType(u8 type)
 // Battle sprites share palette indices across frames and front/back views.
 #include "data/rogue_battle_tint_layers.h"
 
+// These species use one brightness ramp for the secondary material on both sprites and icons.
+static bool8 HasSharedSecondaryTintRamp(u16 species)
+{
+    return species == SPECIES_CHIEN_PAO || species == SPECIES_SAWSBUCK_WINTER
+        || species == SPECIES_DRATINI || species == SPECIES_RIBOMBEE
+        || species == SPECIES_SCORBUNNY || species == SPECIES_RABOOT
+        || species == SPECIES_CINDERACE || species == SPECIES_CINDERACE_GIGANTAMAX
+        || species == SPECIES_SWIRLIX || species == SPECIES_SLURPUFF
+        || species == SPECIES_GROWLITHE_HISUIAN || species == SPECIES_ARCANINE_HISUIAN;
+}
+
 static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 battleSpriteSpecies, const u16 *layers, bool8 normalizePrimary, u16* outputPal)
 {
     u8 type1 = RogueGift_GetCustomMonType(id, 0);
@@ -2808,8 +2819,7 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
          || battleSpriteSpecies == SPECIES_FROSLASS || battleSpriteSpecies == SPECIES_FROSLASS_MEGA))
             valueLayer = RGB_RED;
         else if (type2 != TYPE_NONE && (battleSpriteSpecies == SPECIES_SNORUNT
-              || battleSpriteSpecies == SPECIES_SWIRLIX || battleSpriteSpecies == SPECIES_SLURPUFF
-              || battleSpriteSpecies == SPECIES_GROWLITHE_HISUIAN || battleSpriteSpecies == SPECIES_ARCANINE_HISUIAN
+              || HasSharedSecondaryTintRamp(battleSpriteSpecies)
               || battleSpriteSpecies == SPECIES_DRAKLOAK || battleSpriteSpecies == SPECIES_DRAGAPULT
               || battleSpriteSpecies == SPECIES_SANDYGAST || battleSpriteSpecies == SPECIES_PALOSSAND))
             valueLayer = RGB_GREEN;
@@ -2858,8 +2868,6 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
             layers[i] = RGB_BLACK;
     }
     // These icon layers also mix neutral and colored shades of one material.
-    u16 tintSpecies = species == SPECIES_SWIRLIX || species == SPECIES_SLURPUFF
-        || species == SPECIES_GROWLITHE_HISUIAN || species == SPECIES_ARCANINE_HISUIAN
-        ? species : SPECIES_NONE;
+    u16 tintSpecies = HasSharedSecondaryTintRamp(species) ? species : SPECIES_NONE;
     return ApplyPaletteTint(id, shiny, palette, tintSpecies, layers, normalizePrimary, output);
 }

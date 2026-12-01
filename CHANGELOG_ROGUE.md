@@ -5,6 +5,10 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Updated Unique tint regions for Chien-Pao, Winter Sawsbuck, Weedle, Dratini, and Ribombee.
+
+- Scorbunny, Raboot, and both Cinderace forms now use their pale fur for the secondary Unique tint.
+
 - Unique Pokémon party icons now match their species’ battle tint regions using color and position, including form and gender differences.
 - Ice Body now has a 10% chance to freeze a contact attacker and still restores 1/16 max HP each turn in hail or snow.
 - Updated Unique battle-sprite tints for Starly, Staravia, Staraptor.
