@@ -2794,10 +2794,20 @@ static const u16 *GetBattleTintLayers(u16 species)
         [4] = RGB_RED, [7] = RGB_RED, [10] = RGB_RED,
         [3] = RGB_GREEN, [6] = RGB_GREEN,
     };
+    static const u16 litleo[16] = {
+        [2] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED,
+        [1] = RGB_GREEN, [3] = RGB_GREEN, [6] = RGB_GREEN,
+    };
+    static const u16 pyroar[16] = {
+        [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [15] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN,
+    };
     switch (species)
     {
     case SPECIES_SEALEO: return sealeo;
     case SPECIES_WALREIN: return walrein;
+    case SPECIES_LITLEO: return litleo;
+    case SPECIES_PYROAR: return pyroar;
     case SPECIES_ABSOL: return absol;
     case SPECIES_STARLY: return starly;
     case SPECIES_STARAVIA: return staravia;
