@@ -2799,7 +2799,8 @@ static u8 ModifyShinyType(u8 type)
 // Normalize each material separately on both battle sprites and icons.
 static bool8 HasSharedTintRamps(u16 species)
 {
-    return species == SPECIES_CUBONE || species == SPECIES_MAROWAK || species == SPECIES_MAROWAK_ALOLAN
+    return species == SPECIES_CASTFORM_NORMAL || species == SPECIES_GEODUDE_ALOLAN || species == SPECIES_RESHIRAM
+        || species == SPECIES_CUBONE || species == SPECIES_MAROWAK || species == SPECIES_MAROWAK_ALOLAN
         || species == SPECIES_ESPEON || species == SPECIES_CASTFORM_SANDY
         || species == SPECIES_CLEFABLE || species == SPECIES_LYCANROC_DUSK
         || species == SPECIES_TAUROS_PALDEAN_COMBAT_BREED;

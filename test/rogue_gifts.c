@@ -197,11 +197,30 @@ TEST("Unique tint materials keep Cubone's skull and club together on a Steel sec
     EXPECT_EQ(tinted[3], RGB(18, 13, 11)); // Brown hide shadow.
 }
 
+TEST("Ditto uses two distinct whole-body Unique shades on its sprite and icon")
+{
+    u16 battle[2][16], icon[2][16];
+    for (u8 slot = 0; slot < 2; ++slot)
+    {
+        u32 id = DynamicTypeCustomMonId(TYPE_WATER, slot, 0, MOVE_NONE, MOVE_NONE, ABILITY_NONE);
+        const u32 *source = GetMonSpritePalFromSpecies(SPECIES_DITTO, MON_MALE, FALSE, id);
+        EXPECT(Rogue_ModifyPaletteDecompress(source, battle[slot]));
+        EXPECT(GetColoredMonIconPalette(SPECIES_DITTO, 0, MON_MALE, FALSE, id, icon[slot]) == icon[slot]);
+    }
+    EXPECT(battle[0][1] != battle[1][1]);
+    EXPECT(icon[0][12] != icon[1][12]);
+    EXPECT_EQ(battle[0][6], battle[1][6]);
+}
+
 TEST("Unique tint materials keep revised party icons split on visible features")
 {
     static const struct { u16 species; u8 primary, secondary; } cases[] = {
         { SPECIES_BLITZLE, 1, 8 },
         { SPECIES_ZEBSTRIKA, 1, 8 },
+        { SPECIES_UNOWN, 1, 3 },
+        { SPECIES_CASTFORM_NORMAL, 2, 3 },
+        { SPECIES_GEODUDE_ALOLAN, 2, 14 },
+        { SPECIES_RESHIRAM, 3, 2 },
         { SPECIES_CUBONE, 7, 3 },
         { SPECIES_MAROWAK, 7, 3 },
         { SPECIES_MAROWAK_ALOLAN, 1, 3 },

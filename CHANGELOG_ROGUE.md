@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Updated Unique tints for normal Castform, Alolan Geodude, Reshiram, and every Unown glyph. Ditto uses two whole-body shades.
+
 - Blitzle and Zebstrika now use their dark coats for primary Unique tints and retain their secondary inspection flash.
 
 - The Pokédex move list now uses violet for Unique and amber for Evo. prefixes.

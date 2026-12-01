@@ -142,6 +142,10 @@ def project(front_path, icon_path, battle_palette, icon_palette, layers):
 # Hand-mapped when the small icon shares too few colors for spatial projection.
 # Values are the primary and secondary icon palette slots, respectively.
 ICON_REGION_OVERRIDES = {
+    "SPECIES_CASTFORM_NORMAL": ((1, 2), (3,)),        # Cloud body / white face.
+    "SPECIES_GEODUDE_ALOLAN": ((1, 2), (14,)),      # Stone / iron filings (shared dark gray).
+    "SPECIES_RESHIRAM": ((3, 8, 12), (2,)),         # White plumage / tail and ring accents.
+    "SPECIES_DITTO": ((3, 11, 12), ()),             # Continuous gelatinous body.
     "SPECIES_BLITZLE": ((1, 14), (8, 9)),              # Dark coat / original electric accents.
     "SPECIES_ZEBSTRIKA": ((1, 14), (8, 9)),
     "SPECIES_CUBONE": ((6, 7), (1, 2, 3)),             # Brown hide / bone.
