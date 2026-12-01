@@ -2802,10 +2802,21 @@ static const u16 *GetBattleTintLayers(u16 species)
         [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [15] = RGB_RED,
         [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN,
     };
+    static const u16 sandygast[16] = {
+        [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
+        [5] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 palossand[16] = {
+        [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
+        [1] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
+        [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
+    };
     switch (species)
     {
     case SPECIES_SEALEO: return sealeo;
     case SPECIES_WALREIN: return walrein;
+    case SPECIES_SANDYGAST: return sandygast;
+    case SPECIES_PALOSSAND: return palossand;
     case SPECIES_LITLEO: return litleo;
     case SPECIES_PYROAR: return pyroar;
     case SPECIES_ABSOL: return absol;
@@ -2849,18 +2860,22 @@ bool8 RogueGift_TryApplyPaletteModify(u32 id, bool8 isShiny, u16 const* inputPal
             Rogue_GenerateLayerPaletteByHue(inputPal, inputPal, layerPal);
             layers = layerPal;
         }
-        // White has no hue. Use the coat's brightness ramp so its blue-grey
-        // shadows follow the chosen tint instead of rotating to another hue.
-        u16 coatPalette[16];
+        // Treat these differently hued materials as one shaded tint ramp.
+        u16 valuePalette[16];
+        u16 valueLayer = RGB_BLACK;
         if (battleSpriteSpecies == SPECIES_ABSOL && type1 != TYPE_NONE)
+            valueLayer = RGB_RED;
+        else if ((battleSpriteSpecies == SPECIES_SANDYGAST || battleSpriteSpecies == SPECIES_PALOSSAND) && type2 != TYPE_NONE)
+            valueLayer = RGB_GREEN;
+        if (valueLayer != RGB_BLACK)
         {
-            for (u8 i = 0; i < ARRAY_COUNT(coatPalette); ++i)
+            for (u8 i = 0; i < ARRAY_COUNT(valuePalette); ++i)
             {
                 u16 color = inputPal[i];
                 u8 value = max(GET_R(color), max(GET_G(color), GET_B(color)));
-                coatPalette[i] = layers[i] == RGB_RED ? RGB(value, value, value) : color;
+                valuePalette[i] = layers[i] == valueLayer ? RGB(value, value, value) : color;
             }
-            inputPal = coatPalette;
+            inputPal = valuePalette;
         }
         Rogue_GenerateWhitePointsPerLayers(inputPal, layers, layerWhitePoints, gDefaultPaletteLayerMasks);
         Rogue_ModifyPaletteByLayersHueShift(inputPal, layers, layerWhitePoints, outputPal, gDefaultPaletteLayerMasks, colorsToApply);
