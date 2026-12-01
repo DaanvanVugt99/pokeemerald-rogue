@@ -139,6 +139,16 @@ def project(front_path, icon_path, battle_palette, icon_palette, layers):
     return mask
 
 
+# Hand-mapped when the small icon shares too few colors for spatial projection.
+# Values are the primary and secondary icon palette slots, respectively.
+ICON_REGION_OVERRIDES = {
+    "SPECIES_BEARTIC": ((1, 2, 3), (8, 9, 12)),       # Fur / icicle beard.
+    "SPECIES_GLACEON": ((12,), (8, 9)),                # Coat / dark markings.
+    "SPECIES_QUAGSIRE": ((3, 12, 13), (1, 9)),         # Skin / dorsal ridge.
+    "SPECIES_CASTFORM_RAINY": ((8, 9, 12, 13), (1, 2)), # Raindrop / cloud.
+}
+
+
 def generate(classify):
     graphics = (ROOT / "src/data/graphics/pokemon.h").read_text()
     paths = dict(re.findall(r'(gMon\w+)\[\]\s*=\s*INCBIN_U(?:8|32)\(\s*"([^"]+)"', graphics))
@@ -174,7 +184,11 @@ def generate(classify):
                     for _, slot in art.getcolors():
                         if slot and layers[slot]:
                             visible_layers[layers[slot]].add(slot)
-            mask = project(front, icon, palette, icon_palette, tuple(layers))
+            if name in ICON_REGION_OVERRIDES:
+                primary, secondary = ICON_REGION_OVERRIDES[name]
+                mask = sum(1 << slot for slot in primary) | sum(1 << (16 + slot) for slot in secondary)
+            else:
+                mask = project(front, icon, palette, icon_palette, tuple(layers))
             if not suffix:
                 normal[name] = mask
             elif mask != normal[name]:

@@ -183,6 +183,30 @@ TEST("Unique tint materials preserve Clefairy's dark ears and light coat")
     EXPECT(GET_B(battle[0][14]) < GET_B(battle[0][11]));
 }
 
+TEST("Unique tint materials keep the five revised party icons split on visible features")
+{
+    static const struct { u16 species; u8 primary, secondary; } cases[] = {
+        { SPECIES_BEARTIC, 3, 12 },
+        { SPECIES_GLACEON, 12, 9 },
+        { SPECIES_QUAGSIRE, 12, 9 },
+        { SPECIES_ZAPDOS, 5, 7 },
+        { SPECIES_CASTFORM_RAINY, 8, 2 },
+    };
+    for (u8 i = 0; i < ARRAY_COUNT(cases); ++i)
+    {
+        u16 tinted[16];
+        const u16 *base = GetColoredMonIconPalette(cases[i].species, 0, MON_FEMALE, FALSE, 0, tinted);
+        for (u8 slot = 0; slot < 2; ++slot)
+        {
+            u32 id = DynamicTypeCustomMonId(TYPE_FIRE, slot, 0, MOVE_NONE, MOVE_NONE, ABILITY_NONE);
+            EXPECT(GetColoredMonIconPalette(cases[i].species, 0, MON_FEMALE, FALSE, id, tinted) == tinted);
+            EXPECT_EQ(tinted[cases[i].primary] != base[cases[i].primary], slot == 0);
+            EXPECT_EQ(tinted[cases[i].secondary] != base[cases[i].secondary], slot == 1);
+            EXPECT_EQ(tinted[0], base[0]);
+        }
+    }
+}
+
 TEST("Unique party icons match the battle split on the Ralts line")
 {
     static const u16 species[] = {SPECIES_RALTS, SPECIES_KIRLIA, SPECIES_GARDEVOIR};

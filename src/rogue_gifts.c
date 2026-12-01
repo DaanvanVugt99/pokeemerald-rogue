@@ -2799,7 +2799,9 @@ static u8 ModifyShinyType(u8 type)
 // These species use one brightness ramp for the secondary material on both sprites and icons.
 static bool8 HasSharedSecondaryTintRamp(u16 species)
 {
-    return species == SPECIES_LYCANROC_MIDNIGHT || species == SPECIES_PERSIAN
+    return species == SPECIES_BEARTIC || species == SPECIES_GLACEON || species == SPECIES_QUAGSIRE
+        || species == SPECIES_ZAPDOS || species == SPECIES_CASTFORM_RAINY
+        || species == SPECIES_LYCANROC_MIDNIGHT || species == SPECIES_PERSIAN
         || species == SPECIES_GOLEM || species == SPECIES_CLEFAIRY
         || species == SPECIES_VULPIX || species == SPECIES_PIDGEY
         || species == SPECIES_MANKEY || species == SPECIES_OCTILLERY
@@ -2857,7 +2859,8 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
         // Treat these differently hued materials as one shaded tint ramp.
         u16 valuePalette[16];
         u16 valueLayer = RGB_BLACK;
-        if (colorsToApply[0] != RGB_ALPHA && (normalizePrimary || battleSpriteSpecies == SPECIES_CLEFAIRY || battleSpriteSpecies == SPECIES_ABSOL || battleSpriteSpecies == SPECIES_PYUKUMUKU
+        if (colorsToApply[0] != RGB_ALPHA && (normalizePrimary || battleSpriteSpecies == SPECIES_QUAGSIRE || battleSpriteSpecies == SPECIES_BEARTIC
+         || battleSpriteSpecies == SPECIES_CLEFAIRY || battleSpriteSpecies == SPECIES_ABSOL || battleSpriteSpecies == SPECIES_PYUKUMUKU
          || battleSpriteSpecies == SPECIES_FROSLASS || battleSpriteSpecies == SPECIES_FROSLASS_MEGA))
             valueLayer = RGB_RED;
         else if (type2 != TYPE_NONE && (battleSpriteSpecies == SPECIES_SNORUNT

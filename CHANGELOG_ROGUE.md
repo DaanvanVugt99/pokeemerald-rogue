@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Added separate Unique tint regions for Beartic, Glaceon, Quagsire, Kantonian Zapdos, and Rainy Castform.
+
 - Split regular Alakazam’s yellow fur and brown armor on both sprites and icons and added distinct regions for Clefairy, both Persian forms, Golem, and Midnight Lycanroc. Clefairy’s primary tint covers its pale coat and its secondary tint covers its darker ear tips.
 
 - Pokémon with a single tintable region now use two whole-body Unique shades per type on battle sprites and party icons. Aligned breast, limb, and flank tints across the Pidgey, Mankey, and Remoraid families.
