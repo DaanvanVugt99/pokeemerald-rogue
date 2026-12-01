@@ -433,7 +433,7 @@ u16 const* FollowMon_GetGraphicsForPalSlot(u16 palSlot)
 
         // Classify the overworld palette directly. Its color layout does not
         // necessarily match the corresponding battle sprite palette.
-        if(RogueGift_TryApplyPaletteModify(customMonId, isShiny, objectEventPal, NULL, outputPal))
+        if(RogueGift_TryApplyPaletteModify(customMonId, isShiny, objectEventPal, SPECIES_NONE, outputPal))
             return outputPal;
     }
 

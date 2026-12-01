@@ -2766,7 +2766,32 @@ static u8 ModifyShinyType(u8 type)
     return type;
 }
 
-bool8 RogueGift_TryApplyPaletteModify(u32 id, bool8 isShiny, u16 const* inputPal, u16 const* layerRefPal, u16* outputPal)
+// Battle sprites share palette indices across frames and front/back views.
+static const u16 *GetBattleTintLayers(u16 species)
+{
+    static const u16 starly[16] = {
+        [3] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED,
+        [1] = RGB_GREEN, [13] = RGB_GREEN,
+    };
+    static const u16 staravia[16] = {
+        [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [4] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
+    };
+    static const u16 staraptor[16] = {
+        [5] = RGB_RED, [6] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
+        [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [4] = RGB_GREEN, [7] = RGB_GREEN,
+    };
+    switch (species)
+    {
+    case SPECIES_STARLY: return starly;
+    case SPECIES_STARAVIA: return staravia;
+    case SPECIES_STARAPTOR: return staraptor;
+    default: return NULL;
+    }
+}
+
+bool8 RogueGift_TryApplyPaletteModify(u32 id, bool8 isShiny, u16 const* inputPal, u16 battleSpriteSpecies, u16* outputPal)
 {
     u8 type1 = RogueGift_GetCustomMonType(id, 0);
     u8 type2 = RogueGift_GetCustomMonType(id, 1);
@@ -2793,19 +2818,14 @@ bool8 RogueGift_TryApplyPaletteModify(u32 id, bool8 isShiny, u16 const* inputPal
         if(type2 != TYPE_NONE)
             colorsToApply[1] = sTypeTintColors[type2];
 
-        if(layerRefPal == NULL)
+        const u16 *layers = GetBattleTintLayers(battleSpriteSpecies);
+        if (layers == NULL)
         {
             Rogue_GenerateLayerPaletteByHue(inputPal, inputPal, layerPal);
-            Rogue_GenerateWhitePointsPerLayers(inputPal, layerPal, layerWhitePoints, gDefaultPaletteLayerMasks);
+            layers = layerPal;
         }
-        else
-        {
-            Rogue_GenerateLayerPaletteByHue(layerRefPal, layerRefPal, layerPal);
-            Rogue_GenerateWhitePointsPerLayers(layerRefPal, layerPal, layerWhitePoints, gDefaultPaletteLayerMasks);
-            Rogue_GenerateLayerPaletteByHue(inputPal, layerRefPal, layerPal);
-        }
-
-        Rogue_ModifyPaletteByLayersHueShift(inputPal, layerPal, layerWhitePoints, outputPal, gDefaultPaletteLayerMasks, colorsToApply);
+        Rogue_GenerateWhitePointsPerLayers(inputPal, layers, layerWhitePoints, gDefaultPaletteLayerMasks);
+        Rogue_ModifyPaletteByLayersHueShift(inputPal, layers, layerWhitePoints, outputPal, gDefaultPaletteLayerMasks, colorsToApply);
         return TRUE;
     }
 

@@ -155,6 +155,7 @@ struct RogueUniqueMonPalette
     u16 tempPalette[16];
     u32 customMonId;
     const u32 *compressedPal;
+    u16 species;
     bool8 isShiny;
     bool8 valid;
 };
@@ -1834,6 +1835,7 @@ const u32 *Rogue_ModifyMonCompressedPalette(const u32 *compressedPal, u16 specie
         // the most recent result keyed by its source palette and custom data.
         if(gRogueLocal.uniqueMonPalette.valid
          && gRogueLocal.uniqueMonPalette.customMonId == customMonId
+         && gRogueLocal.uniqueMonPalette.species == species
          && gRogueLocal.uniqueMonPalette.compressedPal == compressedPal
          && gRogueLocal.uniqueMonPalette.isShiny == isShiny)
             return gMonPalette_FrontPlaceholder;
@@ -1841,9 +1843,10 @@ const u32 *Rogue_ModifyMonCompressedPalette(const u32 *compressedPal, u16 specie
         u16 const *inputPal = (u16 const*)&gPaletteDecompressionBuffer[0];
         LZ77UnCompWram(compressedPal, gPaletteDecompressionBuffer);
 
-        if(RogueGift_TryApplyPaletteModify(customMonId, isShiny, inputPal, NULL, gRogueLocal.uniqueMonPalette.tempPalette))
+        if(RogueGift_TryApplyPaletteModify(customMonId, isShiny, inputPal, species, gRogueLocal.uniqueMonPalette.tempPalette))
         {
             gRogueLocal.uniqueMonPalette.customMonId = customMonId;
+            gRogueLocal.uniqueMonPalette.species = species;
             gRogueLocal.uniqueMonPalette.compressedPal = compressedPal;
             gRogueLocal.uniqueMonPalette.isShiny = isShiny;
             gRogueLocal.uniqueMonPalette.valid = TRUE;

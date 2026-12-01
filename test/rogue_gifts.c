@@ -88,6 +88,27 @@ static RogueGiftId DynamicTypeCustomMonId(u32 type, u32 typeSlot, u32 typeMoveCh
         | (rarity << 26) | (TEST_FORMAT_MON_TYPE << 28), move1, move2);
 }
 
+TEST("Starly family Fairy battle palettes match the approved secondary masks")
+{
+    static const struct {
+        u16 species;
+        u16 palette[16];
+    } cases[] = {
+        {SPECIES_STARLY, {21331, 25274, 2114, 14801, 4195, 22231, 32767, 28538, 3375, 7710, 5494, 20085, 11630, 29407, 8543, 0}},
+        {SPECIES_STARAVIA, {21331, 14706, 23125, 2114, 29407, 31710, 23254, 407, 5727, 4367, 23098, 17938, 8575, 0, 0, 0}},
+        {SPECIES_STARAPTOR, {21331, 21174, 29407, 2114, 25274, 8467, 8542, 18906, 17939, 12654, 23254, 32767, 4367, 5727, 407, 0}},
+    };
+    u32 otId = DynamicTypeCustomMonId(TYPE_FAIRY, 1, 0, MOVE_NONE, MOVE_NONE, ABILITY_NONE);
+    for (u8 i = 0; i < ARRAY_COUNT(cases); ++i)
+    {
+        u16 palette[16];
+        const u32 *spritePal = GetMonSpritePalFromSpecies(cases[i].species, MON_FEMALE, FALSE, otId);
+        EXPECT(Rogue_ModifyPaletteDecompress(spritePal, palette));
+        for (u8 slot = 0; slot < ARRAY_COUNT(palette); ++slot)
+            EXPECT_EQ(palette[slot], cases[i].palette[slot]);
+    }
+}
+
 TEST("Unique follower tint does not carry into the Cafe")
 {
     struct MapHeader oldHeader = gMapHeader;
