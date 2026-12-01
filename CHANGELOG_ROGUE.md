@@ -54,9 +54,7 @@ Format follows Keep a Changelog loosely:
 - On the Trail and Anomalous Fossil rewards now roll all four Unique rarities with the same odds as wild dens.
 - Added On the Trail, a route quiz with generic tracks and inspectable footprints. Any non-legendary species with a visible footprint can be a catchable Unique in the active Pokédex.
 
-- Added Bloodmoon Trail, a rare late-run route quest with two Ursaring paw prints
-  and a catchable Eclipse encounter. Keeping the catch reserves it in the
-  Safari Zone and retires the hunt for that save.
+- Removed the Bloodmoon Trail route quest. Ursaring evolves into Bloodmoon Ursaluna with a Moon Stone.
 
 - Gave Bloodmoon Ursaluna the unique Ability Totality, which makes Blood Moon Dark-type during Eclipse.
 

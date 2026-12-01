@@ -693,8 +693,7 @@
 
 #define OBJ_EVENT_GFX_ADVENTURE_CONSOLE          (OBJ_EVENT_GFX_WILD_DEN_WATER + 1)
 
-#define OBJ_EVENT_GFX_URSALUNA_TRACK             (OBJ_EVENT_GFX_ADVENTURE_CONSOLE + 1)
-#define OBJ_EVENT_GFX_GEEF                       (OBJ_EVENT_GFX_URSALUNA_TRACK + 1)
+#define OBJ_EVENT_GFX_GEEF                       (OBJ_EVENT_GFX_ADVENTURE_CONSOLE + 1)
 #define NUM_OBJ_EVENT_GFX                        (OBJ_EVENT_GFX_GEEF + 1)
 
 #define OBJ_EVENT_GFX_PLAYER_AVATAR             (0xFF00)

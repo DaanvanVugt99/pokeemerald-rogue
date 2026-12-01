@@ -700,7 +700,7 @@
 #define FLAG_ROGUE_ITEM_ROOM_CLAIMED_0  0x287
 #define FLAG_ROGUE_ITEM_ROOM_CLAIMED_1  0x288
 #define FLAG_ROGUE_ITEM_ROOM_CLAIMED_2  0x289
-#define FLAG_ROGUE_BLOODMOON_SECURED         0x28A
+#define FLAG_UNUSED_0x28A  0x28A // Unused Flag
 #define FLAG_UNUSED_0x28B  0x28B // Unused Flag
 #define FLAG_UNUSED_0x28C  0x28C // Unused Flag
 #define FLAG_UNUSED_0x28D  0x28D // Unused Flag

@@ -520,7 +520,6 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RoutePropStonePile
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RoutePropSplitRock;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RoutePropDriftwood;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RoutePropDigMound;
-const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UrsalunaTrack;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RoutePropRoundStone;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RoutePropApricornTree;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RouteMarkerSoloNpc;
@@ -1129,7 +1128,6 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_ROUTE_PROP_SPLIT_ROCK] =     &gObjectEventGraphicsInfo_RoutePropSplitRock,
     [OBJ_EVENT_GFX_ROUTE_PROP_DRIFTWOOD] =      &gObjectEventGraphicsInfo_RoutePropDriftwood,
     [OBJ_EVENT_GFX_ROUTE_PROP_DIG_MOUND] =      &gObjectEventGraphicsInfo_RoutePropDigMound,
-    [OBJ_EVENT_GFX_URSALUNA_TRACK] =      &gObjectEventGraphicsInfo_UrsalunaTrack,
     [OBJ_EVENT_GFX_ROUTE_PROP_ROUND_STONE] =    &gObjectEventGraphicsInfo_RoutePropRoundStone,
     [OBJ_EVENT_GFX_ROUTE_PROP_APRICORN_TREE] =  &gObjectEventGraphicsInfo_RoutePropApricornTree,
     [OBJ_EVENT_GFX_ROUTE_MARKER_SOLO_NPC] =        &gObjectEventGraphicsInfo_RouteMarkerSoloNpc,

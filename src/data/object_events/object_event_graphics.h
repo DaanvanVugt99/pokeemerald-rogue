@@ -941,7 +941,6 @@ const u32 gObjectEventPic_RoutePropStonePile[] = INCBIN_U32("graphics/object_eve
 const u32 gObjectEventPic_RoutePropSplitRock[] = INCBIN_U32("graphics/object_events/pics/rogue/route_props/split_rock.4bpp");
 const u32 gObjectEventPic_RoutePropDriftwood[] = INCBIN_U32("graphics/object_events/pics/rogue/route_props/driftwood.4bpp");
 const u32 gObjectEventPic_RoutePropDigMound[] = INCBIN_U32("graphics/object_events/pics/rogue/route_props/dig_mound.4bpp");
-const u32 gObjectEventPic_UrsalunaTrack[] = INCBIN_U32("graphics/object_events/pics/rogue/route_props/ursaluna_track.4bpp");
 const u32 gObjectEventPic_RoutePropRoundStone[] = INCBIN_U32("graphics/object_events/pics/rogue/route_props/round_stone.4bpp");
 
 const u32 gObjectEventPic_RouteMarkerSoloNpc[] = INCBIN_U32("graphics/object_events/pics/rogue/route_markers/solo_npc.4bpp");

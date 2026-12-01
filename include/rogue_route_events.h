@@ -44,11 +44,5 @@ void RogueRouteEvents_TryClaimTideSalvage(void);
 void RogueRouteEvents_TrackingProgress(void);
 void RogueRouteEvents_AnswerTrackingQuiz(void);
 void RogueRouteEvents_StartTrackingEncounter(void);
-void RogueRouteEvents_TryAcceptBloodmoonQuest(void);
-void RogueRouteEvents_InspectBloodmoonTrack(void);
-void RogueRouteEvents_PrepareBloodmoonBattle(void);
-void RogueRouteEvents_FinishBloodmoonBattle(void);
-bool8 RogueRouteEvents_IsBloodmoonBattle(void);
-void RogueRouteEvents_OnAcceptBloodmoon(struct Pokemon *mon);
 
 #endif // GUARD_ROGUE_ROUTE_EVENTS_H
