@@ -146,6 +146,27 @@ static const u16 *GetBattleTintLayers(u16 species)
         [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED,
         [7] = RGB_RED,
     };
+    static const u16 mismagius[16] = {
+        [4] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN,
+    };
+    static const u16 aegislash[16] = {
+        [2] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
+        [1] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN,
+    };
+    static const u16 crustle[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [13] = RGB_RED,
+        [4] = RGB_GREEN, [6] = RGB_GREEN,
+    };
+    static const u16 metagross[16] = {
+        [1] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
+        [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
+        [14] = RGB_GREEN,
+    };
+    static const u16 floatzel[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [14] = RGB_RED,
+        [9] = RGB_GREEN, [11] = RGB_GREEN,
+    };
     static const u16 absol[16] = {
         [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
         [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
@@ -438,6 +459,12 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_RESHIRAM: return reshiram;
     case SPECIES_UNOWN: return unown;
     case SPECIES_DITTO: return ditto;
+    case SPECIES_MISMAGIUS: return mismagius;
+    case SPECIES_AEGISLASH_SHIELD:
+    case SPECIES_AEGISLASH_BLADE: return aegislash;
+    case SPECIES_CRUSTLE: return crustle;
+    case SPECIES_METAGROSS: return metagross;
+    case SPECIES_FLOATZEL: return floatzel;
     case SPECIES_VULPIX: return vulpix;
     case SPECIES_PIDGEY: return pidgey;
     case SPECIES_MANKEY: return mankey;
