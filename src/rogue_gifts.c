@@ -2828,7 +2828,11 @@ static bool8 IsGengarForm(u16 species)
 
 static bool8 HasSharedTintRamps(u16 species)
 {
-    return species == SPECIES_NAGANADEL || species == SPECIES_OBSTAGOON
+    return species == SPECIES_SABLEYE_MEGA
+        || species == SPECIES_ZYGARDE_50_AURA_BREAK || species == SPECIES_ZYGARDE_MEGA
+        || (species >= SPECIES_ZYGARDE_10_AURA_BREAK && species <= SPECIES_ZYGARDE_COMPLETE)
+        || species == SPECIES_MINIOR_METEOR_RED || (species >= SPECIES_MINIOR_METEOR_ORANGE && species <= SPECIES_MINIOR_CORE_VIOLET)
+        || species == SPECIES_NAGANADEL || species == SPECIES_OBSTAGOON
         || species == SPECIES_ZIGZAGOON || species == SPECIES_LINOONE
         || species == SPECIES_ZIGZAGOON_GALARIAN || species == SPECIES_LINOONE_GALARIAN || species == SPECIES_WEEZING_GALARIAN
         || species == SPECIES_GREAVARD || species == SPECIES_HOUNDSTONE
@@ -2885,7 +2889,8 @@ static bool8 IsSquawkabillyPlumage(u16 species)
 
 static bool8 HasSharedSecondaryTintRamp(u16 species)
 {
-    return HasSharedTintRamps(species) || IsSquawkabillyPlumage(species) || species == SPECIES_PALPITOAD || species == SPECIES_BEARTIC || species == SPECIES_GLACEON || species == SPECIES_QUAGSIRE
+    return species == SPECIES_GLAMEOW || species == SPECIES_PURUGLY
+        || HasSharedTintRamps(species) || IsSquawkabillyPlumage(species) || species == SPECIES_PALPITOAD || species == SPECIES_BEARTIC || species == SPECIES_GLACEON || species == SPECIES_QUAGSIRE
         || species == SPECIES_ZAPDOS || species == SPECIES_CASTFORM_RAINY
         || species == SPECIES_LYCANROC_MIDNIGHT || species == SPECIES_PERSIAN
         || species == SPECIES_GOLEM || species == SPECIES_CLEFAIRY
@@ -2905,7 +2910,36 @@ static bool8 HasSharedSecondaryTintRamp(u16 species)
 
 #include "data/rogue_icon_tint_masks.h"
 
-static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 battleSpriteSpecies, const u16 *layers, bool8 wholeBody, bool8 normalizePrimary, u16* outputPal)
+// These secondary rolls can reuse palette entries from the ordinary primary roll.
+static u16 GetIndependentSecondaryMask(u16 species, bool8 partyIcon)
+{
+    switch (species)
+    {
+    case SPECIES_ROLYCOLY: return partyIcon ? 0x0080 : 0x1400; // Ember eye.
+    case SPECIES_CARKOL: return partyIcon ? 0x00C0 : 0x00BC; // Coal pile.
+    case SPECIES_COALOSSAL: return partyIcon ? 0x00E0 : 0x3C1C;
+    case SPECIES_COALOSSAL_GIGANTAMAX: return partyIcon ? 0x00E0 : 0xF8C4; // Furnace and vents.
+    default: return 0;
+    }
+}
+
+// Sableye's white reflections and blue eye facets belong to the same crystal.
+static void ShadeSableyeEyeGems(const u16 *base, u16 *tinted, bool8 icon)
+{
+    u16 hue = tinted[icon ? 5 : 8];
+    u8 first = icon ? 3 : 7;
+    u8 last = icon ? 5 : 11;
+    for (u8 i = first; i <= last; ++i)
+    {
+        if (icon && i == 4)
+            continue;
+        u16 color = base[i];
+        u8 light = (2 * GET_R(color) + 3 * GET_G(color) + GET_B(color)) / 6;
+        tinted[i] = RGB(GET_R(hue) * light / 31, GET_G(hue) * light / 31, GET_B(hue) * light / 31);
+    }
+}
+
+static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 battleSpriteSpecies, const u16 *layers, u16 secondaryMask, bool8 wholeBody, bool8 normalizePrimary, u16* outputPal)
 {
     u8 type1 = RogueGift_GetCustomMonType(id, 0);
     u8 type2 = RogueGift_GetCustomMonType(id, 1);
@@ -2936,7 +2970,33 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
         if (type2 != TYPE_NONE)
             colorsToApply[wholeBody ? 0 : 1] = tints[type2];
 
-        if (layers == NULL)
+        if (type1 != TYPE_NONE && battleSpriteSpecies >= SPECIES_MINIOR_CORE_RED && battleSpriteSpecies <= SPECIES_MINIOR_CORE_VIOLET)
+        {
+            // Battle palette entry 4 identifies the core, even when the icon uses a shared palette.
+            static const u16 coreColors[] = {
+                [SPECIES_MINIOR_CORE_RED - SPECIES_MINIOR_CORE_RED] = RGB(31, 15, 19),
+                [SPECIES_MINIOR_CORE_ORANGE - SPECIES_MINIOR_CORE_RED] = RGB(29, 21, 8),
+                [SPECIES_MINIOR_CORE_YELLOW - SPECIES_MINIOR_CORE_RED] = RGB(29, 28, 7),
+                [SPECIES_MINIOR_CORE_GREEN - SPECIES_MINIOR_CORE_RED] = RGB(19, 28, 9),
+                [SPECIES_MINIOR_CORE_BLUE - SPECIES_MINIOR_CORE_RED] = RGB(11, 24, 26),
+                [SPECIES_MINIOR_CORE_INDIGO - SPECIES_MINIOR_CORE_RED] = RGB(13, 18, 24),
+                [SPECIES_MINIOR_CORE_VIOLET - SPECIES_MINIOR_CORE_RED] = RGB(24, 17, 25),
+            };
+            u16 core = coreColors[battleSpriteSpecies - SPECIES_MINIOR_CORE_RED];
+            u16 tint = colorsToApply[0];
+            colorsToApply[0] = RGB((2 * GET_R(core) + GET_R(tint)) / 3,
+                                   (2 * GET_G(core) + GET_G(tint)) / 3,
+                                   (2 * GET_B(core) + GET_B(tint)) / 3);
+        }
+
+        bool8 useSecondaryMask = secondaryMask && type1 == TYPE_NONE && type2 != TYPE_NONE;
+        if (useSecondaryMask)
+        {
+            for (u8 i = 0; i < ARRAY_COUNT(layerPal); ++i)
+                layerPal[i] = secondaryMask & (1u << i) ? RGB_GREEN : RGB_BLACK;
+            layers = layerPal;
+        }
+        else if (layers == NULL)
         {
             Rogue_GenerateLayerPaletteByHue(inputPal, inputPal, layerPal);
             layers = layerPal;
@@ -2944,13 +3004,13 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
         // Treat these differently hued materials as one shaded tint ramp.
         u16 valuePalette[16];
         u16 valueLayer = RGB_BLACK;
-        if (colorsToApply[0] != RGB_ALPHA && (normalizePrimary || IsGengarForm(battleSpriteSpecies) || battleSpriteSpecies == SPECIES_URSALUNA_BLOODMOON
+        if (colorsToApply[0] != RGB_ALPHA && (normalizePrimary || battleSpriteSpecies == SPECIES_SABLEYE || battleSpriteSpecies == SPECIES_PURUGLY || IsGengarForm(battleSpriteSpecies) || battleSpriteSpecies == SPECIES_URSALUNA_BLOODMOON
          || battleSpriteSpecies == SPECIES_BLITZLE || battleSpriteSpecies == SPECIES_ZEBSTRIKA
          || battleSpriteSpecies == SPECIES_PERSIAN_ALOLAN || HasSharedTintRamps(battleSpriteSpecies) || battleSpriteSpecies == SPECIES_QUAGSIRE || battleSpriteSpecies == SPECIES_BEARTIC
          || battleSpriteSpecies == SPECIES_CLEFAIRY || battleSpriteSpecies == SPECIES_ABSOL || battleSpriteSpecies == SPECIES_PYUKUMUKU
          || battleSpriteSpecies == SPECIES_FROSLASS || battleSpriteSpecies == SPECIES_FROSLASS_MEGA))
             valueLayer = RGB_RED;
-        else if (type2 != TYPE_NONE && (battleSpriteSpecies == SPECIES_SNORUNT
+        else if (type2 != TYPE_NONE && (useSecondaryMask || battleSpriteSpecies == SPECIES_SNORUNT
               || HasSharedSecondaryTintRamp(battleSpriteSpecies)
               || battleSpriteSpecies == SPECIES_DRAKLOAK || battleSpriteSpecies == SPECIES_DRAGAPULT
               || battleSpriteSpecies == SPECIES_SANDYGAST || battleSpriteSpecies == SPECIES_PALOSSAND))
@@ -2961,6 +3021,9 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
             {
                 u16 color = inputPal[i];
                 u8 value = max(GET_R(color), max(GET_G(color), GET_B(color)));
+                // The ruby facets share a red peak but have distinct brightness.
+                if (valueLayer == RGB_GREEN && battleSpriteSpecies == SPECIES_SABLEYE_MEGA)
+                    value = (2 * GET_R(color) + 3 * GET_G(color) + GET_B(color)) / 6;
                 valuePalette[i] = layers[i] == valueLayer ? RGB(value, value, value) : color;
             }
             inputPal = valuePalette;
@@ -2996,7 +3059,10 @@ bool8 RogueGift_TryApplyPaletteModify(u32 id, bool8 isShiny, u16 const* inputPal
             coatLayers[i] = mask & (1u << i) ? RGB_RED : RGB_BLACK;
         layers = coatLayers;
     }
-    return ApplyPaletteTint(id, isShiny, inputPal, battleSpriteSpecies, layers, mask != 0, FALSE, outputPal);
+    bool8 applied = ApplyPaletteTint(id, isShiny, inputPal, battleSpriteSpecies, layers, GetIndependentSecondaryMask(battleSpriteSpecies, FALSE), mask != 0, FALSE, outputPal);
+    if (applied && battleSpriteSpecies == SPECIES_SABLEYE && RogueGift_GetCustomMonType(id, 1) != TYPE_NONE)
+        ShadeSableyeEyeGems(inputPal, outputPal, FALSE);
+    return applied;
 }
 
 
@@ -3004,7 +3070,7 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
 {
     u32 mask = GetPartyIconTintMask(species, gender);
     u16 layers[16];
-    bool8 normalizePrimary = IsGengarForm(species) || species == SPECIES_URSALUNA_BLOODMOON
+    bool8 normalizePrimary = species == SPECIES_SABLEYE || species == SPECIES_GLAMEOW || species == SPECIES_PURUGLY || IsGengarForm(species) || species == SPECIES_URSALUNA_BLOODMOON
         || species == SPECIES_BLITZLE || species == SPECIES_ZEBSTRIKA
         || species == SPECIES_PERSIAN_ALOLAN || species == SPECIES_KAKUNA || species == SPECIES_ABRA
         || species == SPECIES_DREEPY || species == SPECIES_DRAGAPULT || species == SPECIES_PYUKUMUKU;
@@ -3048,5 +3114,8 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
     }
     // These icon layers also mix neutral and colored shades of one material.
     u16 tintSpecies = HasSharedSecondaryTintRamp(species) ? species : SPECIES_NONE;
-    return ApplyPaletteTint(id, shiny, palette, tintSpecies, layers, wholeBody, normalizePrimary, output);
+    bool8 applied = ApplyPaletteTint(id, shiny, palette, tintSpecies, layers, GetIndependentSecondaryMask(species, TRUE), wholeBody, normalizePrimary, output);
+    if (applied && species == SPECIES_SABLEYE && RogueGift_GetCustomMonType(id, 1) != TYPE_NONE)
+        ShadeSableyeEyeGems(palette, output, TRUE);
+    return applied;
 }

@@ -111,6 +111,62 @@ static const u16 *GetPichuFamilyTintLayers(u16 species)
 
 static const u16 *GetBattleTintLayers(u16 species)
 {
+    static const u16 sableye[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
+        [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
+        [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN,
+    };
+    static const u16 megaSableye[16] = {
+        [5] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 zygarde10[16] = {
+        [2] = RGB_RED, [4] = RGB_RED,
+        [5] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 zygarde50[16] = {
+        [2] = RGB_RED, [3] = RGB_RED,
+        [4] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN, [8] = RGB_GREEN,
+    };
+    static const u16 zygardeComplete[16] = {
+        [2] = RGB_RED, [3] = RGB_RED,
+        [5] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 zygardeMega[16] = {
+        [2] = RGB_RED, [5] = RGB_RED,
+        [3] = RGB_GREEN, [4] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 miniorMeteor[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
+        [11] = RGB_RED,
+        [2] = RGB_GREEN, [3] = RGB_GREEN,
+    };
+    static const u16 miniorCore[16] = {
+        [1] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [7] = RGB_RED, [9] = RGB_RED,
+        [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [15] = RGB_RED,
+        [2] = RGB_GREEN, [3] = RGB_GREEN, [8] = RGB_GREEN,
+    };
+    static const u16 glameow[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [11] = RGB_RED,
+        [3] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN,
+    };
+    static const u16 purugly[16] = {
+        [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [7] = RGB_RED, [9] = RGB_RED,
+        [10] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 inkay[16] = {
+        [10] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [9] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 malamar[16] = {
+        [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
+        [8] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 megaMalamar[16] = {
+        [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
+        [3] = RGB_GREEN, [8] = RGB_GREEN,
+    };
     static const u16 zigzagoon[16] = {
         [5] = RGB_RED, [6] = RGB_RED, [10] = RGB_RED,
         [3] = RGB_GREEN, [4] = RGB_GREEN, [15] = RGB_GREEN,
@@ -1144,6 +1200,33 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_POIPOLE: return poipole;
     case SPECIES_NAGANADEL: return naganadel;
     case SPECIES_WEEZING_GALARIAN: return weezingGalarian;
+    case SPECIES_SABLEYE: return sableye;
+    case SPECIES_SABLEYE_MEGA: return megaSableye;
+    case SPECIES_ZYGARDE_10_AURA_BREAK:
+    case SPECIES_ZYGARDE_10_POWER_CONSTRUCT: return zygarde10;
+    case SPECIES_ZYGARDE_50_AURA_BREAK:
+    case SPECIES_ZYGARDE_50_POWER_CONSTRUCT: return zygarde50;
+    case SPECIES_ZYGARDE_COMPLETE: return zygardeComplete;
+    case SPECIES_ZYGARDE_MEGA: return zygardeMega;
+    case SPECIES_MINIOR_METEOR_RED:
+    case SPECIES_MINIOR_METEOR_ORANGE:
+    case SPECIES_MINIOR_METEOR_YELLOW:
+    case SPECIES_MINIOR_METEOR_GREEN:
+    case SPECIES_MINIOR_METEOR_BLUE:
+    case SPECIES_MINIOR_METEOR_INDIGO:
+    case SPECIES_MINIOR_METEOR_VIOLET: return miniorMeteor;
+    case SPECIES_MINIOR_CORE_RED:
+    case SPECIES_MINIOR_CORE_ORANGE:
+    case SPECIES_MINIOR_CORE_YELLOW:
+    case SPECIES_MINIOR_CORE_GREEN:
+    case SPECIES_MINIOR_CORE_BLUE:
+    case SPECIES_MINIOR_CORE_INDIGO:
+    case SPECIES_MINIOR_CORE_VIOLET: return miniorCore;
+    case SPECIES_GLAMEOW: return glameow;
+    case SPECIES_PURUGLY: return purugly;
+    case SPECIES_INKAY: return inkay;
+    case SPECIES_MALAMAR: return malamar;
+    case SPECIES_MALAMAR_MEGA: return megaMalamar;
     case SPECIES_ZIGZAGOON: return zigzagoon;
     case SPECIES_LINOONE: return linoone;
     case SPECIES_ZIGZAGOON_GALARIAN: return zigzagoonGalarian;

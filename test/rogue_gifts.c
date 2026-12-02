@@ -188,6 +188,34 @@ TEST("Unique tint rolls either shade on either mask for battle sprites and icons
     }
 }
 
+TEST("Unique tint on the Coalossal line can reuse ember colors in either roll")
+{
+    static const struct { u16 species; u8 ember, stone, iconEmber; } cases[] = {
+        { SPECIES_ROLYCOLY, 12, 3, 7 },
+        { SPECIES_CARKOL, 7, 9, 6 },
+        { SPECIES_COALOSSAL, 11, 7, 6 },
+        { SPECIES_COALOSSAL_GIGANTAMAX, 15, 9, 6 },
+    };
+    for (u8 i = 0; i < ARRAY_COUNT(cases); ++i)
+    {
+        for (u8 slot = 0; slot < 2; ++slot)
+        {
+            u16 battle[2][16], icon[2][16];
+            u16 species = cases[i].species;
+            u32 id = DynamicTypeCustomMonId(TYPE_WATER, slot, 0, MOVE_NONE, MOVE_NONE, ABILITY_NONE);
+            for (u8 shade = 0; shade < 2; ++shade)
+            {
+                u32 traits = id | (shade << 8);
+                EXPECT(Rogue_ModifyPaletteDecompress(GetMonSpritePalFromSpecies(species, MON_MALE, FALSE, traits), battle[shade]));
+                EXPECT(GetColoredMonIconPalette(species, 0, MON_MALE, FALSE, traits, icon[shade]) == icon[shade]);
+            }
+            EXPECT(battle[0][cases[i].ember] != battle[1][cases[i].ember]);
+            EXPECT(icon[0][cases[i].iconEmber] != icon[1][cases[i].iconEmber]);
+            EXPECT_EQ(battle[0][cases[i].stone] != battle[1][cases[i].stone], slot == 0);
+        }
+    }
+}
+
 TEST("Unique tint keeps all four Squawkabilly plumages distinct on a Psychic primary roll")
 {
     static const u16 forms[] = {
@@ -208,6 +236,28 @@ TEST("Unique tint keeps all four Squawkabilly plumages distinct on a Psychic pri
         {
             EXPECT(feathers[i] != feathers[j]);
             EXPECT(iconFeathers[i] != iconFeathers[j]);
+        }
+    }
+}
+
+TEST("Unique tint keeps seven Minior cores distinct in battle and on party icons")
+{
+    static const u8 iconBody[] = {10, 7, 5, 6, 12, 8, 12};
+    u16 bodies[ARRAY_COUNT(iconBody)], icons[ARRAY_COUNT(iconBody)];
+    u32 id = DynamicTypeCustomMonId(TYPE_WATER, 0, 0, MOVE_NONE, MOVE_NONE, ABILITY_NONE);
+    for (u8 i = 0; i < ARRAY_COUNT(iconBody); ++i)
+    {
+        u16 species = SPECIES_MINIOR_CORE_RED + i;
+        u16 palette[16];
+        EXPECT(Rogue_ModifyPaletteDecompress(GetMonSpritePalFromSpecies(species, MON_MALE, FALSE, id), palette));
+        bodies[i] = palette[4];
+        EXPECT_EQ(palette[2], RGB_WHITE);
+        EXPECT(GetColoredMonIconPalette(species, 0, MON_MALE, FALSE, id, palette) == palette);
+        icons[i] = palette[iconBody[i]];
+        for (u8 j = 0; j < i; ++j)
+        {
+            EXPECT(bodies[i] != bodies[j]);
+            EXPECT(icons[i] != icons[j]);
         }
     }
 }

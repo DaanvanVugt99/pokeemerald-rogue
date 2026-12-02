@@ -5,6 +5,16 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Split Sableye’s Unique colors between its purple body and gemstones, including the eyes, and shift the gemstones from their original hues. Its eye facets share one shifted hue with distinct highlights and shadows. Mega Sableye’s secondary colors its ruby shield and eye while preserving the shield facets.
+
+- Split Zygarde’s dark body and green cells across all forms. Minior’s Unique rolls now separate its shell or colored core from its pale markings, with each core contributing two parts of its own color to one part rolled tint. Party icons follow both splits.
+
+- Gave the Coalossal line independent secondary Unique tints for its ember eye, coal piles, and furnace vents while preserving its original primary rolls.
+
+- Split Glameow and Purugly’s Unique tints between the main coat and pale fur on battle sprites and party icons. Glameow retains its hue-shifted coat, while Purugly uses the rolled hue for its primary.
+
+- Split Inkay, Malamar, and Mega Malamar’s Unique recolors between their blue regions and pink markings, including party icons.
+
 - Split regular Zigzagoon and Linoone’s Unique recolors between brown and cream fur on battle sprites and party icons.
 
 - Split the Obstagoon family’s unique recolors between white fur and red facial accents on battle sprites and party icons.
