@@ -279,6 +279,18 @@ static const u16 *GetBattleTintLayers(u16 species)
         [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
         [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN,
     };
+    static const u16 snover[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [13] = RGB_RED,
+        [10] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 abomasnow[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [4] = RGB_RED,
+        [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
+    };
+    static const u16 abomasnowMega[16] = {
+        [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
+        [1] = RGB_GREEN, [5] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN,
+    };
     static const u16 trapinch[16] = {
         [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
     };
@@ -537,6 +549,12 @@ static const u16 *GetBattleTintLayers(u16 species)
     if (species >= SPECIES_UNOWN_B && species <= SPECIES_UNOWN_QMARK)
         return unown;
 
+    if (species == SPECIES_SNOVER)
+        return snover;
+    if (species == SPECIES_ABOMASNOW)
+        return abomasnow;
+    if (species == SPECIES_ABOMASNOW_MEGA)
+        return abomasnowMega;
     if (species == SPECIES_SHELLDER)
         return shellder;
     if (species == SPECIES_CLOYSTER)

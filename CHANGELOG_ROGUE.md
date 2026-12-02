@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Unique Snover and Abomasnow now tint their foliage on a primary roll. Secondary rolls tint Snover’s brown lower body, Abomasnow’s eyes, and Mega Abomasnow’s eyes and crystals, including on party icons.
+
 - Split Shellder and Cloyster’s Unique tints between the outer shell and the exposed interior, including their party icons.
 
 - Updated Unique plumage and party-icon masks for Pidove, Tranquill, and both sexes of Unfezant.

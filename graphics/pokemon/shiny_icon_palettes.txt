@@ -2,7 +2,7 @@
 # Upstream reference: Pokabbie/pokeemerald-rogue commit 853b671b39.
 # Divergence-specific and unmatched colors use the local shiny battle palettes.
 graphics/pokemon/abomasnow/icon.4bpp 0000 3DCB 62D4 7FFF 562A 62D4 0000 7A7B 7A7B 0000 0000 0000 0000 0000 0000 0842
-graphics/pokemon/abomasnow/mega/icon.4bpp 0000 41CC 66F5 7FFF 5A07 66F5 0000 45D7 7A9B 0000 0000 0000 0000 0000 41CC 18A4
+graphics/pokemon/abomasnow/mega/icon.4bpp 0000 41CC 66F5 7FFF 5A07 66F5 0000 45D7 7A9B 0000 0000 7332 4E09 0000 41CC 18A4
 graphics/pokemon/abra/icon.4bpp 0000 0000 0000 6FDF 0000 0000 4A37 5EDB 1B3D 43DF 0000 0000 0000 0000 15B5 0D51
 graphics/pokemon/absol/icon.4bpp 0000 6256 72DA 7FFF 0000 0000 6F51 0000 0000 0000 0000 0000 0000 0000 456F 0C6B
 graphics/pokemon/absol/mega/icon.4bpp 0000 6677 76FB 7FFF 0000 0000 5ECA 0000 3E3C 2DB9 0000 0000 0000 0000 456F 042D

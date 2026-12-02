@@ -3476,7 +3476,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_V_SHAKE_LOW,
         PALETTES(AbomasnowMega),
-        ICON(AbomasnowMega, 1),
+        ICON(AbomasnowMega, 4),
         .isMegaEvolution = TRUE,
     },
 #endif //P_MEGA_EVOLUTIONS
