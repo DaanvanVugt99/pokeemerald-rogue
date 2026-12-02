@@ -2801,6 +2801,7 @@ static bool8 HasSharedTintRamps(u16 species)
 {
     return species == SPECIES_SNOVER || species == SPECIES_ABOMASNOW || species == SPECIES_ABOMASNOW_MEGA
         || species == SPECIES_SINISTEA_PHONY || species == SPECIES_SINISTEA_ANTIQUE
+        || species == SPECIES_SHINX || species == SPECIES_LUXIO || species == SPECIES_LUXRAY
         || species == SPECIES_MAREEP || species == SPECIES_FLAAFFY || species == SPECIES_AMPHAROS || species == SPECIES_AMPHAROS_MEGA
         || species == SPECIES_POLTEAGEIST_PHONY || species == SPECIES_POLTEAGEIST_ANTIQUE
         || species == SPECIES_POLTCHAGEIST_COUNTERFEIT || species == SPECIES_POLTCHAGEIST_ARTISAN
