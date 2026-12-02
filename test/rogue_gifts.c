@@ -270,6 +270,8 @@ TEST("Unique tint materials keep revised party icons split on visible features")
         { SPECIES_SHELLDER, 11, 7 },
         { SPECIES_CLOYSTER, 11, 14 },
         { SPECIES_SINISTEA_PHONY, 5, 11 },
+        { SPECIES_SMOOCHUM, 7, 9 },
+        { SPECIES_JYNX, 1, 8 },
         { SPECIES_CHIKORITA, 6, 4 },
         { SPECIES_BAYLEEF, 9, 4 },
         { SPECIES_MEGANIUM, 4, 7 },

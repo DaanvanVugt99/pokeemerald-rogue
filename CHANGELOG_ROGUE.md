@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Smoochum and Jynx now tint their pink and red regions on primary Unique rolls and their yellow regions on secondary rolls, including party icons.
+
 - Split Unique tints on the Chikorita line between the body and foliage, including the flower collars on Meganium and Mega Meganium.
 
 - Shinx, Luxio, and Luxray now share a consistent Unique tint split across their battle sprites and party icons. Primary rolls tint the coat and secondary rolls tint the yellow markings.

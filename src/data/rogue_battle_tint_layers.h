@@ -284,6 +284,14 @@ static const u16 *GetBattleTintLayers(u16 species)
         [13] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
         [6] = RGB_GREEN, [7] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
     };
+    static const u16 smoochum[16] = {
+        [5] = RGB_RED, [6] = RGB_RED, [8] = RGB_RED, [11] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 jynx[16] = {
+        [10] = RGB_RED, [11] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
+    };
     static const u16 chikorita[16] = {
         [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
         [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
@@ -629,6 +637,10 @@ static const u16 *GetBattleTintLayers(u16 species)
 
     if (species == SPECIES_SINISTEA_PHONY || species == SPECIES_SINISTEA_ANTIQUE)
         return sinistea;
+    if (species == SPECIES_SMOOCHUM)
+        return smoochum;
+    if (species == SPECIES_JYNX)
+        return jynx;
     if (species == SPECIES_CHIKORITA)
         return chikorita;
     if (species == SPECIES_BAYLEEF)
