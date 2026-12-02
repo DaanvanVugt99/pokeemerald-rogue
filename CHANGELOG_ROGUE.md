@@ -5,6 +5,14 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Updated Fidough and Dachsbun’s Unique masks and party icons. Fidough’s golden ears and collar and Dachsbun’s lighter chest and tail are now secondary accents.
+
+- Updated Kricketot and Kricketune’s Unique battle and icon masks. Both use a red-body primary, with Kricketune’s secondary covering its moustache and wing panels as well as the cream markings.
+
+- Updated Unique battle and icon masks for the Flabébé line. Standard flowers blend their petals equally with the rolled tint and recolor greenery on secondary. Eternal Flower and Mega Floette split their dark-and-red flowers from blue accents.
+
+- Split the Torterra line’s Unique battle and party-icon tints between green skin and foliage on the primary roll and earthy shell, armor, or trunk colors on the secondary roll.
+
 - Split Sableye’s Unique colors between its purple body and gemstones, including the eyes, and shift the gemstones from their original hues. Its eye facets share one shifted hue with distinct highlights and shadows. Mega Sableye’s secondary colors its ruby shield and eye while preserving the shield facets.
 
 - Split Zygarde’s dark body and green cells across all forms. Minior’s Unique rolls now separate its shell or colored core from its pale markings, with each core contributing two parts of its own color to one part rolled tint. Party icons follow both splits.

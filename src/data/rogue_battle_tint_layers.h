@@ -111,6 +111,57 @@ static const u16 *GetPichuFamilyTintLayers(u16 species)
 
 static const u16 *GetBattleTintLayers(u16 species)
 {
+    static const u16 fidough[16] = {
+        [1] = RGB_RED, [3] = RGB_RED, [8] = RGB_RED,
+        [2] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN,
+    };
+    static const u16 dachsbun[16] = {
+        [1] = RGB_RED, [3] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
+        [2] = RGB_GREEN, [4] = RGB_GREEN,
+    };
+    static const u16 kricketot[16] = {
+        [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
+        [5] = RGB_GREEN, [6] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 kricketune[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED,
+        [5] = RGB_GREEN, [6] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+        [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN,
+    };
+    static const u16 flabebe[16] = {
+        [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED,
+        [9] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 floette[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [4] = RGB_RED,
+        [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 florges[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [10] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [14] = RGB_GREEN,
+    };
+    static const u16 floetteEternal[16] = {
+        [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED, [13] = RGB_RED,
+        [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 floetteMega[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED,
+        [4] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN,
+    };
+    static const u16 turtwig[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [7] = RGB_RED, [9] = RGB_RED,
+        [10] = RGB_RED, [11] = RGB_RED,
+        [4] = RGB_GREEN, [6] = RGB_GREEN, [8] = RGB_GREEN,
+    };
+    static const u16 grotle[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED,
+        [12] = RGB_RED,
+        [5] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 torterra[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [12] = RGB_RED,
+        [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN, [14] = RGB_GREEN,
+    };
     static const u16 sableye[16] = {
         [1] = RGB_RED, [2] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
         [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
@@ -1200,6 +1251,30 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_POIPOLE: return poipole;
     case SPECIES_NAGANADEL: return naganadel;
     case SPECIES_WEEZING_GALARIAN: return weezingGalarian;
+    case SPECIES_FIDOUGH: return fidough;
+    case SPECIES_DACHSBUN: return dachsbun;
+    case SPECIES_KRICKETOT: return kricketot;
+    case SPECIES_KRICKETUNE: return kricketune;
+    case SPECIES_FLABEBE_RED_FLOWER:
+    case SPECIES_FLABEBE_YELLOW_FLOWER:
+    case SPECIES_FLABEBE_ORANGE_FLOWER:
+    case SPECIES_FLABEBE_BLUE_FLOWER:
+    case SPECIES_FLABEBE_WHITE_FLOWER: return flabebe;
+    case SPECIES_FLOETTE_RED_FLOWER:
+    case SPECIES_FLOETTE_YELLOW_FLOWER:
+    case SPECIES_FLOETTE_ORANGE_FLOWER:
+    case SPECIES_FLOETTE_BLUE_FLOWER:
+    case SPECIES_FLOETTE_WHITE_FLOWER: return floette;
+    case SPECIES_FLORGES_RED_FLOWER:
+    case SPECIES_FLORGES_YELLOW_FLOWER:
+    case SPECIES_FLORGES_ORANGE_FLOWER:
+    case SPECIES_FLORGES_BLUE_FLOWER:
+    case SPECIES_FLORGES_WHITE_FLOWER: return florges;
+    case SPECIES_FLOETTE_ETERNAL_FLOWER: return floetteEternal;
+    case SPECIES_FLOETTE_MEGA: return floetteMega;
+    case SPECIES_TURTWIG: return turtwig;
+    case SPECIES_GROTLE: return grotle;
+    case SPECIES_TORTERRA: return torterra;
     case SPECIES_SABLEYE: return sableye;
     case SPECIES_SABLEYE_MEGA: return megaSableye;
     case SPECIES_ZYGARDE_10_AURA_BREAK:

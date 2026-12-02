@@ -2826,9 +2826,46 @@ static bool8 IsGengarForm(u16 species)
     return species == SPECIES_GENGAR || species == SPECIES_GENGAR_MEGA || species == SPECIES_GENGAR_GIGANTAMAX;
 }
 
+// Use the flower’s battle palette hue for both sprites and shared icon palettes.
+static u16 GetFlowerTintColor(u16 species)
+{
+    switch (species)
+    {
+    case SPECIES_FLABEBE_RED_FLOWER:
+    case SPECIES_FLOETTE_RED_FLOWER:
+        return RGB(28, 10, 12);
+    case SPECIES_FLABEBE_YELLOW_FLOWER:
+    case SPECIES_FLOETTE_YELLOW_FLOWER:
+        return RGB(31, 28, 18);
+    case SPECIES_FLABEBE_ORANGE_FLOWER:
+    case SPECIES_FLOETTE_ORANGE_FLOWER:
+        return RGB(28, 18, 10);
+    case SPECIES_FLABEBE_BLUE_FLOWER:
+    case SPECIES_FLOETTE_BLUE_FLOWER:
+        return RGB(0, 15, 23);
+    case SPECIES_FLABEBE_WHITE_FLOWER:
+    case SPECIES_FLOETTE_WHITE_FLOWER:
+    case SPECIES_FLORGES_WHITE_FLOWER:
+        return RGB(31, 31, 29);
+    case SPECIES_FLORGES_RED_FLOWER:
+        return RGB(30, 13, 15);
+    case SPECIES_FLORGES_YELLOW_FLOWER:
+        return RGB(31, 29, 19);
+    case SPECIES_FLORGES_ORANGE_FLOWER:
+        return RGB(30, 21, 13);
+    case SPECIES_FLORGES_BLUE_FLOWER:
+        return RGB(0, 16, 25);
+    default: return RGB_ALPHA;
+    }
+}
+
 static bool8 HasSharedTintRamps(u16 species)
 {
-    return species == SPECIES_SABLEYE_MEGA
+    return species == SPECIES_FIDOUGH || species == SPECIES_DACHSBUN
+        || species == SPECIES_KRICKETOT || species == SPECIES_KRICKETUNE
+        || GetFlowerTintColor(species) != RGB_ALPHA || species == SPECIES_FLOETTE_ETERNAL_FLOWER || species == SPECIES_FLOETTE_MEGA
+        || species == SPECIES_TURTWIG || species == SPECIES_GROTLE || species == SPECIES_TORTERRA
+        || species == SPECIES_SABLEYE_MEGA
         || species == SPECIES_ZYGARDE_50_AURA_BREAK || species == SPECIES_ZYGARDE_MEGA
         || (species >= SPECIES_ZYGARDE_10_AURA_BREAK && species <= SPECIES_ZYGARDE_COMPLETE)
         || species == SPECIES_MINIOR_METEOR_RED || (species >= SPECIES_MINIOR_METEOR_ORANGE && species <= SPECIES_MINIOR_CORE_VIOLET)
@@ -2969,6 +3006,15 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
             colorsToApply[0] = tints[type1];
         if (type2 != TYPE_NONE)
             colorsToApply[wholeBody ? 0 : 1] = tints[type2];
+
+        u16 flower = GetFlowerTintColor(battleSpriteSpecies);
+        if (type1 != TYPE_NONE && flower != RGB_ALPHA)
+        {
+            u16 tint = colorsToApply[0];
+            colorsToApply[0] = RGB((GET_R(flower) + GET_R(tint)) / 2,
+                                   (GET_G(flower) + GET_G(tint)) / 2,
+                                   (GET_B(flower) + GET_B(tint)) / 2);
+        }
 
         if (type1 != TYPE_NONE && battleSpriteSpecies >= SPECIES_MINIOR_CORE_RED && battleSpriteSpecies <= SPECIES_MINIOR_CORE_VIOLET)
         {
