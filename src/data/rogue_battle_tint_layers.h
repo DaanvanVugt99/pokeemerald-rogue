@@ -279,6 +279,16 @@ static const u16 *GetBattleTintLayers(u16 species)
         [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
         [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN,
     };
+    static const u16 sinistea[16] = {
+        [5] = RGB_RED, [8] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED,
+        [13] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 polteageist[16] = {
+        [3] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
+        [8] = RGB_RED, [9] = RGB_RED, [13] = RGB_RED,
+        [10] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN, [14] = RGB_GREEN,
+    };
     static const u16 poltchageist[16] = {
         [6] = RGB_RED, [7] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
         [2] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN,
@@ -573,6 +583,10 @@ static const u16 *GetBattleTintLayers(u16 species)
     if (species >= SPECIES_UNOWN_B && species <= SPECIES_UNOWN_QMARK)
         return unown;
 
+    if (species == SPECIES_SINISTEA_PHONY || species == SPECIES_SINISTEA_ANTIQUE)
+        return sinistea;
+    if (species == SPECIES_POLTEAGEIST_PHONY || species == SPECIES_POLTEAGEIST_ANTIQUE)
+        return polteageist;
     if (species == SPECIES_POLTCHAGEIST_COUNTERFEIT || species == SPECIES_POLTCHAGEIST_ARTISAN)
         return poltchageist;
     if (species == SPECIES_SINISTCHA_UNREMARKABLE || species == SPECIES_SINISTCHA_MASTERPIECE)
