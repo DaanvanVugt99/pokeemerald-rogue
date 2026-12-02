@@ -2801,6 +2801,9 @@ static bool8 HasSharedTintRamps(u16 species)
 {
     return species == SPECIES_SNOVER || species == SPECIES_ABOMASNOW || species == SPECIES_ABOMASNOW_MEGA
         || species == SPECIES_SINISTEA_PHONY || species == SPECIES_SINISTEA_ANTIQUE
+        || species == SPECIES_EEVEE || species == SPECIES_EEVEE_GIGANTAMAX || species == SPECIES_VAPOREON
+        || species == SPECIES_JOLTEON || species == SPECIES_FLAREON || species == SPECIES_UMBREON
+        || species == SPECIES_LEAFEON || species == SPECIES_SYLVEON
         || species == SPECIES_SMOOCHUM || species == SPECIES_JYNX
         || species == SPECIES_CHIKORITA || species == SPECIES_BAYLEEF || species == SPECIES_MEGANIUM || species == SPECIES_MEGANIUM_MEGA
         || species == SPECIES_SHINX || species == SPECIES_LUXIO || species == SPECIES_LUXRAY
