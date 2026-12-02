@@ -2804,6 +2804,7 @@ static bool8 HasSharedTintRamps(u16 species)
         || species == SPECIES_EEVEE || species == SPECIES_EEVEE_GIGANTAMAX || species == SPECIES_VAPOREON
         || species == SPECIES_JOLTEON || species == SPECIES_FLAREON || species == SPECIES_UMBREON
         || species == SPECIES_LEAFEON || species == SPECIES_SYLVEON
+        || species == SPECIES_REMORAID || species == SPECIES_OCTILLERY
         || species == SPECIES_SMOOCHUM || species == SPECIES_JYNX
         || species == SPECIES_CHIKORITA || species == SPECIES_BAYLEEF || species == SPECIES_MEGANIUM || species == SPECIES_MEGANIUM_MEGA
         || species == SPECIES_SHINX || species == SPECIES_LUXIO || species == SPECIES_LUXRAY
@@ -2842,7 +2843,7 @@ static bool8 HasSharedSecondaryTintRamp(u16 species)
         || species == SPECIES_LYCANROC_MIDNIGHT || species == SPECIES_PERSIAN
         || species == SPECIES_GOLEM || species == SPECIES_CLEFAIRY
         || species == SPECIES_VULPIX || species == SPECIES_PIDGEY
-        || species == SPECIES_MANKEY || species == SPECIES_OCTILLERY
+        || species == SPECIES_MANKEY
         || species == SPECIES_SWABLU || species == SPECIES_ALTARIA
         || species == SPECIES_PSYDUCK || species == SPECIES_KRABBY
         || species == SPECIES_KINGLER || species == SPECIES_ABRA || species == SPECIES_BUDEW

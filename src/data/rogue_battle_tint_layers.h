@@ -27,8 +27,8 @@ static const u16 *GetBattleTintLayers(u16 species)
         [14] = RGB_GREEN, [15] = RGB_GREEN,
     };
     static const u16 remoraid[16] = {
-        [3] = RGB_RED, [4] = RGB_RED, [7] = RGB_RED, [1] = RGB_GREEN,
-        [2] = RGB_GREEN, [10] = RGB_GREEN,
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [7] = RGB_RED, [10] = RGB_RED,
+        [5] = RGB_GREEN, [6] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN, [14] = RGB_GREEN,
     };
     // The automatic hue classifier picks out just one gray on this form.
     static const u16 castformEclipse[16] = {

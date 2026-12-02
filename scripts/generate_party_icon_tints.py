@@ -189,6 +189,8 @@ ICON_REGION_OVERRIDES = {
     "SPECIES_UMBREON": ((1, 14), (4, 5)),
     "SPECIES_LEAFEON": ((9, 11, 12), (4, 5, 6)),
     "SPECIES_SYLVEON": ((2, 3), (10, 11)),
+    "SPECIES_REMORAID": ((12, 13), (2,)),
+    "SPECIES_OCTILLERY": ((6, 10, 11), (4, 5)),
     "SPECIES_SMOOCHUM": ((7, 8, 13), (9, 10, 11)),
     "SPECIES_JYNX": ((1, 10), (8, 9)),
     "SPECIES_CHIKORITA": ((6, 9, 12), (4, 5)),

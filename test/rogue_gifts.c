@@ -278,6 +278,8 @@ TEST("Unique tint materials keep revised party icons split on visible features")
         { SPECIES_UMBREON, 14, 5 },
         { SPECIES_LEAFEON, 12, 6 },
         { SPECIES_SYLVEON, 3, 11 },
+        { SPECIES_REMORAID, 12, 2 },
+        { SPECIES_OCTILLERY, 6, 4 },
         { SPECIES_SMOOCHUM, 7, 9 },
         { SPECIES_JYNX, 1, 8 },
         { SPECIES_CHIKORITA, 6, 4 },
