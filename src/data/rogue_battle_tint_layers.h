@@ -284,6 +284,22 @@ static const u16 *GetBattleTintLayers(u16 species)
         [13] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
         [6] = RGB_GREEN, [7] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
     };
+    static const u16 mareep[16] = {
+        [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
+        [2] = RGB_GREEN, [5] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN,
+    };
+    static const u16 flaaffy[16] = {
+        [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
+    };
+    static const u16 ampharos[16] = {
+        [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [7] = RGB_RED,
+        [6] = RGB_GREEN, [8] = RGB_GREEN, [10] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 ampharosMega[16] = {
+        [8] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED,
+        [2] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN,
+    };
     static const u16 polteageist[16] = {
         [3] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
         [8] = RGB_RED, [9] = RGB_RED, [13] = RGB_RED,
@@ -585,6 +601,14 @@ static const u16 *GetBattleTintLayers(u16 species)
 
     if (species == SPECIES_SINISTEA_PHONY || species == SPECIES_SINISTEA_ANTIQUE)
         return sinistea;
+    if (species == SPECIES_MAREEP)
+        return mareep;
+    if (species == SPECIES_FLAAFFY)
+        return flaaffy;
+    if (species == SPECIES_AMPHAROS)
+        return ampharos;
+    if (species == SPECIES_AMPHAROS_MEGA)
+        return ampharosMega;
     if (species == SPECIES_POLTEAGEIST_PHONY || species == SPECIES_POLTEAGEIST_ANTIQUE)
         return polteageist;
     if (species == SPECIES_POLTCHAGEIST_COUNTERFEIT || species == SPECIES_POLTCHAGEIST_ARTISAN)

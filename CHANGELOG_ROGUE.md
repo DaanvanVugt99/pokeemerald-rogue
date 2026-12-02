@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Reworked Unique battle and party-icon tints for the Mareep line. Primary rolls follow the skin, while secondary rolls color the fleece or regular Ampharos’s signal lights.
+
 - Sinistea and Polteageist’s primary Unique tint colors the porcelain and glaze, preserving the gold trim. Their secondary tint colors the tea spirit and Polteageist’s matching painted accent.
 
 - All forms of Poltchageist and Sinistcha now tint their pale ceramic glaze on primary Unique rolls and their green matcha on secondary rolls.
