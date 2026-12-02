@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- All forms of Poltchageist and Sinistcha now tint their pale ceramic glaze on primary Unique rolls and their green matcha on secondary rolls.
+
 - Reworked Unique battle and party-icon tints for Tyrogue and its three evolutions. Hitmonchan now rolls separate colors for its outfit and boxing gloves.
 
 - Unique Snover and Abomasnow now tint their foliage on a primary roll. Secondary rolls tint Snover’s brown lower body, Abomasnow’s eyes, and Mega Abomasnow’s eyes and crystals, including on party icons.
