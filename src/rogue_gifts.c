@@ -2799,7 +2799,8 @@ static u8 ModifyShinyType(u8 type)
 // Normalize each material separately on both battle sprites and icons.
 static bool8 HasSharedTintRamps(u16 species)
 {
-    return species == SPECIES_SNOVER || species == SPECIES_ABOMASNOW || species == SPECIES_ABOMASNOW_MEGA
+    return species == SPECIES_PANCHAM || species == SPECIES_PANGORO
+        || species == SPECIES_SNOVER || species == SPECIES_ABOMASNOW || species == SPECIES_ABOMASNOW_MEGA
         || species == SPECIES_SINISTEA_PHONY || species == SPECIES_SINISTEA_ANTIQUE
         || species == SPECIES_EEVEE || species == SPECIES_EEVEE_GIGANTAMAX || species == SPECIES_VAPOREON
         || species == SPECIES_JOLTEON || species == SPECIES_FLAREON || species == SPECIES_UMBREON
@@ -2844,7 +2845,7 @@ static bool8 HasSharedTintRamps(u16 species)
 
 static bool8 HasSharedSecondaryTintRamp(u16 species)
 {
-    return HasSharedTintRamps(species) || species == SPECIES_BEARTIC || species == SPECIES_GLACEON || species == SPECIES_QUAGSIRE
+    return HasSharedTintRamps(species) || species == SPECIES_PALPITOAD || species == SPECIES_BEARTIC || species == SPECIES_GLACEON || species == SPECIES_QUAGSIRE
         || species == SPECIES_ZAPDOS || species == SPECIES_CASTFORM_RAINY
         || species == SPECIES_LYCANROC_MIDNIGHT || species == SPECIES_PERSIAN
         || species == SPECIES_GOLEM || species == SPECIES_CLEFAIRY
@@ -2905,7 +2906,7 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
         u16 valuePalette[16];
         u16 valueLayer = RGB_BLACK;
         if (colorsToApply[0] != RGB_ALPHA && (normalizePrimary || battleSpriteSpecies == SPECIES_BLITZLE || battleSpriteSpecies == SPECIES_ZEBSTRIKA
-         || HasSharedTintRamps(battleSpriteSpecies) || battleSpriteSpecies == SPECIES_QUAGSIRE || battleSpriteSpecies == SPECIES_BEARTIC
+         || battleSpriteSpecies == SPECIES_PERSIAN_ALOLAN || HasSharedTintRamps(battleSpriteSpecies) || battleSpriteSpecies == SPECIES_QUAGSIRE || battleSpriteSpecies == SPECIES_BEARTIC
          || battleSpriteSpecies == SPECIES_CLEFAIRY || battleSpriteSpecies == SPECIES_ABSOL || battleSpriteSpecies == SPECIES_PYUKUMUKU
          || battleSpriteSpecies == SPECIES_FROSLASS || battleSpriteSpecies == SPECIES_FROSLASS_MEGA))
             valueLayer = RGB_RED;
@@ -2955,7 +2956,7 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
     u32 mask = GetPartyIconTintMask(species, gender);
     u16 layers[16];
     bool8 normalizePrimary = species == SPECIES_BLITZLE || species == SPECIES_ZEBSTRIKA
-        || species == SPECIES_KAKUNA || species == SPECIES_ABRA
+        || species == SPECIES_PERSIAN_ALOLAN || species == SPECIES_KAKUNA || species == SPECIES_ABRA
         || species == SPECIES_DREEPY || species == SPECIES_DRAGAPULT || species == SPECIES_PYUKUMUKU;
     bool8 wholeBody = GetWholeBodyTintMask(species) != 0;
     if (wholeBody)

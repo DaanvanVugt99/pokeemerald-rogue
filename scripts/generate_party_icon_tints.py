@@ -142,6 +142,7 @@ def project(front_path, icon_path, battle_palette, icon_palette, layers):
 # Hand-mapped when the small icon shares too few colors for spatial projection.
 # Values are the primary and secondary icon palette slots, respectively.
 ICON_REGION_OVERRIDES = {
+    "SPECIES_PALPITOAD": ((4,), (3, 5)),  # Blue body and raised bumps.
     "SPECIES_FLOATZEL": ((6, 7), (4, 5)),
     "SPECIES_METAGROSS": ((1, 12, 13), (2, 3)),
     "SPECIES_CRUSTLE": ((6, 7), (8, 9)),

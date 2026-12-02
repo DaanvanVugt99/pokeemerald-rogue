@@ -5,6 +5,10 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Refined Unique recolor masks for Tympole, Palpitoad, Seismitoad, and Pancham on battle sprites and party icons. Pancham and Pangoro use neutral shading for both tint rolls, and Palpitoad uses it for the secondary tint on its bumps.
+
+- Smoothed the primary Unique coat tint on Alolan Persian’s battle sprites and party icon.
+
 - Reworked Unique tints for Eevee, Gigantamax Eevee, Vaporeon, Jolteon, Flareon, Umbreon, Leafeon, and Sylveon so their coats and signature markings roll separately, including on party icons.
 
 - Updated Unique battle and party-icon tints for Great Tusk, Scream Tail, Brute Bonnet, Iron Treads, and Iron Bundle.
