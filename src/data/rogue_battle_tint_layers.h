@@ -111,6 +111,10 @@ static const u16 *GetPichuFamilyTintLayers(u16 species)
 
 static const u16 *GetBattleTintLayers(u16 species)
 {
+    static const u16 squawkabilly[16] = {
+        [4] = RGB_RED, [5] = RGB_RED, [7] = RGB_RED, // Plumage
+        [1] = RGB_GREEN, [2] = RGB_GREEN, // Crest
+    };
     static const u16 teddiursa[16] = {
         [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
         [6] = RGB_GREEN, [7] = RGB_GREEN, [9] = RGB_GREEN,
@@ -1041,6 +1045,11 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_URSARING: return ursaring;
     case SPECIES_URSALUNA: return ursaluna;
     case SPECIES_URSALUNA_BLOODMOON: return ursalunaBloodmoon;
+    case SPECIES_SQUAWKABILLY_GREEN_PLUMAGE:
+    case SPECIES_SQUAWKABILLY_BLUE_PLUMAGE:
+    case SPECIES_SQUAWKABILLY_YELLOW_PLUMAGE:
+    case SPECIES_SQUAWKABILLY_WHITE_PLUMAGE:
+        return squawkabilly;
     case SPECIES_GREAT_TUSK: return greatTusk;
     case SPECIES_SCREAM_TAIL: return screamTail;
     case SPECIES_BRUTE_BONNET: return bruteBonnet;

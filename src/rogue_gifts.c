@@ -2843,9 +2843,14 @@ static bool8 HasSharedTintRamps(u16 species)
         || species == SPECIES_TAUROS_PALDEAN_COMBAT_BREED;
 }
 
+static bool8 IsSquawkabillyPlumage(u16 species)
+{
+    return species >= SPECIES_SQUAWKABILLY_GREEN_PLUMAGE && species <= SPECIES_SQUAWKABILLY_WHITE_PLUMAGE;
+}
+
 static bool8 HasSharedSecondaryTintRamp(u16 species)
 {
-    return HasSharedTintRamps(species) || species == SPECIES_PALPITOAD || species == SPECIES_BEARTIC || species == SPECIES_GLACEON || species == SPECIES_QUAGSIRE
+    return HasSharedTintRamps(species) || IsSquawkabillyPlumage(species) || species == SPECIES_PALPITOAD || species == SPECIES_BEARTIC || species == SPECIES_GLACEON || species == SPECIES_QUAGSIRE
         || species == SPECIES_ZAPDOS || species == SPECIES_CASTFORM_RAINY
         || species == SPECIES_LYCANROC_MIDNIGHT || species == SPECIES_PERSIAN
         || species == SPECIES_GOLEM || species == SPECIES_CLEFAIRY
@@ -2927,6 +2932,15 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
             inputPal = valuePalette;
         }
         Rogue_GenerateWhitePointsPerLayers(inputPal, layers, layerWhitePoints, gDefaultPaletteLayerMasks);
+        // Retain the plumage color that identifies each Squawkabilly form.
+        if (type1 != TYPE_NONE && IsSquawkabillyPlumage(battleSpriteSpecies))
+        {
+            u16 plumage = layerWhitePoints[0];
+            u16 tint = colorsToApply[0];
+            colorsToApply[0] = RGB((GET_R(plumage) + GET_R(tint)) / 2,
+                                   (GET_G(plumage) + GET_G(tint)) / 2,
+                                   (GET_B(plumage) + GET_B(tint)) / 2);
+        }
         // Keep the original contrast between the pale body and darker accents.
         if (battleSpriteSpecies == SPECIES_CLEFAIRY || battleSpriteSpecies == SPECIES_CLEFABLE)
             layerWhitePoints[0] = layerWhitePoints[1] = RGB_WHITE;

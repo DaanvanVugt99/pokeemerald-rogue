@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Squawkabilly’s Unique tints now separate its plumage and crest, with primary rolls retaining each form’s plumage color.
+
 - Split the Teddiursa family’s Unique tints between the coat and moon markings, including Bloodmoon Ursaluna and party icons.
 
 - Added custom Unique recolor masks for the remaining ancient and future Paradox Pokémon, including Koraidon and Miraidon, on battle sprites and party icons.

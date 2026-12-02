@@ -145,6 +145,30 @@ TEST("Single-region Unique rolls both tint Onix on regular and shiny sprites")
     }
 }
 
+TEST("Unique tint keeps all four Squawkabilly plumages distinct on a Psychic primary roll")
+{
+    static const u16 forms[] = {
+        SPECIES_SQUAWKABILLY_GREEN_PLUMAGE, SPECIES_SQUAWKABILLY_BLUE_PLUMAGE,
+        SPECIES_SQUAWKABILLY_YELLOW_PLUMAGE, SPECIES_SQUAWKABILLY_WHITE_PLUMAGE,
+    };
+    static const u8 iconPlumage[] = {6, 12, 11, 2};
+    u16 feathers[ARRAY_COUNT(forms)], iconFeathers[ARRAY_COUNT(forms)];
+    u32 id = DynamicTypeCustomMonId(TYPE_PSYCHIC, 0, 0, MOVE_NONE, MOVE_NONE, ABILITY_NONE);
+    for (u8 i = 0; i < ARRAY_COUNT(forms); ++i)
+    {
+        u16 palette[16];
+        EXPECT(Rogue_ModifyPaletteDecompress(GetMonSpritePalFromSpecies(forms[i], MON_MALE, FALSE, id), palette));
+        feathers[i] = palette[4];
+        EXPECT(GetColoredMonIconPalette(forms[i], 0, MON_MALE, FALSE, id, palette) == palette);
+        iconFeathers[i] = palette[iconPlumage[i]];
+        for (u8 j = 0; j < i; ++j)
+        {
+            EXPECT(feathers[i] != feathers[j]);
+            EXPECT(iconFeathers[i] != iconFeathers[j]);
+        }
+    }
+}
+
 TEST("Unique tint materials separate Alakazam's yellow fur and brown armor")
 {
     u16 tinted[16];

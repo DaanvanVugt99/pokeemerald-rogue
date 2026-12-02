@@ -142,6 +142,10 @@ def project(front_path, icon_path, battle_palette, icon_palette, layers):
 # Hand-mapped when the small icon shares too few colors for spatial projection.
 # Values are the primary and secondary icon palette slots, respectively.
 ICON_REGION_OVERRIDES = {
+    "SPECIES_SQUAWKABILLY_GREEN_PLUMAGE": ((4, 6), (1,)),
+    "SPECIES_SQUAWKABILLY_BLUE_PLUMAGE": ((8, 12), (1,)),
+    "SPECIES_SQUAWKABILLY_YELLOW_PLUMAGE": ((9, 11), (1,)),
+    "SPECIES_SQUAWKABILLY_WHITE_PLUMAGE": ((2, 13), (1,)),
     "SPECIES_WALKING_WAKE": ((4, 5), (11, 12)),  # Body and mane.
     "SPECIES_IRON_THORNS": ((4, 5), (6, 11)),  # Armor and luminous panels.
     "SPECIES_PALPITOAD": ((4,), (3, 5)),  # Blue body and raised bumps.
