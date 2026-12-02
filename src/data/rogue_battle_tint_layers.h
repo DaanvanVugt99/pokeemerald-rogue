@@ -111,6 +111,74 @@ static const u16 *GetPichuFamilyTintLayers(u16 species)
 
 static const u16 *GetBattleTintLayers(u16 species)
 {
+    static const u16 flutterMane[16] = {
+        [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED,
+        [5] = RGB_GREEN, [6] = RGB_GREEN, [11] = RGB_GREEN,
+    };
+    static const u16 slitherWing[16] = {
+        [1] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED, [13] = RGB_RED,
+        [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 sandyShocks[16] = {
+        [8] = RGB_RED, [9] = RGB_RED, [11] = RGB_RED,
+        [1] = RGB_GREEN, [3] = RGB_GREEN, [7] = RGB_GREEN,
+    };
+    static const u16 roaringMoon[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN,
+    };
+    static const u16 walkingWake[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [7] = RGB_RED,
+        [10] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 gougingFire[16] = {
+        [1] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
+        [2] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN,
+    };
+    static const u16 ragingBolt[16] = {
+        [5] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
+        [4] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN,
+    };
+    static const u16 koraidon[16] = {
+        [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
+    };
+    static const u16 ironHands[16] = {
+        [2] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
+        [8] = RGB_GREEN, [9] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 ironJugulis[16] = {
+        [5] = RGB_RED, [6] = RGB_RED, [8] = RGB_RED, [10] = RGB_RED, [12] = RGB_RED, [14] = RGB_RED,
+        [1] = RGB_GREEN, [3] = RGB_GREEN,
+    };
+    static const u16 ironMoth[16] = {
+        [3] = RGB_RED, [9] = RGB_RED, [15] = RGB_RED,
+        [1] = RGB_GREEN, [4] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 ironThorns[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED,
+        [7] = RGB_GREEN, [8] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 ironValiant[16] = {
+        [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
+        [11] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN,
+    };
+    static const u16 ironLeaves[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN,
+    };
+    static const u16 ironBoulder[16] = {
+        [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED,
+        [9] = RGB_GREEN, [11] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 ironCrown[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED,
+        [5] = RGB_GREEN, [6] = RGB_GREEN, [8] = RGB_GREEN,
+    };
+    static const u16 miraidon[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [7] = RGB_RED, [9] = RGB_RED, [13] = RGB_RED,
+        [8] = RGB_GREEN, [11] = RGB_GREEN,
+    };
     static const u16 tympole[16] = {
         [7] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED,
         [1] = RGB_GREEN, [2] = RGB_GREEN, [8] = RGB_GREEN,
@@ -936,6 +1004,23 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_PIDGEOT_MEGA: return pidgeotMega;
     case SPECIES_PRIMEAPE: return primeape;
     case SPECIES_ANNIHILAPE: return annihilape;
+    case SPECIES_FLUTTER_MANE: return flutterMane;
+    case SPECIES_SLITHER_WING: return slitherWing;
+    case SPECIES_SANDY_SHOCKS: return sandyShocks;
+    case SPECIES_ROARING_MOON: return roaringMoon;
+    case SPECIES_WALKING_WAKE: return walkingWake;
+    case SPECIES_GOUGING_FIRE: return gougingFire;
+    case SPECIES_RAGING_BOLT: return ragingBolt;
+    case SPECIES_KORAIDON: return koraidon;
+    case SPECIES_IRON_HANDS: return ironHands;
+    case SPECIES_IRON_JUGULIS: return ironJugulis;
+    case SPECIES_IRON_MOTH: return ironMoth;
+    case SPECIES_IRON_THORNS: return ironThorns;
+    case SPECIES_IRON_VALIANT: return ironValiant;
+    case SPECIES_IRON_LEAVES: return ironLeaves;
+    case SPECIES_IRON_BOULDER: return ironBoulder;
+    case SPECIES_IRON_CROWN: return ironCrown;
+    case SPECIES_MIRAIDON: return miraidon;
     case SPECIES_GREAT_TUSK: return greatTusk;
     case SPECIES_SCREAM_TAIL: return screamTail;
     case SPECIES_BRUTE_BONNET: return bruteBonnet;

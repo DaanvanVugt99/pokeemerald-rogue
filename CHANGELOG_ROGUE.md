@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Added custom Unique recolor masks for the remaining ancient and future Paradox Pokémon, including Koraidon and Miraidon, on battle sprites and party icons.
+
 - Refined Unique recolor masks for Tympole, Palpitoad, Seismitoad, and Pancham on battle sprites and party icons. Pancham and Pangoro use neutral shading for both tint rolls, and Palpitoad uses it for the secondary tint on its bumps.
 
 - Smoothed the primary Unique coat tint on Alolan Persian’s battle sprites and party icon.
