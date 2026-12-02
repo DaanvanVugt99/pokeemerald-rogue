@@ -142,6 +142,21 @@ def project(front_path, icon_path, battle_palette, icon_palette, layers):
 # Hand-mapped when the small icon shares too few colors for spatial projection.
 # Values are the primary and secondary icon palette slots, respectively.
 ICON_REGION_OVERRIDES = {
+    "SPECIES_ZIGZAGOON": ((6,), (3, 7)),
+    "SPECIES_LINOONE": ((6,), (2, 3, 7)),
+    "SPECIES_ZIGZAGOON_GALARIAN": ((2, 3), (10, 11)),
+    "SPECIES_LINOONE_GALARIAN": ((2, 3), (6, 10)),
+    "SPECIES_OBSTAGOON": ((2, 3), (10,)),
+    "SPECIES_WEEZING_GALARIAN": ((1, 2, 14), (4, 12)),  # Gray body and green smoke.
+    "SPECIES_NAGANADEL": ((9,), (8, 10)),  # Dark purple and lavender/pink markings.
+    "SPECIES_GREAVARD": ((8, 12, 14), (2, 3)),  # Shaggy coat and candle wax.
+    "SPECIES_HOUNDSTONE": ((11, 12, 2), (1, 14)),  # Mane and coat, stone and bone shadows.
+    "SPECIES_WATTREL": ((1, 8, 12, 14), (5,)),
+    "SPECIES_KILOWATTREL": ((1, 14), (5, 7)),
+    "SPECIES_ARON": ((2, 3), (1, 14)),
+    "SPECIES_LAIRON": ((2, 3), (1, 14)),
+    "SPECIES_AGGRON": ((2, 3), (1, 14)),
+    "SPECIES_AGGRON_MEGA": ((2, 3), (1, 14)),
     "SPECIES_SQUAWKABILLY_GREEN_PLUMAGE": ((4, 6), (1,)),
     "SPECIES_SQUAWKABILLY_BLUE_PLUMAGE": ((8, 12), (1,)),
     "SPECIES_SQUAWKABILLY_YELLOW_PLUMAGE": ((9, 11), (1,)),

@@ -111,6 +111,95 @@ static const u16 *GetPichuFamilyTintLayers(u16 species)
 
 static const u16 *GetBattleTintLayers(u16 species)
 {
+    static const u16 zigzagoon[16] = {
+        [5] = RGB_RED, [6] = RGB_RED, [10] = RGB_RED,
+        [3] = RGB_GREEN, [4] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 linoone[16] = {
+        [2] = RGB_RED, [3] = RGB_RED, [13] = RGB_RED,
+        [4] = RGB_GREEN, [5] = RGB_GREEN, [8] = RGB_GREEN,
+    };
+    static const u16 zigzagoonGalarian[16] = {
+        [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
+        [8] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN,
+    };
+    static const u16 linooneGalarian[16] = {
+        [5] = RGB_RED, [6] = RGB_RED,
+        [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 obstagoon[16] = {
+        [5] = RGB_RED, [6] = RGB_RED,
+        [9] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 poipole[16] = {
+        [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED,
+        [4] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN, [14] = RGB_GREEN,
+    };
+    static const u16 naganadel[16] = {
+        [1] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
+        [2] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 weezingGalarian[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [11] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN,
+    };
+    static const u16 greavard[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 houndstone[16] = {
+        [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [8] = RGB_RED, [10] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [1] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN, [11] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 koffing[16] = {
+        [11] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [3] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN,
+        [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 wattrel[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
+        [7] = RGB_GREEN, [9] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 kilowattrel[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
+        [4] = RGB_GREEN, [5] = RGB_GREEN, [13] = RGB_GREEN,
+    };
+    static const u16 aron[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [5] = RGB_RED,
+        [4] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 lairon[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
+        [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 aggron[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED, [14] = RGB_RED,
+        [7] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
+    };
+    static const u16 aggronMega[16] = {
+        [1] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [9] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 gastly[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED,
+        [3] = RGB_GREEN, [4] = RGB_GREEN,
+    };
+    static const u16 haunter[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED,
+        [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
+    };
+    static const u16 gengar[16] = {
+        [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [4] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN,
+    };
+    static const u16 gengarMega[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [5] = RGB_RED,
+        [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN,
+    };
+    static const u16 gengarGigantamax[16] = {
+        [1] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [10] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [11] = RGB_GREEN,
+    };
     static const u16 squawkabilly[16] = {
         [4] = RGB_RED, [5] = RGB_RED, [7] = RGB_RED, // Plumage
         [1] = RGB_GREEN, [2] = RGB_GREEN, // Crest
@@ -1050,6 +1139,28 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_SQUAWKABILLY_YELLOW_PLUMAGE:
     case SPECIES_SQUAWKABILLY_WHITE_PLUMAGE:
         return squawkabilly;
+    case SPECIES_GREAVARD: return greavard;
+    case SPECIES_HOUNDSTONE: return houndstone;
+    case SPECIES_POIPOLE: return poipole;
+    case SPECIES_NAGANADEL: return naganadel;
+    case SPECIES_WEEZING_GALARIAN: return weezingGalarian;
+    case SPECIES_ZIGZAGOON: return zigzagoon;
+    case SPECIES_LINOONE: return linoone;
+    case SPECIES_ZIGZAGOON_GALARIAN: return zigzagoonGalarian;
+    case SPECIES_LINOONE_GALARIAN: return linooneGalarian;
+    case SPECIES_OBSTAGOON: return obstagoon;
+    case SPECIES_KOFFING: return koffing;
+    case SPECIES_WATTREL: return wattrel;
+    case SPECIES_KILOWATTREL: return kilowattrel;
+    case SPECIES_ARON: return aron;
+    case SPECIES_LAIRON: return lairon;
+    case SPECIES_AGGRON: return aggron;
+    case SPECIES_AGGRON_MEGA: return aggronMega;
+    case SPECIES_GASTLY: return gastly;
+    case SPECIES_HAUNTER: return haunter;
+    case SPECIES_GENGAR: return gengar;
+    case SPECIES_GENGAR_MEGA: return gengarMega;
+    case SPECIES_GENGAR_GIGANTAMAX: return gengarGigantamax;
     case SPECIES_GREAT_TUSK: return greatTusk;
     case SPECIES_SCREAM_TAIL: return screamTail;
     case SPECIES_BRUTE_BONNET: return bruteBonnet;

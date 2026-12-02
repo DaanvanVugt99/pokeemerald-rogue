@@ -1255,16 +1255,16 @@ const u16 sTypeTintColors[NUMBER_OF_MON_TYPES] =
     [TYPE_NORMAL] = RGB_RANGE_255_TO_31(255, 236, 206),
     [TYPE_FIGHTING] = RGB_RANGE_255_TO_31(179, 39, 27),
     [TYPE_FLYING] = RGB_RANGE_255_TO_31(154, 217, 232),
-    [TYPE_POISON] = RGB_RANGE_255_TO_31(254, 20, 255),
-    [TYPE_GROUND] = RGB_RANGE_255_TO_31(142, 102, 59),
-    [TYPE_ROCK] = RGB_RANGE_255_TO_31(202, 162, 86),
+    [TYPE_POISON] = RGB_RANGE_255_TO_31(167, 68, 207),
+    [TYPE_GROUND] = RGB(29, 26, 17),
+    [TYPE_ROCK] = RGB(14, 10, 8),
     [TYPE_BUG] = RGB_RANGE_255_TO_31(188, 202, 121),
     [TYPE_GHOST] = RGB_WHITE,
     [TYPE_STEEL] = RGB_RANGE_255_TO_31(142, 142, 142),
     [TYPE_MYSTERY] = RGB_WHITE,
     [TYPE_FIRE] = RGB_RANGE_255_TO_31(255, 170, 71),
     [TYPE_WATER] = RGB_RANGE_255_TO_31(37, 178, 255),
-    [TYPE_GRASS] = RGB_RANGE_255_TO_31(33, 255, 32),
+    [TYPE_GRASS] = RGB(16, 26, 12),
     [TYPE_ELECTRIC] = RGB_RANGE_255_TO_31(255, 227, 20),
     [TYPE_PSYCHIC] = RGB_RANGE_255_TO_31(254, 80, 255),
     [TYPE_ICE] = RGB_RANGE_255_TO_31(163, 255, 253),
@@ -1276,23 +1276,22 @@ const u16 sTypeTintColors[NUMBER_OF_MON_TYPES] =
 #endif
 };
 
-// Alternate coat colors for whole-body secondary rolls.
-static const u16 sSecondaryCoatColors[NUMBER_OF_MON_TYPES] =
+static const u16 sAlternateTypeTintColors[NUMBER_OF_MON_TYPES] =
 {
     [TYPE_NORMAL] = RGB_RANGE_255_TO_31(200, 176, 154),
-    [TYPE_FIGHTING] = RGB_RANGE_255_TO_31(235, 90, 54),
+    [TYPE_FIGHTING] = RGB(15, 2, 6),
     [TYPE_FLYING] = RGB_RANGE_255_TO_31(108, 146, 224),
-    [TYPE_POISON] = RGB_RANGE_255_TO_31(167, 68, 207),
-    [TYPE_GROUND] = RGB_RANGE_255_TO_31(211, 158, 92),
-    [TYPE_ROCK] = RGB_RANGE_255_TO_31(160, 133, 109),
+    [TYPE_POISON] = RGB(20, 31, 2),
+    [TYPE_GROUND] = RGB(24, 18, 12),
+    [TYPE_ROCK] = RGB(18, 18, 17),
     [TYPE_BUG] = RGB_RANGE_255_TO_31(124, 177, 62),
-    [TYPE_GHOST] = RGB_RANGE_255_TO_31(160, 136, 208),
+    [TYPE_GHOST] = RGB(7, 6, 18),
     [TYPE_STEEL] = RGB_RANGE_255_TO_31(156, 185, 211),
     [TYPE_MYSTERY] = RGB_RANGE_255_TO_31(194, 185, 223),
     [TYPE_FIRE] = RGB_RANGE_255_TO_31(255, 93, 61),
-    [TYPE_WATER] = RGB_RANGE_255_TO_31(44, 190, 160),
-    [TYPE_GRASS] = RGB_RANGE_255_TO_31(60, 184, 102),
-    [TYPE_ELECTRIC] = RGB_RANGE_255_TO_31(255, 176, 54),
+    [TYPE_WATER] = RGB(4, 20, 24),
+    [TYPE_GRASS] = RGB(5, 15, 8),
+    [TYPE_ELECTRIC] = RGB(31, 31, 18),
     [TYPE_PSYCHIC] = RGB_RANGE_255_TO_31(245, 113, 160),
     [TYPE_ICE] = RGB_RANGE_255_TO_31(110, 195, 235),
     [TYPE_DRAGON] = RGB_RANGE_255_TO_31(116, 80, 224),
@@ -2543,6 +2542,31 @@ bool8 RogueGift_DebugAllDynamicSpeciesHaveExoticMoves(u8 requiredCount)
     return result;
 }
 
+void RogueGift_DebugRerollTypedParty(u8 level)
+{
+    u16 selected[PARTY_SIZE];
+    for (u8 i = 0; i < PARTY_SIZE; ++i)
+    {
+        u16 species;
+        u8 previous;
+        do
+        {
+            species = 1 + Random() % (NUM_SPECIES - 1);
+            for (previous = 0; previous < i && selected[previous] != species; ++previous)
+                ;
+        } while (previous < i || !IsSpeciesEnabled(species)
+              || !gRoguePokemonProfiles[species].levelUpMoves || !gRoguePokemonProfiles[species].tutorMoves);
+        selected[i] = species;
+
+        u8 rarity = RogueGift_RollDynamicUniqueRarity(TRUE);
+        RogueGiftId id = RogueGift_CreateDynamicMonIdRawWithTypingChance(rarity, species, 100);
+        u16 heldItem = GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM);
+        RogueGift_CreateMon(id, &gPlayerParty[i], species, level, USE_RANDOM_IVS);
+        SetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM, &heldItem);
+    }
+    CalculatePlayerPartyCount();
+}
+
 u16 RogueGift_DebugSelectRandomDynamicSpecies(void)
 {
     u16 species;
@@ -2797,9 +2821,20 @@ static u8 ModifyShinyType(u8 type)
 #include "data/rogue_battle_tint_layers.h"
 
 // Normalize each material separately on both battle sprites and icons.
+static bool8 IsGengarForm(u16 species)
+{
+    return species == SPECIES_GENGAR || species == SPECIES_GENGAR_MEGA || species == SPECIES_GENGAR_GIGANTAMAX;
+}
+
 static bool8 HasSharedTintRamps(u16 species)
 {
-    return species == SPECIES_PANCHAM || species == SPECIES_PANGORO
+    return species == SPECIES_NAGANADEL || species == SPECIES_OBSTAGOON
+        || species == SPECIES_ZIGZAGOON || species == SPECIES_LINOONE
+        || species == SPECIES_ZIGZAGOON_GALARIAN || species == SPECIES_LINOONE_GALARIAN || species == SPECIES_WEEZING_GALARIAN
+        || species == SPECIES_GREAVARD || species == SPECIES_HOUNDSTONE
+        || species == SPECIES_WATTREL || species == SPECIES_KILOWATTREL
+        || species == SPECIES_ARON || species == SPECIES_LAIRON || species == SPECIES_AGGRON || species == SPECIES_AGGRON_MEGA
+        || species == SPECIES_PANCHAM || species == SPECIES_PANGORO
         || species == SPECIES_SNOVER || species == SPECIES_ABOMASNOW || species == SPECIES_ABOMASNOW_MEGA
         || species == SPECIES_SINISTEA_PHONY || species == SPECIES_SINISTEA_ANTIQUE
         || species == SPECIES_EEVEE || species == SPECIES_EEVEE_GIGANTAMAX || species == SPECIES_VAPOREON
@@ -2891,16 +2926,15 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
         colorsToApply[1] = RGB_ALPHA;
         colorsToApply[2] = RGB_ALPHA;
 
-        if(type1 != TYPE_NONE)
-            colorsToApply[0] = sTypeTintColors[type1];
-
-        if(type2 != TYPE_NONE)
-        {
-            if (wholeBody && type1 == TYPE_NONE)
-                colorsToApply[0] = sSecondaryCoatColors[type2];
-            else
-                colorsToApply[1] = sTypeTintColors[type2];
-        }
+        // Both typed gift formats store an independent random roll at the same offset.
+        // Its low bit stays with the individual through evolution and storage.
+        union DynamicGiftTraits traits = {.id = id};
+        bool8 alternate = wholeBody ? type2 != TYPE_NONE : (traits.typed.roll & 1);
+        const u16 *tints = alternate ? sAlternateTypeTintColors : sTypeTintColors;
+        if (type1 != TYPE_NONE)
+            colorsToApply[0] = tints[type1];
+        if (type2 != TYPE_NONE)
+            colorsToApply[wholeBody ? 0 : 1] = tints[type2];
 
         if (layers == NULL)
         {
@@ -2910,7 +2944,7 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
         // Treat these differently hued materials as one shaded tint ramp.
         u16 valuePalette[16];
         u16 valueLayer = RGB_BLACK;
-        if (colorsToApply[0] != RGB_ALPHA && (normalizePrimary || battleSpriteSpecies == SPECIES_URSALUNA_BLOODMOON
+        if (colorsToApply[0] != RGB_ALPHA && (normalizePrimary || IsGengarForm(battleSpriteSpecies) || battleSpriteSpecies == SPECIES_URSALUNA_BLOODMOON
          || battleSpriteSpecies == SPECIES_BLITZLE || battleSpriteSpecies == SPECIES_ZEBSTRIKA
          || battleSpriteSpecies == SPECIES_PERSIAN_ALOLAN || HasSharedTintRamps(battleSpriteSpecies) || battleSpriteSpecies == SPECIES_QUAGSIRE || battleSpriteSpecies == SPECIES_BEARTIC
          || battleSpriteSpecies == SPECIES_CLEFAIRY || battleSpriteSpecies == SPECIES_ABSOL || battleSpriteSpecies == SPECIES_PYUKUMUKU
@@ -2970,7 +3004,7 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
 {
     u32 mask = GetPartyIconTintMask(species, gender);
     u16 layers[16];
-    bool8 normalizePrimary = species == SPECIES_URSALUNA_BLOODMOON
+    bool8 normalizePrimary = IsGengarForm(species) || species == SPECIES_URSALUNA_BLOODMOON
         || species == SPECIES_BLITZLE || species == SPECIES_ZEBSTRIKA
         || species == SPECIES_PERSIAN_ALOLAN || species == SPECIES_KAKUNA || species == SPECIES_ABRA
         || species == SPECIES_DREEPY || species == SPECIES_DRAGAPULT || species == SPECIES_PYUKUMUKU;

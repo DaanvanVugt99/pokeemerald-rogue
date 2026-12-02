@@ -5,6 +5,26 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Split regular Zigzagoon and Linoone’s Unique recolors between brown and cream fur on battle sprites and party icons.
+
+- Split the Obstagoon family’s unique recolors between white fur and red facial accents on battle sprites and party icons.
+
+- Updated Poipole and Naganadel’s Unique tints to feature their markings, and split Galarian Weezing’s gray body and green smoke across its two rolls.
+
+- Refined Greavard and Houndstone’s Unique masks to separate their shaggy coats from the candle and gravestone details.
+
+- Swapped Koffing’s Unique tint regions to follow Weezing’s primary body and secondary accent colors.
+
+- Split Wattrel and Kilowattrel’s Unique tints between their dark plumage and yellow feather markings, including party icons.
+
+- Split Unique tints on Aron, Lairon, Aggron, and Mega Aggron between their silver armor and darker bodies, including party icons.
+
+- Added Reroll Typed Party to the debug Rogue Utils menu for testing Unique colors across evolution stages.
+
+- Corrected Unique tint masks for Gastly, Haunter, and all Gengar forms so body tints follow the visible purple shades.
+
+- Split-mask Unique Pokémon can roll either type shade on either region. Updated the Grass, Water, Electric, Poison, Ground, and Rock tint pairs. Ghost now rolls deep indigo as its alternate, and Fighting rolls oxblood.
+
 - Squawkabilly’s Unique tints now separate its plumage and crest, with primary rolls retaining each form’s plumage color.
 
 - Split the Teddiursa family’s Unique tints between the coat and moon markings, including Bloodmoon Ursaluna and party icons.

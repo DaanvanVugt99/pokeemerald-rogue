@@ -145,6 +145,49 @@ TEST("Single-region Unique rolls both tint Onix on regular and shiny sprites")
     }
 }
 
+TEST("Debug typed party rerolls all six slots with distinct species and a new typing")
+{
+    for (u8 roll = 0; roll < 2; ++roll)
+    {
+        RogueGift_DebugRerollTypedParty(50);
+        EXPECT_EQ(gPlayerPartyCount, PARTY_SIZE);
+        for (u8 i = 0; i < PARTY_SIZE; ++i)
+        {
+            u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+            RogueGiftId id = RogueGift_GetCustomMonId(&gPlayerParty[i]);
+            u8 type = RogueGift_GetCustomMonType(id, 0);
+            if (type == TYPE_NONE)
+                type = RogueGift_GetCustomMonType(id, 1);
+            EXPECT(species != SPECIES_NONE);
+            EXPECT(type != TYPE_NONE);
+            EXPECT(type != GetTypeBySpecies(species, 0, 0));
+            EXPECT(type != GetTypeBySpecies(species, 1, 0));
+            EXPECT_EQ(GetMonData(&gPlayerParty[i], MON_DATA_LEVEL), 50);
+            for (u8 j = 0; j < i; ++j)
+                EXPECT(species != GetMonData(&gPlayerParty[j], MON_DATA_SPECIES));
+        }
+    }
+}
+
+TEST("Unique tint rolls either shade on either mask for battle sprites and icons")
+{
+    for (u8 slot = 0; slot < 2; ++slot)
+    {
+        u32 id = DynamicTypeCustomMonId(TYPE_WATER, slot, 0, MOVE_NONE, MOVE_NONE, ABILITY_NONE);
+        u16 battle[2][16], icon[2][16];
+        for (u8 shade = 0; shade < 2; ++shade)
+        {
+            u32 traits = id | (shade << 8);
+            EXPECT(Rogue_ModifyPaletteDecompress(GetMonSpritePalFromSpecies(SPECIES_ALAKAZAM, MON_MALE, FALSE, traits), battle[shade]));
+            EXPECT(GetColoredMonIconPalette(SPECIES_ALAKAZAM, 0, MON_MALE, FALSE, traits, icon[shade]) == icon[shade]);
+        }
+        EXPECT_EQ(battle[0][7] != battle[1][7], slot == 1);
+        EXPECT_EQ(battle[0][12] != battle[1][12], slot == 0);
+        EXPECT_EQ(icon[0][6] != icon[1][6], slot == 1);
+        EXPECT_EQ(icon[0][9] != icon[1][9], slot == 0);
+    }
+}
+
 TEST("Unique tint keeps all four Squawkabilly plumages distinct on a Psychic primary roll")
 {
     static const u16 forms[] = {

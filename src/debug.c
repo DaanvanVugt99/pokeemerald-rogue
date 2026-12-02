@@ -122,6 +122,7 @@ enum RogueUtilMenu
     DEBUG_ROGUE_UTIL_MENU_CHANGE_OUTFIT,
     DEBUG_ROGUE_UTIL_MENU_RANDOM_TEAM,
     DEBUG_ROGUE_UTIL_MENU_GIVE_RANDOM_UNIQUE,
+    DEBUG_ROGUE_UTIL_MENU_REROLL_TYPED_PARTY,
     DEBUG_ROGUE_UTIL_MENU_GIVE_LEGENDARY_UNIQUE,
     DEBUG_ROGUE_UTIL_MENU_GIVE_ANOMALOUS_UNIQUE,
     DEBUG_ROGUE_UTIL_MENU_REROLL_UNIQUE_TRACKER,
@@ -384,6 +385,7 @@ static void DebugAction_RogueUtil_SetWeather(u8 taskId);
 static void DebugAction_RogueUtil_ChangeOutfit(u8 taskId);
 static void DebugAction_RogueUtil_RandomTradeTeam(u8 taskId);
 static void DebugAction_RogueUtil_GiveRandomUnique(u8 taskId);
+static void DebugAction_RogueUtil_RerollTypedParty(u8 taskId);
 static void DebugAction_RogueUtil_GiveLegendaryUnique(u8 taskId);
 static void DebugAction_RogueUtil_GiveAnomalousUnique(u8 taskId);
 static void DebugAction_RogueUtil_RerollUniqueTracker(u8 taskId);
@@ -537,6 +539,7 @@ static const u8 sDebugText_RogueUtil_SetWeather[] =          _("Set Weather");
 static const u8 sDebugText_RogueUtil_ChangeOutfit[] =        _("Change Outfit");
 static const u8 sDebugText_RogueUtil_TradeTeam[] =           _("Trade Team");
 static const u8 sDebugText_RogueUtil_GiveRandomUnique[] =    _("Give Random Unique");
+static const u8 sDebugText_RogueUtil_RerollTypedParty[] =    _("Reroll Typed Party");
 static const u8 sDebugText_RogueUtil_GiveLegendaryUnique[] = _("Give Legendary Unique");
 static const u8 sDebugText_RogueUtil_GiveAnomalousUnique[] = _("Give Anomalous Unique");
 static const u8 sDebugText_RogueUtil_RerollUniqueTracker[] = _("Reroll Unique Tracker");
@@ -723,6 +726,7 @@ static const struct ListMenuItem sDebugMenu_Items_RogueUtilities[] =
     [DEBUG_ROGUE_UTIL_MENU_CHANGE_OUTFIT]       = {sDebugText_RogueUtil_ChangeOutfit,    DEBUG_ROGUE_UTIL_MENU_CHANGE_OUTFIT},
     [DEBUG_ROGUE_UTIL_MENU_RANDOM_TEAM]         = {sDebugText_RogueUtil_TradeTeam,       DEBUG_ROGUE_UTIL_MENU_RANDOM_TEAM},
     [DEBUG_ROGUE_UTIL_MENU_GIVE_RANDOM_UNIQUE] = {sDebugText_RogueUtil_GiveRandomUnique, DEBUG_ROGUE_UTIL_MENU_GIVE_RANDOM_UNIQUE},
+    [DEBUG_ROGUE_UTIL_MENU_REROLL_TYPED_PARTY] = {sDebugText_RogueUtil_RerollTypedParty, DEBUG_ROGUE_UTIL_MENU_REROLL_TYPED_PARTY},
     [DEBUG_ROGUE_UTIL_MENU_GIVE_LEGENDARY_UNIQUE] = {sDebugText_RogueUtil_GiveLegendaryUnique, DEBUG_ROGUE_UTIL_MENU_GIVE_LEGENDARY_UNIQUE},
     [DEBUG_ROGUE_UTIL_MENU_GIVE_ANOMALOUS_UNIQUE] = {sDebugText_RogueUtil_GiveAnomalousUnique, DEBUG_ROGUE_UTIL_MENU_GIVE_ANOMALOUS_UNIQUE},
     [DEBUG_ROGUE_UTIL_MENU_REROLL_UNIQUE_TRACKER] = {sDebugText_RogueUtil_RerollUniqueTracker, DEBUG_ROGUE_UTIL_MENU_REROLL_UNIQUE_TRACKER},
@@ -890,6 +894,7 @@ static void (*const sDebugMenu_Actions_RogueUtilities[])(u8) =
     [DEBUG_ROGUE_UTIL_MENU_CHANGE_OUTFIT]     = DebugAction_RogueUtil_ChangeOutfit,
     [DEBUG_ROGUE_UTIL_MENU_RANDOM_TEAM]       = DebugAction_RogueUtil_RandomTradeTeam,
     [DEBUG_ROGUE_UTIL_MENU_GIVE_RANDOM_UNIQUE] = DebugAction_RogueUtil_GiveRandomUnique,
+    [DEBUG_ROGUE_UTIL_MENU_REROLL_TYPED_PARTY] = DebugAction_RogueUtil_RerollTypedParty,
     [DEBUG_ROGUE_UTIL_MENU_GIVE_LEGENDARY_UNIQUE] = DebugAction_RogueUtil_GiveLegendaryUnique,
     [DEBUG_ROGUE_UTIL_MENU_GIVE_ANOMALOUS_UNIQUE] = DebugAction_RogueUtil_GiveAnomalousUnique,
     [DEBUG_ROGUE_UTIL_MENU_REROLL_UNIQUE_TRACKER] = DebugAction_RogueUtil_RerollUniqueTracker,
@@ -2392,6 +2397,15 @@ static void DebugAction_RogueUtil_GiveUnique(u8 taskId, u8 rarity, bool8 anomalo
         PlaySE(SE_FAILURE);
     }
 
+    Debug_DestroyMenu_Full(taskId);
+    ScriptContext_Enable();
+}
+
+static void DebugAction_RogueUtil_RerollTypedParty(u8 taskId)
+{
+    RogueGift_DebugRerollTypedParty(Rogue_IsRunActive() ? Rogue_CalculatePlayerLvlCap() : 50);
+    FlagSet(FLAG_SYS_POKEMON_GET);
+    PlaySE(SE_USE_ITEM);
     Debug_DestroyMenu_Full(taskId);
     ScriptContext_Enable();
 }
