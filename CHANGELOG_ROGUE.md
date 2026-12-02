@@ -7,6 +7,8 @@ Format follows Keep a Changelog loosely:
 
 - Reworked Unique tints for Eevee, Gigantamax Eevee, Vaporeon, Jolteon, Flareon, Umbreon, Leafeon, and Sylveon so their coats and signature markings roll separately, including on party icons.
 
+- Reworked Unique battle and party-icon tints for the Pichu line, including Pikachu’s costumes, caps and Gigantamax form, Alolan Raichu, and both Mega Raichu forms.
+
 - Remoraid’s secondary Unique tint now follows its pale fins, and Octillery’s follows its yellow spots and suckers. Primary rolls tint the body across the line.
 
 - Smoochum and Jynx now tint their pink and red regions on primary Unique rolls and their yellow regions on secondary rolls, including party icons.

@@ -1,3 +1,114 @@
+static const u16 *GetPichuFamilyTintLayers(u16 species)
+{
+    static const u16 pichu[16] = {
+        [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED,
+        [2] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 pichuSpikyEared[16] = {
+        [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
+        [2] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 pikachu[16] = {
+        [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
+        [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN,
+    };
+    static const u16 pikachuCosplay[16] = {
+        [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
+        [4] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 pikachuRockStar[16] = {
+        [3] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED, [9] = RGB_RED,
+        [7] = RGB_GREEN, [8] = RGB_GREEN, [11] = RGB_GREEN,
+    };
+    static const u16 pikachuBelle[16] = {
+        [2] = RGB_RED, [4] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED,
+        [1] = RGB_GREEN, [6] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 pikachuPopStar[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [9] = RGB_RED, [11] = RGB_RED,
+        [4] = RGB_GREEN, [8] = RGB_GREEN, [10] = RGB_GREEN, [14] = RGB_GREEN,
+    };
+    static const u16 pikachuPhD[16] = {
+        [4] = RGB_RED, [6] = RGB_RED, [8] = RGB_RED,
+        [9] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 pikachuLibre[16] = {
+        [3] = RGB_RED, [5] = RGB_RED, [7] = RGB_RED,
+        [6] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN,
+    };
+    static const u16 pikachuOriginalCap[16] = {
+        [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [2] = RGB_GREEN, [5] = RGB_GREEN, [8] = RGB_GREEN,
+    };
+    static const u16 pikachuHoennCap[16] = {
+        [9] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED,
+        [2] = RGB_GREEN, [4] = RGB_GREEN, [8] = RGB_GREEN,
+    };
+    static const u16 pikachuKalosCap[16] = {
+        [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [6] = RGB_GREEN,
+    };
+    static const u16 pikachuAlolaCap[16] = {
+        [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [4] = RGB_GREEN,
+    };
+    static const u16 pikachuPartnerCap[16] = {
+        [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [2] = RGB_GREEN, [5] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 pikachuWorldCap[16] = {
+        [8] = RGB_RED, [9] = RGB_RED, [12] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN,
+    };
+    static const u16 pikachuGigantamax[16] = {
+        [7] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED, [13] = RGB_RED, [15] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 raichu[16] = {
+        [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
+        [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
+    };
+    static const u16 raichuAlolan[16] = {
+        [5] = RGB_RED, [6] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [4] = RGB_GREEN,
+    };
+    static const u16 raichuMegaX[16] = {
+        [6] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED, [15] = RGB_RED,
+        [2] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 raichuMegaY[16] = {
+        [2] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED, [9] = RGB_RED,
+        [4] = RGB_GREEN, [8] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN,
+    };
+
+    switch (species)
+    {
+    case SPECIES_PICHU: return pichu;
+    case SPECIES_PICHU_SPIKY_EARED: return pichuSpikyEared;
+    case SPECIES_PIKACHU: return pikachu;
+    case SPECIES_PIKACHU_COSPLAY: return pikachuCosplay;
+    case SPECIES_PIKACHU_ROCK_STAR: return pikachuRockStar;
+    case SPECIES_PIKACHU_BELLE: return pikachuBelle;
+    case SPECIES_PIKACHU_POP_STAR: return pikachuPopStar;
+    case SPECIES_PIKACHU_PH_D: return pikachuPhD;
+    case SPECIES_PIKACHU_LIBRE: return pikachuLibre;
+    case SPECIES_PIKACHU_ORIGINAL_CAP: return pikachuOriginalCap;
+    case SPECIES_PIKACHU_HOENN_CAP: return pikachuHoennCap;
+    case SPECIES_PIKACHU_SINNOH_CAP: return pikachuHoennCap;
+    case SPECIES_PIKACHU_UNOVA_CAP: return pikachuOriginalCap;
+    case SPECIES_PIKACHU_KALOS_CAP: return pikachuKalosCap;
+    case SPECIES_PIKACHU_ALOLA_CAP: return pikachuAlolaCap;
+    case SPECIES_PIKACHU_PARTNER_CAP: return pikachuPartnerCap;
+    case SPECIES_PIKACHU_WORLD_CAP: return pikachuWorldCap;
+    case SPECIES_PIKACHU_GIGANTAMAX: return pikachuGigantamax;
+    case SPECIES_RAICHU: return raichu;
+    case SPECIES_RAICHU_ALOLAN: return raichuAlolan;
+    case SPECIES_RAICHU_MEGA_X: return raichuMegaX;
+    case SPECIES_RAICHU_MEGA_Y: return raichuMegaY;
+    default: return NULL;
+    }
+}
+
 static const u16 *GetBattleTintLayers(u16 species)
 {
     static const u16 ninetales[16] = {
@@ -869,6 +980,6 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_STARLY: return starly;
     case SPECIES_STARAVIA: return staravia;
     case SPECIES_STARAPTOR: return staraptor;
-    default: return NULL;
+    default: return GetPichuFamilyTintLayers(species);
     }
 }

@@ -2805,6 +2805,10 @@ static bool8 HasSharedTintRamps(u16 species)
         || species == SPECIES_JOLTEON || species == SPECIES_FLAREON || species == SPECIES_UMBREON
         || species == SPECIES_LEAFEON || species == SPECIES_SYLVEON
         || species == SPECIES_REMORAID || species == SPECIES_OCTILLERY
+        || species == SPECIES_PICHU || species == SPECIES_PIKACHU || species == SPECIES_RAICHU
+        || species == SPECIES_RAICHU_ALOLAN || species == SPECIES_PICHU_SPIKY_EARED
+        || (species >= SPECIES_PIKACHU_COSPLAY && species <= SPECIES_PIKACHU_WORLD_CAP)
+        || species == SPECIES_PIKACHU_GIGANTAMAX || species == SPECIES_RAICHU_MEGA_X || species == SPECIES_RAICHU_MEGA_Y
         || species == SPECIES_SMOOCHUM || species == SPECIES_JYNX
         || species == SPECIES_CHIKORITA || species == SPECIES_BAYLEEF || species == SPECIES_MEGANIUM || species == SPECIES_MEGANIUM_MEGA
         || species == SPECIES_SHINX || species == SPECIES_LUXIO || species == SPECIES_LUXRAY
