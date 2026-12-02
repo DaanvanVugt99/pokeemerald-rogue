@@ -2905,7 +2905,8 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
         // Treat these differently hued materials as one shaded tint ramp.
         u16 valuePalette[16];
         u16 valueLayer = RGB_BLACK;
-        if (colorsToApply[0] != RGB_ALPHA && (normalizePrimary || battleSpriteSpecies == SPECIES_BLITZLE || battleSpriteSpecies == SPECIES_ZEBSTRIKA
+        if (colorsToApply[0] != RGB_ALPHA && (normalizePrimary || battleSpriteSpecies == SPECIES_URSALUNA_BLOODMOON
+         || battleSpriteSpecies == SPECIES_BLITZLE || battleSpriteSpecies == SPECIES_ZEBSTRIKA
          || battleSpriteSpecies == SPECIES_PERSIAN_ALOLAN || HasSharedTintRamps(battleSpriteSpecies) || battleSpriteSpecies == SPECIES_QUAGSIRE || battleSpriteSpecies == SPECIES_BEARTIC
          || battleSpriteSpecies == SPECIES_CLEFAIRY || battleSpriteSpecies == SPECIES_ABSOL || battleSpriteSpecies == SPECIES_PYUKUMUKU
          || battleSpriteSpecies == SPECIES_FROSLASS || battleSpriteSpecies == SPECIES_FROSLASS_MEGA))
@@ -2955,7 +2956,8 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
 {
     u32 mask = GetPartyIconTintMask(species, gender);
     u16 layers[16];
-    bool8 normalizePrimary = species == SPECIES_BLITZLE || species == SPECIES_ZEBSTRIKA
+    bool8 normalizePrimary = species == SPECIES_URSALUNA_BLOODMOON
+        || species == SPECIES_BLITZLE || species == SPECIES_ZEBSTRIKA
         || species == SPECIES_PERSIAN_ALOLAN || species == SPECIES_KAKUNA || species == SPECIES_ABRA
         || species == SPECIES_DREEPY || species == SPECIES_DRAGAPULT || species == SPECIES_PYUKUMUKU;
     bool8 wholeBody = GetWholeBodyTintMask(species) != 0;
