@@ -5,6 +5,8 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Split Unique tints on the Chikorita line between the body and foliage, including the flower collars on Meganium and Mega Meganium.
+
 - Shinx, Luxio, and Luxray now share a consistent Unique tint split across their battle sprites and party icons. Primary rolls tint the coat and secondary rolls tint the yellow markings.
 
 - Reworked Unique battle and party-icon tints for the Mareep line. Primary rolls follow the skin, while secondary rolls color the fleece or regular Ampharos’s signal lights.
