@@ -427,6 +427,26 @@ static const u16 *GetBattleTintLayers(u16 species)
         [9] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED,
         [1] = RGB_GREEN, [4] = RGB_GREEN, [7] = RGB_GREEN, [10] = RGB_GREEN,
     };
+    static const u16 greatTusk[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
+    };
+    static const u16 screamTail[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED,
+        [4] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN, [8] = RGB_GREEN,
+    };
+    static const u16 bruteBonnet[16] = {
+        [2] = RGB_RED, [4] = RGB_RED, [7] = RGB_RED, [11] = RGB_RED,
+        [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 ironTreads[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [14] = RGB_RED,
+        [2] = RGB_GREEN, [3] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 ironBundle[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [14] = RGB_RED,
+        [9] = RGB_GREEN, [10] = RGB_GREEN, [13] = RGB_GREEN,
+    };
     static const u16 smoochum[16] = {
         [5] = RGB_RED, [6] = RGB_RED, [8] = RGB_RED, [11] = RGB_RED,
         [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
@@ -898,6 +918,11 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_PIDGEOT_MEGA: return pidgeotMega;
     case SPECIES_PRIMEAPE: return primeape;
     case SPECIES_ANNIHILAPE: return annihilape;
+    case SPECIES_GREAT_TUSK: return greatTusk;
+    case SPECIES_SCREAM_TAIL: return screamTail;
+    case SPECIES_BRUTE_BONNET: return bruteBonnet;
+    case SPECIES_IRON_TREADS: return ironTreads;
+    case SPECIES_IRON_BUNDLE: return ironBundle;
     case SPECIES_REMORAID: return remoraid;
     case SPECIES_CASTFORM_ECLIPSE: return castformEclipse;
     case SPECIES_ALAKAZAM: return alakazam;
