@@ -2800,6 +2800,7 @@ static u8 ModifyShinyType(u8 type)
 static bool8 HasSharedTintRamps(u16 species)
 {
     return species == SPECIES_SNOVER || species == SPECIES_ABOMASNOW || species == SPECIES_ABOMASNOW_MEGA
+        || species == SPECIES_TYROGUE || species == SPECIES_HITMONLEE || species == SPECIES_HITMONCHAN || species == SPECIES_HITMONTOP
         || species == SPECIES_SHELLDER || species == SPECIES_CLOYSTER
         || species == SPECIES_PIDOVE || species == SPECIES_TRANQUILL || species == SPECIES_UNFEZANT
         || species == SPECIES_SNEASEL || species == SPECIES_WEAVILE
