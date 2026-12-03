@@ -11,6 +11,7 @@ enum
     UNIQUE_RARITY_EPIC,         // 2 exotic moves + standard ability, or new type + typed move + 1 exotic move + standard ability
     UNIQUE_RARITY_EXOTIC,       // bespoke made mons for Quest rewards
     UNIQUE_RARITY_LEGENDARY,    // 2 total custom moves + standard and unique abilities
+    UNIQUE_RARITY_PRISMATIC,    // Two new types, one signature move and one retyped exotic per type.
 };
 
 RogueGiftId RogueGift_GetCustomMonId(struct Pokemon* mon);
@@ -18,6 +19,8 @@ RogueGiftId RogueGift_GetCustomBoxMonId(struct BoxPokemon* mon);
 u32 RogueGift_GetCustomMonIdBySpecies(u16 species, u32 otId);
 
 u16 RogueGift_GetCustomMonMove(RogueGiftId id, u8 i);
+u16 RogueGift_GetMoveAnimationTint(struct Pokemon *mon, u32 otId, u16 move, u8 effectiveType);
+u8 RogueGift_GetPrismaticMoveType(struct Pokemon *mon, u32 otId, u16 move);
 u16 RogueGift_GetCustomMonMoveCount(RogueGiftId id);
 
 u16 RogueGift_GetCustomMonAbility(u32 id, u8 i);
@@ -33,6 +36,7 @@ u16 RogueGift_GetStandardAbilityFlavor(u16 ability, u32 flavorRoll);
 
 #ifdef ROGUE_DEBUG
 u16 RogueGift_DebugGetDynamicSynergyProfileId(u16 ability);
+RogueGiftId RogueGift_DebugCreatePrismaticWithAbility(u16 species, u16 ability);
 u16 RogueGift_DebugSelectDynamicSynergyMove(u16 species, u16 ability, u16 move1, u16 move2);
 u16 RogueGift_DebugSelectCreationSynergyMove(u16 species, u8 type, u16 suppliedMove);
 bool8 RogueGift_DebugDoesMoveMatchDynamicSynergy(u16 ability, u16 move);
@@ -52,6 +56,7 @@ bool8 RogueGift_DebugIsSpeciesInDynamicUniquePool(u16 species);
 bool8 RogueGift_DebugAllDynamicSpeciesHaveExoticMoves(u8 requiredCount);
 u16 RogueGift_DebugSelectRandomDynamicSpecies(void);
 void RogueGift_DebugRerollTypedParty(u8 level);
+void RogueGift_DebugRerollPrismaticParty(u8 level);
 RogueGiftId RogueGift_DebugCreateAnomalousMonId(u16 species);
 #endif
 

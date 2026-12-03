@@ -169,6 +169,162 @@ TEST("Debug typed party rerolls all six slots with distinct species and a new ty
     }
 }
 
+TEST("Prismatic occupies one of eight unrestricted rarity rolls")
+{
+    static const u8 expected[] = {
+        UNIQUE_RARITY_LEGENDARY, UNIQUE_RARITY_PRISMATIC, UNIQUE_RARITY_EPIC, UNIQUE_RARITY_EPIC,
+        UNIQUE_RARITY_RARE, UNIQUE_RARITY_RARE, UNIQUE_RARITY_COMMON, UNIQUE_RARITY_COMMON,
+    };
+    u8 seen = 0;
+    for (u16 seed = 0; seed < 100; ++seed)
+    {
+        SeedRng(seed);
+        u8 slot = Random() % 8;
+        SeedRng(seed);
+        EXPECT_EQ(RogueGift_RollDynamicUniqueRarity(TRUE), expected[slot]);
+        seen |= 1 << slot;
+    }
+    EXPECT_EQ(seen, 255);
+}
+
+TEST("Prismatic uses both type colors independently on sprites and party icons")
+{
+    u32 id = RogueGift_CreateDynamicMonIdRaw(UNIQUE_RARITY_PRISMATIC, SPECIES_ALAKAZAM);
+    u16 battle[5][16], icon[5][16];
+    for (u8 i = 0; i < 5; ++i)
+    {
+        u32 traits = (id & ~1023u) | (i == 1 ? TYPE_FIRE : TYPE_WATER) | ((i == 2 ? TYPE_FIRE : TYPE_GRASS) << 5);
+        if (i == 3) traits ^= 1u << 14; // Alternate primary shade.
+        if (i == 4) traits ^= 1u << 25; // Alternate secondary shade.
+        EXPECT(Rogue_ModifyPaletteDecompress(GetMonSpritePalFromSpecies(SPECIES_ALAKAZAM, MON_MALE, FALSE, traits), battle[i]));
+        EXPECT(GetColoredMonIconPalette(SPECIES_ALAKAZAM, 0, MON_MALE, FALSE, traits, icon[i]) == icon[i]);
+    }
+    EXPECT(battle[0][12] != battle[1][12]);
+    EXPECT_EQ(battle[0][7], battle[1][7]);
+    EXPECT(battle[0][7] != battle[2][7]);
+    EXPECT_EQ(battle[0][12], battle[2][12]);
+    EXPECT(icon[0][9] != icon[1][9]);
+    EXPECT(icon[0][6] != icon[2][6]);
+    for (u8 i = 3; i < 5; ++i)
+    {
+        EXPECT_EQ(battle[0][12] != battle[i][12], i == 3);
+        EXPECT_EQ(battle[0][7] != battle[i][7], i == 4);
+        EXPECT_EQ(icon[0][9] != icon[i][9], i == 3);
+        EXPECT_EQ(icon[0][6] != icon[i][6], i == 4);
+    }
+}
+
+TEST("Prismatic party rolls two new types and four moves and both abilities for every member")
+{
+    RogueGift_DebugRerollPrismaticParty(50);
+    EXPECT_EQ(gPlayerPartyCount, PARTY_SIZE);
+    for (u8 i = 0; i < PARTY_SIZE; ++i)
+    {
+        u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+        RogueGiftId id = RogueGift_GetCustomMonId(&gPlayerParty[i]);
+        EXPECT_EQ(RogueGift_GetCustomMonRarity(id), UNIQUE_RARITY_PRISMATIC);
+        EXPECT_EQ(RogueGift_GetCustomMonMoveCount(id), 4);
+        EXPECT(RogueGift_GetCustomMonAbility(id, 0) != ABILITY_NONE);
+        EXPECT(RogueGift_IsDynamicUniqueAbilityEligible(RogueGift_GetCustomMonUniqueAbility(id)));
+        u16 exotic = RogueGift_GetCustomMonMove(id, 2);
+        u16 other = RogueGift_GetCustomMonMove(id, 3);
+        EXPECT(exotic != other);
+        EXPECT(exotic != MOVE_NONE && other != MOVE_NONE);
+        EXPECT(gBattleMoves[exotic].split != SPLIT_STATUS || gBattleMoves[other].split != SPLIT_STATUS);
+        EXPECT(RogueGift_GetCustomMonType(id, 0) != RogueGift_GetCustomMonType(id, 1));
+        for (u8 slot = 0; slot < 2; ++slot)
+        {
+            u8 type = RogueGift_GetCustomMonType(id, slot);
+            u16 move = RogueGift_GetCustomMonMove(id, slot);
+            u16 signature = slot ? other : exotic;
+            EXPECT(move != exotic && move != other);
+            EXPECT_EQ(GetMonData(&gPlayerParty[i], MON_DATA_MOVE3 + slot), signature);
+            u8 assigned = RogueGift_GetPrismaticMoveType(&gPlayerParty[i], id, signature);
+            EXPECT_EQ(assigned, type);
+            SetMonMoveSlot(&gPlayerParty[i], MOVE_TACKLE, 2 + slot);
+            EXPECT_EQ(RogueGift_GetPrismaticMoveType(&gPlayerParty[i], id, signature), assigned);
+            SetMonMoveSlot(&gPlayerParty[i], signature, 2 + slot);
+            EXPECT_EQ(RogueGift_GetPrismaticMoveType(&gPlayerParty[i], id, signature), assigned);
+            EXPECT_EQ(gBattleMoves[move].type, type);
+            EXPECT(type != TYPE_NONE);
+            EXPECT(type != GetTypeBySpecies(species, 0, 0));
+            EXPECT(type != GetTypeBySpecies(species, 1, 0));
+            EXPECT_EQ(type, GetTypeBySpecies(species, slot, (u32)id));
+        }
+    }
+}
+
+TEST("Prismatic animation tint is limited to the two retyped exotics")
+{
+    RogueGiftId id = RogueGift_DebugCreatePrismaticWithAbility(SPECIES_DITTO, ABILITY_PASTURIZED);
+    struct Pokemon mon;
+    RogueGift_CreateMon(id, &mon, SPECIES_DITTO, 50, USE_RANDOM_IVS);
+    for (u8 i = 0; i < 4; ++i)
+    {
+        u16 move = RogueGift_GetCustomMonMove(id, i);
+        u8 type = RogueGift_GetCustomMonType(id, i & 1);
+        u16 color = RogueGift_GetMoveAnimationTint(&mon, id, move, type);
+        EXPECT_EQ(color != RGB_ALPHA, i >= 2);
+        EXPECT_EQ(RogueGift_GetMoveAnimationTint(&mon, 0, move, type), RGB_ALPHA);
+        if (i >= 2)
+        {
+            u32 mask = i == 2 ? 1u << 14 : 1u << 25;
+            EXPECT(RogueGift_GetMoveAnimationTint(&mon, id ^ mask, move, TYPE_GHOST) !=
+                   RogueGift_GetMoveAnimationTint(&mon, id, move, TYPE_GHOST));
+        }
+    }
+}
+
+TEST("Prismatic Pasturized supplies Milk Drink and keeps its rolled typing")
+{
+    RogueGiftId id = RogueGift_DebugCreatePrismaticWithAbility(SPECIES_DITTO, ABILITY_PASTURIZED);
+    struct Pokemon mon;
+    RogueGift_CreateMon(id, &mon, SPECIES_DITTO, 50, USE_RANDOM_IVS);
+    u8 slot = RogueGift_GetCustomMonMove(id, 2) == MOVE_MILK_DRINK ? 0 : 1;
+    EXPECT_EQ(GetMonData(&mon, MON_DATA_MOVE3 + slot), MOVE_MILK_DRINK);
+    EXPECT_EQ(RogueGift_GetPrismaticMoveType(&mon, id, MOVE_MILK_DRINK), RogueGift_GetCustomMonType(id, slot));
+}
+
+TEST("Prismatic ability-first rolls supply a trigger within the two new types")
+{
+    static const u16 abilities[] = {ABILITY_TOXIC_TANDEM, ABILITY_ELEMENTALIST, ABILITY_DRIFT_SONG, ABILITY_CREATION};
+    EXPECT_EQ(RogueGift_DebugCreatePrismaticWithAbility(SPECIES_KOFFING, ABILITY_TOXIC_TANDEM), 0);
+    for (u8 a = 0; a < ARRAY_COUNT(abilities); ++a)
+    {
+        bool8 sawFlexible = FALSE;
+        for (u16 seed = 0; seed < 12; ++seed)
+        {
+            SeedRng(seed);
+            RogueGiftId id = RogueGift_DebugCreatePrismaticWithAbility(SPECIES_DITTO, abilities[a]);
+            struct Pokemon mon;
+            RogueGift_CreateMon(id, &mon, SPECIES_DITTO, 50, USE_RANDOM_IVS);
+            u8 first = RogueGift_GetCustomMonType(id, 0), second = RogueGift_GetCustomMonType(id, 1);
+            EXPECT(first != second && first != TYPE_NORMAL && second != TYPE_NORMAL);
+            bool8 triggered = FALSE;
+            for (u8 i = 0; i < 4; ++i)
+            {
+                u16 move = GetMonData(&mon, MON_DATA_MOVE1 + i);
+                EXPECT_EQ(move, RogueGift_GetCustomMonMove(RogueGift_GetCustomMonId(&mon), i));
+                u8 type = i < 2 ? gBattleMoves[move].type : RogueGift_GetPrismaticMoveType(&mon, id, move);
+                EXPECT_EQ(type, (i & 1) ? second : first);
+                bool8 damage = gBattleMoves[move].split != SPLIT_STATUS;
+                switch (abilities[a])
+                {
+                case ABILITY_TOXIC_TANDEM: triggered |= damage && type == TYPE_POISON; break;
+                case ABILITY_ELEMENTALIST: triggered |= damage && (type == TYPE_FIRE || type == TYPE_ICE || type == TYPE_ELECTRIC); break;
+                case ABILITY_DRIFT_SONG: triggered |= type == TYPE_WATER || gBattleMoves[move].soundMove; break;
+                case ABILITY_CREATION: triggered |= !damage && type == first; break;
+                }
+            }
+            EXPECT(triggered);
+            if (first != TYPE_WATER && second != TYPE_WATER)
+                sawFlexible = TRUE;
+        }
+        if (abilities[a] == ABILITY_DRIFT_SONG)
+            EXPECT(sawFlexible);
+    }
+}
+
 TEST("Unique tint rolls either shade on either mask for battle sprites and icons")
 {
     for (u8 slot = 0; slot < 2; ++slot)
@@ -1163,7 +1319,7 @@ TEST("Dynamic unique ability synergy profiles preserve all audited pairings")
         }
     }
 
-    EXPECT_EQ(pairedAbilityCount, 260);
+    EXPECT_EQ(pairedAbilityCount, 261);
     EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(SPECIES_DITTO, ABILITY_WANING_MOON, 0, 0), MOVE_ECLIPSE);
     EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(SPECIES_DITTO, ABILITY_BREAKDANCE, 0, 0), MOVE_FAKE_OUT);
     EXPECT_EQ(RogueGift_DebugSelectDynamicSynergyMove(SPECIES_DITTO, ABILITY_PUFFED_UP, 0, 0), MOVE_FAKE_OUT);

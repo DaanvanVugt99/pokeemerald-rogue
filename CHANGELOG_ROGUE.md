@@ -5,6 +5,14 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Retyped Prismatic exotic moves use their rolled shade for animation particles, temporary move backgrounds, cycling effect colors, and colored flashes. White highlights and neutral lighting retain their contrast.
+
+- Prismatics roll their Unique Ability first, then two new compatible types. Move-linked abilities get a starting trigger, including Milk Drink for Pasturized, while all four signature moves use the two rolled types.
+
+- The move relearner now shows each Pokémon’s party icon with its individual Unique, Prismatic, or shiny coloring.
+
+- Added Prismatic Uniques with two rolled types, one native-type signature move and one retyped exotic per rolled type (at least one damaging exotic), rolled regular and Unique abilities, independently rolled tint shades, two-color sprites and party icons, a rainbow summary label with stable letter colors when switching Pokémon, and a Prismatic Party debug action. Fully unlocked rolls are 25% each for Common, Rare, and Epic and 12.5% each for Legendary and Prismatic.
+
 - Cofagrigus and Runerigus now use the rolled type hue for their secondary colors, including their spectral hands and arms.
 
 - Preserved Cofagrigus’s eye colors on primary Unique rolls in battle and on its party icon.

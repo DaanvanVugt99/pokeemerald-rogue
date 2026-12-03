@@ -2261,8 +2261,25 @@ static void DrawSummaryInfo(void)
     else if (gift && RogueGift_DisplayCustomMonRarity(gift))
     {
         Label(88,36,sText_UniqueMon,INK_GOLD);
-        LoadPalette(&sUniqueRarityColors[RogueGift_GetCustomMonRarity(gift)], BG_PLTT_ID(1) + INK_RARITY, sizeof(u16));
-        RightLabel(230,36,s->OTName,INK_RARITY);
+        u8 rarity = RogueGift_GetCustomMonRarity(gift);
+        if (rarity == UNIQUE_RARITY_PRISMATIC)
+        {
+            // Use fixed inks throughout the word while the rarity palette changes between Pokémon.
+            static const u8 inks[] = {INK_HEART, INK_GOLD, INK_GREEN, INK_BLUE, INK_RED};
+            const u8 *name = RogueGift_GetRarityName(rarity);
+            u8 x = 230 - GetStringWidth(FONT_SMALL, name, 0);
+            for (u8 i = 0; name[i] != EOS; ++i)
+            {
+                u8 letter[] = {name[i], EOS};
+                Label(x, 36, letter, inks[i % ARRAY_COUNT(inks)]);
+                x += GetStringWidth(FONT_SMALL, letter, 0);
+            }
+        }
+        else
+        {
+            LoadPalette(&sUniqueRarityColors[rarity], BG_PLTT_ID(1) + INK_RARITY, sizeof(u16));
+            RightLabel(230,36,s->OTName,INK_RARITY);
+        }
     }
     else
     {

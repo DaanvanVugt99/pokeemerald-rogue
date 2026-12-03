@@ -1718,14 +1718,14 @@ static void AnimTask_BlendMonInAndOut_Step(u8 taskId)
         if (!task->data[6])
         {
             task->data[2]++;
-            BlendPalette(task->data[0], 15, task->data[2], task->data[1]);
+            BlendPalette(task->data[0], 15, task->data[2], GetPrismaticSceneColor(task->data[1]));
             if (task->data[2] == task->data[3])
                 task->data[6] = 1;
         }
         else
         {
             task->data[2]--;
-            BlendPalette(task->data[0], 15, task->data[2], task->data[1]);
+            BlendPalette(task->data[0], 15, task->data[2], GetPrismaticSceneColor(task->data[1]));
             if (!task->data[2])
             {
                 if (--task->data[7])
@@ -2351,7 +2351,7 @@ void AnimTask_AttackerPunchWithTrace(u8 taskId)
         task->tPriority = 3;
 
     CpuCopy32(&gPlttBufferUnfaded[src], &gPlttBufferFaded[dest], PLTT_SIZE_4BPP);
-    BlendPalette(dest, 16, gBattleAnimArgs[1], gBattleAnimArgs[0]);
+    BlendPalette(dest, 16, gBattleAnimArgs[1], GetPrismaticSceneColor(gBattleAnimArgs[0]));
     task->func = AnimTask_AttackerPunchWithTrace_Step;
 }
 

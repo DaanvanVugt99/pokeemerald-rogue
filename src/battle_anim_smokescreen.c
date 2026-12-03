@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_anim.h"
 #include "battle_gfx_sfx_util.h"
 #include "data.h"
 #include "decompress.h"
@@ -171,7 +172,7 @@ u8 SmokescreenImpact(s16 x, s16 y, bool8 persist)
     if (GetSpriteTileStartByTag(sSmokescreenImpactSpriteSheet.tag) == 0xFFFF)
     {
         LoadCompressedSpriteSheetUsingHeap(&sSmokescreenImpactSpriteSheet);
-        LoadCompressedSpritePaletteUsingHeap(&sSmokescreenImpactSpritePalette);
+        LoadBattleAnimSpritePalette(&sSmokescreenImpactSpritePalette);
     }
 
     mainSpriteId = CreateInvisibleSpriteWithCallback(SpriteCB_SmokescreenImpactMain);

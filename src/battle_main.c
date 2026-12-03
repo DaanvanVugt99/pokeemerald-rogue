@@ -1,4 +1,5 @@
 #include "global.h"
+#include "rogue_gifts.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_ai_main.h"
@@ -6392,7 +6393,9 @@ u8 GetMonMoveType(u32 move, struct Pokemon *mon)
 
     item = GetMonData(mon, MON_DATA_HELD_ITEM);
     holdEffect = ItemId_GetHoldEffect(item);
-    moveType = gBattleMoves[move].type;
+    u8 prismType = RogueGift_GetPrismaticMoveType(mon, otId, move);
+    u8 baseType = prismType == TYPE_NONE ? gBattleMoves[move].type : prismType;
+    moveType = baseType;
 
     switch (gBattleMoves[move].effect)
     {
@@ -6463,6 +6466,9 @@ u8 GetMonMoveType(u32 move, struct Pokemon *mon)
         break;
     }
 
+    if (prismType != TYPE_NONE)
+        moveType = prismType;
+
     u32 pairedType = NUMBER_OF_MON_TYPES;
     if (MonHasMoveTypeAbility(mon, ABILITY_CROSS_TRAINING))
     {
@@ -6474,7 +6480,7 @@ u8 GetMonMoveType(u32 move, struct Pokemon *mon)
 
     if (pairedType != NUMBER_OF_MON_TYPES)
         moveType = pairedType;
-    else if (gBattleMoves[move].type == TYPE_NORMAL
+    else if (baseType == TYPE_NORMAL
      && MoveCanReceiveNormalTypeAbilityOverride(move)
      && ((MonHasMoveTypeAbility(mon, ABILITY_HAUTE_COUTURE) && (ateType = GetTypeBySpecies(species, 1, otId), TRUE))
       || (ability == ABILITY_PIXILATE && (ateType = TYPE_FAIRY))
@@ -6486,7 +6492,7 @@ u8 GetMonMoveType(u32 move, struct Pokemon *mon)
     {
         moveType = ateType;
     }
-    else if (gBattleMoves[move].type != TYPE_NORMAL
+    else if (baseType != TYPE_NORMAL
           && MoveCanReceiveNormalTypeAbilityOverride(move)
           && ability == ABILITY_NORMALIZE)
     {
@@ -6541,6 +6547,14 @@ void SetTypeBeforeUsingMove(u32 move, u32 battlerAtk)
     gBattleStruct->dynamicMoveType = 0;
     gBattleStruct->ateBoost[battlerAtk] = 0;
     gSpecialStatuses[battlerAtk].gemBoost = FALSE;
+
+    u8 baseType = gBattleMoves[move].type;
+    u8 prismType = TYPE_NONE;
+    if (!(gBattleMons[battlerAtk].status2 & STATUS2_TRANSFORMED))
+    {
+        struct Pokemon *mon = &GetBattlerParty(battlerAtk)[gBattlerPartyIndexes[battlerAtk]];
+        prismType = RogueGift_GetPrismaticMoveType(mon, gBattleMons[battlerAtk].otId, move);
+    }
 
     if (gBattleMoves[move].effect == EFFECT_WEATHER_BALL)
     {
@@ -6642,6 +6656,14 @@ void SetTypeBeforeUsingMove(u32 move, u32 battlerAtk)
         gBattleStruct->dynamicMoveType = TYPE_STELLAR | F_DYNAMIC_TYPE_SET;
     }
 
+    // A retyped signature has its assigned type even if the ordinary move
+    // derives one from its user or the weather. Battle abilities still apply.
+    if (prismType != TYPE_NONE)
+    {
+        baseType = prismType;
+        gBattleStruct->dynamicMoveType = prismType | F_DYNAMIC_TYPE_SET;
+    }
+
     if (IsPrismRefractionActive(battlerAtk, move))
         gBattleStruct->dynamicMoveType = gBattleMoves[gLastMoves[battlerAtk]].type | F_DYNAMIC_TYPE_SET;
 
@@ -6653,7 +6675,7 @@ void SetTypeBeforeUsingMove(u32 move, u32 battlerAtk)
         gBattleStruct->dynamicMoveType = TYPE_DARK | F_DYNAMIC_TYPE_SET;
     else if (pairedType != NUMBER_OF_MON_TYPES)
         gBattleStruct->dynamicMoveType = pairedType | F_DYNAMIC_TYPE_SET;
-    else if (gBattleMoves[move].type == TYPE_NORMAL
+    else if (baseType == TYPE_NORMAL
              && MoveCanReceiveNormalTypeAbilityOverride(move)
              && !(gBattleMoves[move].effect == EFFECT_TERA_BLAST && IsTerastallized(battlerAtk))
              && !(gBattleMoves[move].effect == EFFECT_TERA_STARSTORM && gBattleMons[battlerAtk].species == SPECIES_TERAPAGOS_STELLAR)
@@ -6669,7 +6691,7 @@ void SetTypeBeforeUsingMove(u32 move, u32 battlerAtk)
         if (!IsDynamaxed(battlerAtk) && !HasBattlerAbility(battlerAtk, ABILITY_IMMOLATE))
             gBattleStruct->ateBoost[battlerAtk] = TRUE;
     }
-    else if (gBattleMoves[move].type != TYPE_NORMAL
+    else if (baseType != TYPE_NORMAL
              && gBattleMoves[move].effect != EFFECT_HIDDEN_POWER
              && gBattleMoves[move].effect != EFFECT_WEATHER_BALL
              && attackerAbility == ABILITY_NORMALIZE)

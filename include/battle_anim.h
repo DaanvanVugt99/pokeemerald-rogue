@@ -78,6 +78,15 @@ s16 CalculatePanIncrement(s16 sourcePan, s16 targetPan, s16 incrementPan);
 void RelocateBattleBgPal(u16 paletteNum, u16 *dest, u32 offset, bool8 largeScreen);
 void ResetBattleAnimBg(bool8);
 void LoadMoveBg(u16 bgId);
+struct CompressedSpritePalette;
+void LoadBattleAnimCompressedPalette(const u32 *src, u16 offset, u16 size);
+void LoadBattleAnimPalette(const void *src, u16 offset, u16 size);
+void LoadBattleAnimSpritePalette(const struct CompressedSpritePalette *palette);
+u16 GetBattleAnimParticleColor(u16 color);
+u16 GetPrismaticSceneColor(u16 original);
+#if TESTING
+extern bool8 gTestPrismaticParticlesOnly;
+#endif
 void AnimRockTomb(struct Sprite *sprite);
 
 // battle_intro.c

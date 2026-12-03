@@ -95,6 +95,7 @@ static u8 const sRarityToCustomTrainerIndex[] =
     [UNIQUE_RARITY_EPIC]        = CUSTOM_TRAINER_EPIC,
     [UNIQUE_RARITY_EXOTIC]      = CUSTOM_TRAINER_EXOTIC,
     [UNIQUE_RARITY_LEGENDARY]   = CUSTOM_TRAINER_LEGEND,
+    [UNIQUE_RARITY_PRISMATIC]   = CUSTOM_TRAINER_EXOTIC,
 };
 
 #ifdef ROGUE_EXPANSION
@@ -765,6 +766,7 @@ STATIC_ASSERT(DYNAMIC_SYNERGY_PROFILE_TYPE_DAMAGE_BASE + NUMBER_OF_MON_TYPES < D
 // not belong here. Candidate moves are encoded directly in the final payload.
 static const u16 sDynamicUniqueAbilitySynergyProfiles[ABILITIES_COUNT] =
 {
+    [ABILITY_PASTURIZED] = DYNAMIC_SYNERGY_PROFILE_EXACT(MOVE_MILK_DRINK),
     [ABILITY_THERMAL_LIFT] = DYNAMIC_SYNERGY_PROFILE_TYPE_ANY(TYPE_FIRE),
     [ABILITY_VINE_LASH] = DYNAMIC_SYNERGY_PROFILE_TYPE_ANY(TYPE_GRASS),
     [ABILITY_SHELL_FORMATION] = DYNAMIC_SYNERGY_PROFILE_TYPE_ANY(TYPE_WATER),
@@ -1324,7 +1326,8 @@ struct CompressedDynamicData_Original
     u32 roll:15;
     u32 ability:9; // Concrete regular Ability ID.
     u32 rarity:2;
-    u32 unused:2;
+    u32 prismatic:1; // Original-format gifts previously left this bit zero.
+    u32 unused:1;
     u32 format:2;
     u32 reserved:2;
 };
@@ -1363,8 +1366,21 @@ struct CompressedDynamicData_MonTypeUniqueAbility
     u32 reserved:2;
 };
 
+struct CompressedDynamicData_Prismatic
+{
+    u32 typesAndMoves:14; // Two five-bit types followed by two two-bit move choices.
+    u32 alternatePrimary:1;
+    u32 uniqueAbility:10;
+    u32 alternateSecondary:1;
+    u32 tag:1;
+    u32 abilitySeed:1;
+    u32 format:2;
+    u32 reserved:2;
+};
+
 union DynamicGiftTraits
 {
+    struct CompressedDynamicData_Prismatic prism;
     u32 id;
     struct CompressedDynamicData header;
     struct CompressedDynamicData_Original original;
@@ -1374,6 +1390,13 @@ union DynamicGiftTraits
 };
 
 STATIC_ASSERT(sizeof(union DynamicGiftTraits) == sizeof(u32), DynamicGiftTraitsFitOtId);
+
+// Original-format gifts were zero-initialized. Use one formerly unused bit
+// as a tag and store the two types in the low ten bits of the original roll.
+static bool8 IsPrismaticGift(union DynamicGiftTraits traits)
+{
+    return traits.header.format == COMPRESSED_FORMAT_ORIGINAL && traits.original.prismatic;
+}
 
 static u16 SelectTypeBasedExtraMove(u8 type, u8 typeMoveChoice)
 {
@@ -1443,6 +1466,13 @@ static u16 DecodeLegendaryStandardAbility(u16 moveSelection, u16 uniqueAbility, 
 static u16 GetDynamicStandardAbility(u32 id)
 {
     union DynamicGiftTraits traits = {.id = id};
+    if (IsPrismaticGift(traits))
+    {
+        if (!traits.prism.uniqueAbility)
+            return ABILITY_NONE;
+        return DecodeLegendaryStandardAbility(traits.prism.typesAndMoves, traits.prism.uniqueAbility,
+            traits.header.format, traits.prism.abilitySeed);
+    }
     switch (traits.header.format)
     {
     case COMPRESSED_FORMAT_ORIGINAL:
@@ -1523,11 +1553,25 @@ u32 RogueGift_GetCustomMonIdBySpecies(u16 species, u32 otId)
     return CUSTOM_MON_NONE;
 }
 
+// The box stores eleven bits per signature move. Reserve the top bit for
+// ability support that must keep the move's own type resolution.
+#define PRISM_KEEP_MOVE_TYPE (1u << 10)
+STATIC_ASSERT(MOVES_COUNT <= PRISM_KEEP_MOVE_TYPE, PrismaticSupportFlagFits);
+
 u16 RogueGift_GetCustomMonMove(RogueGiftId id, u8 i)
 {
     if(id & OTID_FLAG_DYNAMIC_CUSTOM_MON)
     {
         union DynamicGiftTraits traits = {.id = (u32)id};
+        if (IsPrismaticGift(traits) && traits.prism.uniqueAbility)
+        {
+            if (i < 2)
+                return SelectTypeBasedExtraMove(RogueGift_GetCustomMonType(id, i),
+                    (traits.prism.typesAndMoves >> (10 + 2 * i)) & 3);
+            if (i < 4)
+                return (u16)(id >> (32 + 16 * (i - 2))) & ~PRISM_KEEP_MOVE_TYPE;
+            return MOVE_NONE;
+        }
         if (traits.header.format == COMPRESSED_FORMAT_MON_TYPE || traits.header.format == COMPRESSED_FORMAT_MON_TYPE_UNIQUE_ABILITY)
         {
             if (i == 0)
@@ -1554,12 +1598,31 @@ u16 RogueGift_GetCustomMonMove(RogueGiftId id, u8 i)
     return MOVE_NONE;
 }
 
+// The two saved exotic move IDs are ordered by type slot. Earlier Prismatic
+// rolls stored only one exotic and keep its original typing.
+u8 RogueGift_GetPrismaticMoveType(struct Pokemon *mon, u32 otId, u16 move)
+{
+    union DynamicGiftTraits traits = {.id = otId};
+    if (!(otId & OTID_FLAG_CUSTOM_MON) || !(otId & OTID_FLAG_DYNAMIC_CUSTOM_MON)
+        || !IsPrismaticGift(traits) || !traits.prism.uniqueAbility || move == MOVE_NONE)
+        return TYPE_NONE;
+    u16 second = GetMonData(mon, MON_DATA_UNIQUE_MOVE_2);
+    if (second == MOVE_NONE)
+        return TYPE_NONE;
+    if (move == second)
+        return RogueGift_GetCustomMonType(otId, 1);
+    if (move == GetMonData(mon, MON_DATA_UNIQUE_MOVE_1))
+        return RogueGift_GetCustomMonType(otId, 0);
+    return TYPE_NONE;
+}
+
 u16 RogueGift_GetCustomMonMoveCount(RogueGiftId id)
 {
     if(id & OTID_FLAG_DYNAMIC_CUSTOM_MON)
     {
         union DynamicGiftTraits traits = {.id = (u32)id};
-        return (traits.header.format == COMPRESSED_FORMAT_MON_TYPE || traits.header.format == COMPRESSED_FORMAT_MON_TYPE_UNIQUE_ABILITY)
+        return 2 * (IsPrismaticGift(traits) && traits.prism.uniqueAbility)
+            + (traits.header.format == COMPRESSED_FORMAT_MON_TYPE || traits.header.format == COMPRESSED_FORMAT_MON_TYPE_UNIQUE_ABILITY)
             + ((u16)(id >> 32) != MOVE_NONE) + ((u16)(id >> 48) != MOVE_NONE);
     }
     else
@@ -1625,6 +1688,9 @@ u16 RogueGift_GetCustomMonUniqueAbility(u32 id)
         union DynamicGiftTraits traits = {.id = id};
         u16 ability;
 
+        if (IsPrismaticGift(traits))
+            return traits.prism.uniqueAbility;
+
         // Battle ability checks only need this field. Avoid rebuilding the
         // regular Ability, moves and types on every lookup.
         switch(traits.header.format)
@@ -1653,6 +1719,9 @@ u8 RogueGift_GetCustomMonType(u32 id, u8 i)
 
         if(i >= 2)
             return TYPE_NONE;
+
+        if (IsPrismaticGift(traits))
+            return (traits.original.roll >> (5 * i)) & 31;
 
         switch(traits.header.format)
         {
@@ -1702,6 +1771,8 @@ u8 RogueGift_GetCustomMonRarity(u32 id)
     if(id & OTID_FLAG_DYNAMIC_CUSTOM_MON)
     {
         union DynamicGiftTraits traits = {.id = id};
+        if (IsPrismaticGift(traits))
+            return UNIQUE_RARITY_PRISMATIC;
         if (traits.header.format == COMPRESSED_FORMAT_MON_TYPE)
             return traits.typed.rarity;
         if (traits.header.format == COMPRESSED_FORMAT_ORIGINAL)
@@ -1736,10 +1807,15 @@ u8 RogueGift_GetCustomMonRarity(u32 id)
     }
 }
 
+static const u8 sText_PrismaticRarity[] = _("Prismatic");
+
 u8 const* RogueGift_GetRarityName(u8 rarity)
 {
     switch (rarity)
     {
+    case UNIQUE_RARITY_PRISMATIC:
+        return sText_PrismaticRarity;
+
     case UNIQUE_RARITY_COMMON:
         return sCustomTrainers[CUSTOM_TRAINER_COMMON].name;
     
@@ -1871,7 +1947,7 @@ void RogueGift_CreateMon(RogueGiftId customMonId, struct Pokemon* mon, u16 speci
     SetMonData(mon, MON_DATA_MET_LOCATION, &temp);
 
     // Update OT name
-    SetMonData(mon, MON_DATA_OT_NAME, trainerData->name);
+    SetMonData(mon, MON_DATA_OT_NAME, RogueGift_GetCustomMonRarity(customMonId) == UNIQUE_RARITY_PRISMATIC ? COMPOUND_STRING("Prism") : trainerData->name);
 
     // Update OT colour
     temp = trainerData->trainerColour;
@@ -1894,6 +1970,41 @@ static u16 SelectNextExoticMove(void)
     u16 move = RogueMiscQuery_SelectRandomElement(Random());
     RogueMiscQuery_EditElement(QUERY_FUNC_EXCLUDE, move);
     return move;
+}
+
+static u16 SelectPrismaticExotic(u8 targetType, bool8 requireDamage)
+{
+    // Reservoir sampling keeps all eligible, still-active moves equally likely.
+    u16 selected = MOVE_NONE, count = 0;
+    for (u16 i = 0; i < ARRAY_COUNT(sDynamicExoticMoves); ++i)
+    {
+        u16 move = sDynamicExoticMoves[i];
+        if (move == MOVE_LASER_BLADE || move == MOVE_BRAIN_FREEZE)
+            continue;
+        // A move with its own type-changing effect cannot promise the rolled type.
+        switch (gBattleMoves[move].effect)
+        {
+        case EFFECT_HIDDEN_POWER:
+        case EFFECT_WEATHER_BALL:
+        case EFFECT_CHANGE_TYPE_ON_ITEM:
+        case EFFECT_REVELATION_DANCE:
+        case EFFECT_RAGING_BULL:
+        case EFFECT_NATURAL_GIFT:
+        case EFFECT_TERRAIN_PULSE:
+        case EFFECT_TERA_BLAST:
+        case EFFECT_TERA_STARSTORM:
+            continue;
+        }
+        if (RogueMiscQuery_CheckState(move) && gBattleMoves[move].type != targetType
+            && (!requireDamage || (gBattleMoves[move].split != SPLIT_STATUS && gBattleMoves[move].power > 1)))
+        {
+            if (Random() % ++count == 0)
+                selected = move;
+        }
+    }
+    AGB_ASSERT(selected != MOVE_NONE);
+    RogueMiscQuery_EditElement(QUERY_FUNC_EXCLUDE, selected);
+    return selected;
 }
 
 #define MAX_DYNAMIC_EVOLUTION_FAMILY_SIZE 32
@@ -2236,6 +2347,65 @@ static bool8 DoesGiftMoveWorkWithAbility(u16 species, u16 ability, u8 primary, u
     return FALSE;
 }
 
+static bool8 PrismaticMoveSupportsAbility(u16 species, u16 ability, u8 primary, u16 move, u8 assignedType)
+{
+    if (move == MOVE_LASER_BLADE || move == MOVE_BRAIN_FREEZE
+     || (move == MOVE_DARK_VOID && species != SPECIES_DARKRAI))
+        return FALSE;
+    if ((move == MOVE_AURA_WHEEL && species != SPECIES_MORPEKO_FULL_BELLY && species != SPECIES_MORPEKO_HANGRY)
+     || (move == MOVE_HYPERSPACE_FURY && species != SPECIES_HOOPA_UNBOUND))
+        return FALSE;
+    if (ability == ABILITY_CREATION)
+        return assignedType == primary && gBattleMoves[move].split == SPLIT_STATUS;
+    return DoesMoveTypeMatchDynamicUniqueAbility(ability, move, assignedType);
+}
+
+static void CacheLearnableSynergyMoves(void)
+{
+    // Bit zero is unused by moves and marks the cache initialized.
+    if (!(sLearnableSynergyMoves[0] & 1))
+    {
+        for (u16 i = 1; i < NUM_SPECIES; ++i)
+            MarkSpeciesLearnset(sLearnableSynergyMoves, i);
+        sLearnableSynergyMoves[0] |= 1;
+    }
+}
+
+// Find a concrete move that can activate this ability at the assigned type.
+static u16 FindPrismaticSupport(u16 species, u16 ability, u8 type)
+{
+    u16 profile = GetDynamicUniqueAbilitySynergyProfileId(ability);
+    if (profile >= DYNAMIC_SYNERGY_PROFILE_EXACT_BASE)
+    {
+        u16 move = profile - DYNAMIC_SYNERGY_PROFILE_EXACT_BASE;
+        return PrismaticMoveSupportsAbility(species, ability, type, move, type) ? move : MOVE_NONE;
+    }
+    u16 offset = Random() % DYNAMIC_EXOTIC_MOVE_COUNT;
+    for (u16 i = 0; i < DYNAMIC_EXOTIC_MOVE_COUNT; ++i)
+    {
+        u16 move = sDynamicExoticMoves[(offset + i) % DYNAMIC_EXOTIC_MOVE_COUNT];
+        if (gBattleMoves[move].type != type && RogueMiscQuery_CheckState(move) && PrismaticMoveSupportsAbility(species, ability, type, move, type))
+            return move;
+    }
+    u8 start = Random() % 4;
+    for (u8 i = 0; i < 4; ++i)
+    {
+        u16 move = SelectTypeBasedExtraMove(type, (start + i) % 4);
+        if (PrismaticMoveSupportsAbility(species, ability, type, move, type))
+            return move;
+    }
+    // Some supported move families (such as kisses) are absent from the exotic pool.
+    offset = Random() % (MOVES_COUNT - 1);
+    for (u16 i = 0; i < MOVES_COUNT - 1; ++i)
+    {
+        u16 move = 1 + (offset + i) % (MOVES_COUNT - 1);
+        if (move != MOVE_STRUGGLE && (sLearnableSynergyMoves[move / 8] & (1 << (move % 8)))
+         && PrismaticMoveSupportsAbility(species, ability, type, move, type))
+            return move;
+    }
+    return MOVE_NONE;
+}
+
 static u16 SelectDynamicSynergyMove(const struct DynamicEvolutionFamily *family, u16 species, u16 ability, u8 type, u8 secondary, const u16 *supplied, u8 count)
 {
     u16 profile = GetDynamicUniqueAbilitySynergyProfileId(ability);
@@ -2253,13 +2423,7 @@ static u16 SelectDynamicSynergyMove(const struct DynamicEvolutionFamily *family,
     if (profile >= DYNAMIC_SYNERGY_PROFILE_EXACT_BASE)
         return profile - DYNAMIC_SYNERGY_PROFILE_EXACT_BASE;
 
-    // Bit zero is unused by moves and marks the cache initialized.
-    if (!(sLearnableSynergyMoves[0] & 1))
-    {
-        for (i = 1; i < NUM_SPECIES; ++i)
-            MarkSpeciesLearnset(sLearnableSynergyMoves, i);
-        sLearnableSynergyMoves[0] |= 1;
-    }
+    CacheLearnableSynergyMoves();
     for (i = 0; i < family->count; ++i)
         MarkSpeciesLearnset(native, family->species[i]);
 
@@ -2363,10 +2527,10 @@ static RogueGiftId CreateDynamicMonId(u8 rarity, u16 species, bool8 ignoreTyping
     union DynamicGiftTraits data = {0};
 
     AGB_ASSERT(forcedUniqueAbility == ABILITY_NONE || RogueGift_IsDynamicUniqueAbilityEligible(forcedUniqueAbility));
-    AGB_ASSERT(forcedUniqueAbility == ABILITY_NONE || rarity == UNIQUE_RARITY_LEGENDARY);
+    AGB_ASSERT(forcedUniqueAbility == ABILITY_NONE || rarity == UNIQUE_RARITY_LEGENDARY || rarity == UNIQUE_RARITY_PRISMATIC);
     AGB_ASSERT(typingChance <= 100);
 
-    bool8 typed = (Random() % 100) < typingChance
+    bool8 typed = rarity != UNIQUE_RARITY_PRISMATIC && (Random() % 100) < typingChance
         && (ignoreTypingUnlockGate || RogueHub_HasUpgrade(HUB_UPGRADE_LAB_UNIQUE_TYPINGS));
     if (rarity == UNIQUE_RARITY_LEGENDARY)
         data.header.format = typed ? COMPRESSED_FORMAT_MON_TYPE_UNIQUE_ABILITY : COMPRESSED_FORMAT_ORIGINAL_UNIQUE_ABILITY;
@@ -2393,6 +2557,7 @@ static RogueGiftId CreateDynamicMonId(u8 rarity, u16 species, bool8 ignoreTyping
 
     // A type-changing Rare gets both exotic rolls in addition to its typed move.
     static const u8 exoticSlots[][2] = {
+        [UNIQUE_RARITY_PRISMATIC] = {0, 0}, // Rolled after excluding both typed moves.,
         [UNIQUE_RARITY_COMMON] = {2, 0},
         [UNIQUE_RARITY_RARE] = {1, 2},
         [UNIQUE_RARITY_EPIC] = {2, 1},
@@ -2436,6 +2601,75 @@ static RogueGiftId CreateDynamicMonId(u8 rarity, u16 species, bool8 ignoreTyping
             traits->abilitySeed = seed;
         }
     }
+    else if (rarity == UNIQUE_RARITY_PRISMATIC)
+    {
+        u16 support[NUMBER_OF_MON_TYPES] = {0};
+        u32 compatible;
+        bool8 needsMove;
+        u8 first, second;
+        data.prism.tag = TRUE;
+        do
+        {
+            data.prism.uniqueAbility = forcedUniqueAbility != ABILITY_NONE ? forcedUniqueAbility : SelectNextUniqueAbility(&family, creationType);
+            needsMove = data.prism.uniqueAbility == ABILITY_CREATION || GetDynamicUniqueAbilitySynergyProfileId(data.prism.uniqueAbility) != 0;
+            compatible = 0;
+            if (needsMove)
+            {
+                CacheLearnableSynergyMoves();
+                for (u8 t = 0; t < NUMBER_OF_MON_TYPES; ++t)
+                {
+                    if (!IS_STANDARD_TYPE(t) || t == creationType || t == GetTypeBySpecies(species, 1, 0))
+                        continue;
+                    support[t] = FindPrismaticSupport(species, data.prism.uniqueAbility, t);
+                    if (support[t])
+                        compatible |= 1u << t;
+                }
+            }
+            if (needsMove && !compatible && forcedUniqueAbility)
+            {
+                RogueCustomQuery_End();
+                return 0;
+            }
+        } while (needsMove && !compatible);
+        do
+        {
+            first = SelectRandomType(species);
+            second = SelectRandomType(species);
+        } while (first == second || (needsMove && !(compatible & ((1u << first)
+            | (data.prism.uniqueAbility == ABILITY_CREATION ? 0 : 1u << second)))));
+        u8 types[] = {first, second};
+        u8 supportSlot = Random() & 1;
+        if (needsMove && (data.prism.uniqueAbility == ABILITY_CREATION || !support[types[supportSlot]]))
+            supportSlot = data.prism.uniqueAbility == ABILITY_CREATION ? 0 : 1 - supportSlot;
+        u16 witness = needsMove ? support[types[supportSlot]] : MOVE_NONE;
+        u16 supplied[2];
+        do
+        {
+            data.prism.typesAndMoves = first | (second << 5) | ((Random() & 15) << 10);
+            data.prism.abilitySeed = Random() & 1;
+            for (u8 i = 0; i < 2; ++i)
+                supplied[i] = RogueGift_GetCustomMonMove(data.id | OTID_FLAG_DYNAMIC_CUSTOM_MON, i);
+        } while (IsNativeStandardAbility(&family, GetDynamicStandardAbility(data.id))
+            || (witness && supplied[1 - supportSlot] == witness
+                && !PrismaticMoveSupportsAbility(species, data.prism.uniqueAbility, first, witness, types[1 - supportSlot])));
+        data.prism.alternatePrimary = Random() & 1;
+        data.prism.alternateSecondary = Random() & 1;
+        for (u8 i = 0; i < 2; ++i)
+            RogueMiscQuery_EditElement(QUERY_FUNC_EXCLUDE, supplied[i]);
+        if (needsMove && !PrismaticMoveSupportsAbility(species, data.prism.uniqueAbility, first, supplied[0], first)
+         && !PrismaticMoveSupportsAbility(species, data.prism.uniqueAbility, first, supplied[1], second))
+        {
+            moves[supportSlot] = witness;
+            RogueMiscQuery_EditElement(QUERY_FUNC_EXCLUDE, witness);
+            moves[1 - supportSlot] = SelectPrismaticExotic(types[1 - supportSlot], TRUE);
+        }
+        else
+        {
+            u8 damagingSlot = Random() & 1;
+            moves[damagingSlot] = SelectPrismaticExotic(types[damagingSlot], TRUE);
+            moves[1 - damagingSlot] = SelectPrismaticExotic(types[1 - damagingSlot], FALSE);
+        }
+    }
     else if (typed)
     {
         struct CompressedDynamicData_MonType *traits = &data.typed;
@@ -2476,6 +2710,13 @@ RogueGiftId RogueGift_CreateDynamicMonIdRawWithTypingChance(u8 rarity, u16 speci
 {
     return CreateDynamicMonId(rarity, species, TRUE, ABILITY_NONE, typingChance);
 }
+
+#ifdef ROGUE_DEBUG
+RogueGiftId RogueGift_DebugCreatePrismaticWithAbility(u16 species, u16 ability)
+{
+    return CreateDynamicMonId(UNIQUE_RARITY_PRISMATIC, species, TRUE, ability, 100);
+}
+#endif
 
 static bool8 IsDynamicUniqueMonValid(struct UniqueMon* mon)
 {
@@ -2542,7 +2783,7 @@ bool8 RogueGift_DebugAllDynamicSpeciesHaveExoticMoves(u8 requiredCount)
     return result;
 }
 
-void RogueGift_DebugRerollTypedParty(u8 level)
+static void DebugRerollUniqueParty(u8 level, bool8 prismatic)
 {
     u16 selected[PARTY_SIZE];
     for (u8 i = 0; i < PARTY_SIZE; ++i)
@@ -2558,13 +2799,23 @@ void RogueGift_DebugRerollTypedParty(u8 level)
               || !gRoguePokemonProfiles[species].levelUpMoves || !gRoguePokemonProfiles[species].tutorMoves);
         selected[i] = species;
 
-        u8 rarity = RogueGift_RollDynamicUniqueRarity(TRUE);
+        u8 rarity = prismatic ? UNIQUE_RARITY_PRISMATIC : RogueGift_RollDynamicUniqueRarity(TRUE);
         RogueGiftId id = RogueGift_CreateDynamicMonIdRawWithTypingChance(rarity, species, 100);
         u16 heldItem = GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM);
         RogueGift_CreateMon(id, &gPlayerParty[i], species, level, USE_RANDOM_IVS);
         SetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM, &heldItem);
     }
     CalculatePlayerPartyCount();
+}
+
+void RogueGift_DebugRerollTypedParty(u8 level)
+{
+    DebugRerollUniqueParty(level, FALSE);
+}
+
+void RogueGift_DebugRerollPrismaticParty(u8 level)
+{
+    DebugRerollUniqueParty(level, TRUE);
 }
 
 u16 RogueGift_DebugSelectRandomDynamicSpecies(void)
@@ -2601,6 +2852,9 @@ u8 RogueGift_RollDynamicUniqueRarity(bool8 ignoreUnlockGates)
         break;
 
     case 1:
+        rarity = UNIQUE_RARITY_PRISMATIC;
+        break;
+
     case 2:
     case 3:
         rarity = UNIQUE_RARITY_EPIC;
@@ -2624,6 +2878,10 @@ u8 RogueGift_RollDynamicUniqueRarity(bool8 ignoreUnlockGates)
 
     if(ignoreUnlockGates)
         return rarity;
+
+    if (rarity == UNIQUE_RARITY_PRISMATIC && (!RogueHub_HasUpgrade(HUB_UPGRADE_LAB_UNIQUE_MON_RARITY_LEGENDARY)
+        || !RogueHub_HasUpgrade(HUB_UPGRADE_LAB_UNIQUE_TYPINGS)))
+        rarity = UNIQUE_RARITY_EPIC;
 
     if(rarity == UNIQUE_RARITY_LEGENDARY && !RogueHub_HasUpgrade(HUB_UPGRADE_LAB_UNIQUE_MON_RARITY_LEGENDARY))
         rarity = UNIQUE_RARITY_EPIC;
@@ -2987,6 +3245,60 @@ static void ShadeSableyeEyeGems(const u16 *base, u16 *tinted, bool8 icon)
     }
 }
 
+u16 RogueGift_GetMoveAnimationTint(struct Pokemon *mon, u32 otId, u16 move, u8 effectiveType)
+{
+    u8 assigned = RogueGift_GetPrismaticMoveType(mon, otId, move);
+    if (assigned == TYPE_NONE || !IS_STANDARD_TYPE(effectiveType) || effectiveType >= NUMBER_OF_MON_TYPES)
+        return RGB_ALPHA;
+    union DynamicGiftTraits traits = {.id = otId};
+    bool8 alternate = assigned == RogueGift_GetCustomMonType(otId, 0)
+        ? traits.prism.alternatePrimary : traits.prism.alternateSecondary;
+    return alternate ? sAlternateTypeTintColors[effectiveType] : sTypeTintColors[effectiveType];
+}
+
+static u8 PaletteValue(u16 color)
+{
+    return max(GET_R(color), max(GET_G(color), GET_B(color)));
+}
+
+static void ApplyPrismaticTint(const u16 *base, const u16 *layers, u16 first, u16 second, bool8 wholeBody, u16 *output)
+{
+    u16 neutral[16], whitePoints[PALETTE_MODIFY_LAYER_COUNT];
+    u16 colors[] = {first, second, RGB_ALPHA};
+    u8 darkest = 31, lightest = 0;
+    for (u8 i = 0; i < 16; ++i)
+    {
+        u8 value = PaletteValue(base[i]);
+        bool8 selected = layers[i] == RGB_RED || layers[i] == RGB_GREEN;
+        neutral[i] = selected ? RGB(value, value, value) : base[i];
+        if (selected)
+        {
+            darkest = min(darkest, value);
+            lightest = max(lightest, value);
+        }
+    }
+    Rogue_GenerateWhitePointsPerLayers(neutral, layers, whitePoints, gDefaultPaletteLayerMasks);
+    Rogue_ModifyPaletteByLayersHueShift(neutral, layers, whitePoints, output, gDefaultPaletteLayerMasks, colors);
+    if (wholeBody && darkest < lightest)
+    {
+        u16 shadows[16];
+        colors[0] = colors[1];
+        Rogue_ModifyPaletteByLayersHueShift(neutral, layers, whitePoints, shadows, gDefaultPaletteLayerMasks, colors);
+        for (u8 i = 0; i < 16; ++i)
+        {
+            if (layers[i] != RGB_RED && layers[i] != RGB_GREEN)
+                continue;
+            u8 light = PaletteValue(neutral[i]) - darkest;
+            u8 dark = lightest - PaletteValue(neutral[i]);
+            u8 range = lightest - darkest;
+            u16 a = output[i], b = shadows[i];
+            output[i] = RGB((GET_R(a)*light + GET_R(b)*dark + range/2)/range,
+                            (GET_G(a)*light + GET_G(b)*dark + range/2)/range,
+                            (GET_B(a)*light + GET_B(b)*dark + range/2)/range);
+        }
+    }
+}
+
 static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 battleSpriteSpecies, const u16 *layers, u16 secondaryMask, bool8 wholeBody, bool8 normalizePrimary, u16* outputPal)
 {
     u8 type1 = RogueGift_GetCustomMonType(id, 0);
@@ -3064,6 +3376,19 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
                         layerPal[i] = RGB_BLACK;
             }
             layers = layerPal;
+        }
+        if (IsPrismaticGift(traits))
+        {
+            if (secondaryMask)
+            {
+                for (u8 i = 0; i < 16; ++i)
+                    layerPal[i] = secondaryMask & (1u << i) ? RGB_GREEN : layers[i];
+                layers = layerPal;
+            }
+            const u16 *primary = traits.prism.uniqueAbility && traits.prism.alternatePrimary ? sAlternateTypeTintColors : sTypeTintColors;
+            const u16 *secondary = traits.prism.alternateSecondary ? sAlternateTypeTintColors : sTypeTintColors;
+            ApplyPrismaticTint(inputPal, layers, primary[type1], secondary[type2], wholeBody, outputPal);
+            return TRUE;
         }
         // Treat these differently hued materials as one shaded tint ramp.
         u16 valuePalette[16];

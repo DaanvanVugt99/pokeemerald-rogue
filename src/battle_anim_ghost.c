@@ -710,7 +710,7 @@ static void AnimTask_SpiteTargetShadow_Step1(u8 taskId)
     case 1:
         task->data[14] = OBJ_PLTT_ID2(task->data[14]);
         CpuCopy32(&gPlttBufferUnfaded[task->data[4]], &gPlttBufferFaded[task->data[14]], PLTT_SIZE_4BPP);
-        BlendPalette(task->data[4], 16, 10, RGB(13, 0, 15));
+        BlendPalette(task->data[4], 16, 10, GetPrismaticSceneColor(RGB(13, 0, 15)));
         task->data[15]++;
         break;
     case 2:
@@ -785,7 +785,7 @@ static void AnimTask_SpiteTargetShadow_Step3(u8 taskId)
             ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_BG2_ON);
         break;
     case 1:
-        BlendPalette(task->data[4], 16, 0, RGB(13, 0, 15));
+        BlendPalette(task->data[4], 16, 0, GetPrismaticSceneColor(RGB(13, 0, 15)));
         break;
     case 2:
         gSprites[task->data[14]].invisible = TRUE;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_main.h"
 #include "main.h"
 #include "battle.h"
 #include "bg.h"
@@ -166,6 +167,7 @@ enum {
 #define TAG_LIST_ARROWS 5425
 #define GFXTAG_UI       5525
 #define PALTAG_UI       5526
+#define PALTAG_PARTY_ICON_BASE 5527
 
 #define MAX_RELEARNER_MOVES 255
 
@@ -662,7 +664,6 @@ void CB2_InitLearnMove(void)
 
     LoadSpriteSheet(&sMoveRelearnerSpriteSheet);
     LoadSpritePalette(&sMoveRelearnerPalette);
-    LoadMonIconPalettes();
     LoadCompactTypeBadges();
 #ifdef ROGUE_EXPANSION
     LoadMoveSplitSpritesheetAndPalette();
@@ -695,7 +696,6 @@ static void CB2_InitLearnMoveReturnFromSelectMove(void)
 
     LoadSpriteSheet(&sMoveRelearnerSpriteSheet);
     LoadSpritePalette(&sMoveRelearnerPalette);
-    LoadMonIconPalettes();
     LoadCompactTypeBadges();
 #ifdef ROGUE_EXPANSION
     LoadMoveSplitSpritesheetAndPalette();
@@ -1244,15 +1244,25 @@ static void CreateUISprites(void)
     {
         if (CanReceiveMoveLesson(&gPlayerParty[i]))
         {
-            sMoveRelearnerStruct->partySpriteIds[i] = CreateMonIcon(
-                GetMonData(&gPlayerParty[i], MON_DATA_SPECIES), 
-                SpriteCB_MonIcon, 
-                28, 16, 0, 
-                GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY), 
-                TRUE
-            );
-
-            gSprites[sMoveRelearnerStruct->partySpriteIds[i]].invisible = TRUE;
+            struct Pokemon *mon = &gPlayerParty[i];
+            u16 species = GetMonData(mon, MON_DATA_SPECIES);
+            u32 personality = GetMonData(mon, MON_DATA_PERSONALITY);
+            u8 gender = GetMonGender(mon);
+            u8 id = CreatePartyMonIcon(species, 28, 16, personality, gender);
+            sMoveRelearnerStruct->partySpriteIds[i] = id;
+            if (id != MAX_SPRITES)
+            {
+                u16 colors[16];
+                struct SpritePalette palette = {
+                    .tag = PALTAG_PARTY_ICON_BASE + i,
+                    .data = GetColoredMonIconPalette(species, personality, gender, IsMonShiny(mon),
+                        GetMonData(mon, MON_DATA_OT_ID), colors),
+                };
+                gSprites[id].oam.paletteNum = LoadSpritePalette(&palette);
+                gSprites[id].invisible = TRUE;
+            }
+            else
+                sMoveRelearnerStruct->partySpriteIds[i] = SPRITE_NONE;
         }
         else
         {
@@ -1547,10 +1557,7 @@ void MoveRelearnerShowHideHearts(s32 moveId)
 
     if(moveId != LIST_CANCEL)
     {
-        u8 type = gBattleMoves[moveId].type;
-
-        if(moveId == MOVE_HIDDEN_POWER)
-            type = CalcMonHiddenPowerType(&gPlayerParty[sMoveRelearnerStruct->partyMon]);
+        u8 type = GetMonMoveType(moveId, &gPlayerParty[sMoveRelearnerStruct->partyMon]);
 
         sMoveRelearnerStruct->typeSpriteIds[0] = CreateCompactTypeBadge(type, 16, GetMoveStatsYOffset(62));
 #ifdef ROGUE_EXPANSION

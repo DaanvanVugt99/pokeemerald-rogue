@@ -5024,8 +5024,8 @@ void AnimTask_CycleMagicalLeafPal(u8 taskId)
         if (++task->data[9] >= 0)
         {
             task->data[9] = 0;
-            BlendPalette(task->data[8], 16, task->data[10], gMagicalLeafBlendColors[task->data[11]]);
-            BlendPalette(task->data[12], 16, task->data[10], gMagicalLeafBlendColors[task->data[11]]);
+            BlendPalette(task->data[8], 16, task->data[10], GetPrismaticSceneColor(gMagicalLeafBlendColors[task->data[11]]));
+            BlendPalette(task->data[12], 16, task->data[10], GetPrismaticSceneColor(gMagicalLeafBlendColors[task->data[11]]));
             if (++task->data[10] == 17)
             {
                 task->data[10] = 0;
@@ -6405,7 +6405,7 @@ void AnimTask_MoonlightEndFade(u8 taskId)
     StorePointerInVars(&gTasks[taskId].data[14], &gTasks[taskId].data[15], (void *)c);
     b = b | (0x10000 << IndexOfSpritePaletteTag(ANIM_TAG_MOON));
     d = IndexOfSpritePaletteTag(ANIM_TAG_GREEN_SPARKLE);
-    BeginNormalPaletteFade((0x10000 << d) | b, 0, 0, 16, RGB(27, 29, 31));
+    BeginNormalPaletteFade((0x10000 << d) | b, 0, 0, 16, GetPrismaticSceneColor(RGB(27, 29, 31)));
     gTasks[taskId].func = AnimTask_MoonlightEndFade_Step;
     gTasks[taskId].func(taskId);
 }
@@ -6451,7 +6451,7 @@ static void AnimTask_MoonlightEndFade_Step(u8 taskId)
                 {
                     for (j = 1; j <= 15; j++)
                     {
-                        gPlttBufferFaded[r3 + j] = color;
+                        gPlttBufferFaded[r3 + j] = GetPrismaticSceneColor(color);
                     }
                 }
 
@@ -6477,7 +6477,7 @@ static void AnimTask_MoonlightEndFade_Step(u8 taskId)
     case 2:
         if (++task->data[1] > 30)
         {
-            BeginNormalPaletteFade((u32)LoadPointerFromVars(task->data[14], task->data[15]), 0, 16, 0, RGB(27, 29, 31));
+            BeginNormalPaletteFade((u32)LoadPointerFromVars(task->data[14], task->data[15]), 0, 16, 0, GetPrismaticSceneColor(RGB(27, 29, 31)));
             task->data[0]++;
         }
         break;
@@ -6808,7 +6808,7 @@ void AnimTask_MusicNotesRainbowBlend(u8 taskId)
     {
         index = OBJ_PLTT_ID(index);
         for (i = 1; i < ARRAY_COUNT(gParticlesColorBlendTable[0]); i++)
-            gPlttBufferFaded[index + i] = gParticlesColorBlendTable[0][i];
+            gPlttBufferFaded[index + i] = GetBattleAnimParticleColor(gParticlesColorBlendTable[0][i]);
     }
 
     for (j = 1; j < ARRAY_COUNT(gParticlesColorBlendTable); j++)
@@ -6818,7 +6818,7 @@ void AnimTask_MusicNotesRainbowBlend(u8 taskId)
         {
             index = OBJ_PLTT_ID(index);
             for (i = 1; i < ARRAY_COUNT(gParticlesColorBlendTable[0]); i++)
-                gPlttBufferFaded[index + i] = gParticlesColorBlendTable[j][i];
+                gPlttBufferFaded[index + i] = GetBattleAnimParticleColor(gParticlesColorBlendTable[j][i]);
         }
     }
     DestroyAnimVisualTask(taskId);
@@ -7232,7 +7232,7 @@ void AnimTask_BlendNightSlash(u8 taskId)
         DestroyAnimVisualTask(taskId);
         return;
     }
-    BlendPalette(OBJ_PLTT_ID(palette), 16, 6, RGB_RED);
+    BlendPalette(OBJ_PLTT_ID(palette), 16, 6, GetPrismaticSceneColor(RGB_RED));
     DestroyAnimVisualTask(taskId);
 }
 

@@ -13,6 +13,8 @@
 #include "main.h"
 #include "m4a.h"
 #include "palette.h"
+#include "rogue_gifts.h"
+#include "constants/rgb.h"
 #include "pokemon.h"
 #include "sound.h"
 #include "sprite.h"
@@ -96,6 +98,7 @@ static void Task_LoopAndPlaySE(u8 taskId);
 static void Task_WaitAndPlaySE(u8 taskId);
 static void LoadDefaultBg(void);
 
+EWRAM_DATA static u16 sPrismaticAnimTint = RGB_ALPHA;
 EWRAM_DATA static const u8 *sBattleAnimScriptPtr = NULL;
 EWRAM_DATA static const u8 *sBattleAnimScriptRetAddr = NULL;
 EWRAM_DATA void (*gAnimScriptCallback)(void) = NULL;
@@ -184,6 +187,7 @@ void ClearBattleAnimationVars(void)
 
     sAnimFramesToWait = 0;
     gAnimScriptActive = FALSE;
+    sPrismaticAnimTint = RGB_ALPHA;
     gAnimVisualTaskCount = 0;
     gAnimSoundTaskCount = 0;
     gAnimDisableStructPtr = NULL;
@@ -263,6 +267,16 @@ void LaunchBattleAnimation(u32 animType, u32 animId)
     }
 
     sAnimHideHpBoxes = !(animType == ANIM_TYPE_MOVE && animId == MOVE_TRANSFORM);
+    sPrismaticAnimTint = RGB_ALPHA;
+    if (animType == ANIM_TYPE_MOVE && !IsContest() && gMain.inBattle
+        && animId == gCurrentMove && !(gBattleMons[gBattleAnimAttacker].status2 & STATUS2_TRANSFORMED))
+    {
+        u8 type;
+        GET_MOVE_TYPE(animId, type);
+        struct Pokemon *mon = &GetBattlerParty(gBattleAnimAttacker)[gBattlerPartyIndexes[gBattleAnimAttacker]];
+        sPrismaticAnimTint = RogueGift_GetMoveAnimationTint(mon, gBattleMons[gBattleAnimAttacker].otId, animId, type);
+    }
+
     if (animType != ANIM_TYPE_MOVE)
     {
         switch (animId)
@@ -415,6 +429,94 @@ static void RunAnimScriptCommand(void)
     } while (sAnimFramesToWait == 0 && gAnimScriptActive);
 }
 
+// Map darks through the type color into white highlights on the GBA's 5-bit ramp.
+static u8 TintAnimationChannel(u8 tint, u8 light)
+{
+    if (light <= 20)
+        return (tint * light + 10) / 20;
+    return tint + ((31 - tint) * (light - 20) + 5) / 11;
+}
+
+static u16 TintAnimationColor(u16 color)
+{
+    u8 light = (3 * GET_R(color) + 6 * GET_G(color) + GET_B(color) + 5) / 10;
+    return RGB(TintAnimationChannel(GET_R(sPrismaticAnimTint), light),
+               TintAnimationChannel(GET_G(sPrismaticAnimTint), light),
+               TintAnimationChannel(GET_B(sPrismaticAnimTint), light));
+}
+
+u16 GetBattleAnimParticleColor(u16 color)
+{
+    return sPrismaticAnimTint == RGB_ALPHA ? color : TintAnimationColor(color);
+}
+
+static void TintAnimationPalette(u16 offset, u16 size)
+{
+    u16 colors[16];
+    u16 remaining = size / sizeof(u16);
+    while (remaining)
+    {
+        u16 count = min(remaining, 16 - offset % 16);
+        u16 first = offset % 16 == 0 ? 1 : 0;
+        for (u16 i = first; i < count; ++i)
+            colors[i] = TintAnimationColor(gPlttBufferUnfaded[offset + i]);
+        if (count > first)
+            LoadPalette(colors + first, offset + first, (count - first) * sizeof(u16));
+        remaining -= count;
+        offset += count;
+    }
+}
+
+#if TESTING
+EWRAM_DATA bool8 gTestPrismaticParticlesOnly = FALSE;
+#endif
+
+u16 GetPrismaticSceneColor(u16 original)
+{
+#if TESTING
+    if (gTestPrismaticParticlesOnly)
+        return original;
+#endif
+    if (GET_R(original) == GET_G(original) && GET_G(original) == GET_B(original))
+        return original;
+    return sPrismaticAnimTint == RGB_ALPHA ? original : sPrismaticAnimTint;
+}
+
+static bool8 ShouldTintAnimPalette(u16 offset)
+{
+#if TESTING
+    if (gTestPrismaticParticlesOnly && offset < OBJ_PLTT_ID(0))
+        return FALSE;
+#endif
+    return sPrismaticAnimTint != RGB_ALPHA;
+}
+
+void LoadBattleAnimCompressedPalette(const u32 *src, u16 offset, u16 size)
+{
+    LoadCompressedPalette(src, offset, size);
+    if (ShouldTintAnimPalette(offset))
+        TintAnimationPalette(offset, size);
+}
+
+void LoadBattleAnimPalette(const void *src, u16 offset, u16 size)
+{
+    LoadPalette(src, offset, size);
+    if (ShouldTintAnimPalette(offset))
+        TintAnimationPalette(offset, size);
+}
+
+void LoadBattleAnimSpritePalette(const struct CompressedSpritePalette *palette)
+{
+    bool8 tint = sPrismaticAnimTint != RGB_ALPHA && IndexOfSpritePaletteTag(palette->tag) == 0xFF;
+    LoadCompressedSpritePaletteUsingHeap(palette);
+    if (tint)
+    {
+        u8 slot = IndexOfSpritePaletteTag(palette->tag);
+        if (slot != 0xFF)
+            TintAnimationPalette(OBJ_PLTT_ID(slot), PLTT_SIZE_4BPP);
+    }
+}
+
 static void Cmd_loadspritegfx(void)
 {
     u16 index;
@@ -422,7 +524,7 @@ static void Cmd_loadspritegfx(void)
     sBattleAnimScriptPtr++;
     index = T1_READ_16(sBattleAnimScriptPtr);
     LoadCompressedSpriteSheetUsingHeap(&gBattleAnimPicTable[GET_TRUE_SPRITE_INDEX(index)]);
-    LoadCompressedSpritePaletteUsingHeap(&gBattleAnimPaletteTable[GET_TRUE_SPRITE_INDEX(index)]);
+    LoadBattleAnimSpritePalette(&gBattleAnimPaletteTable[GET_TRUE_SPRITE_INDEX(index)]);
     sBattleAnimScriptPtr += 2;
     AddSpriteIndex(GET_TRUE_SPRITE_INDEX(index));
     sAnimFramesToWait = 1;
@@ -777,6 +879,7 @@ static void Cmd_end(void)
             UpdateOamPriorityInAllHealthboxes(1, sAnimHideHpBoxes);
             sAnimHideHpBoxes = FALSE;
         }
+        sPrismaticAnimTint = RGB_ALPHA;
         gAnimScriptActive = FALSE;
     }
 }
@@ -1376,6 +1479,13 @@ bool8 IsContest(void)
 #define tBackgroundId   data[0]
 #define tState          data[10]
 
+static void LoadScriptMoveBg(u16 bgId)
+{
+    LoadMoveBg(bgId);
+    if (!IsContest() && ShouldTintAnimPalette(BG_PLTT_ID(2)))
+        TintAnimationPalette(BG_PLTT_ID(2), PLTT_SIZE_4BPP);
+}
+
 static void Cmd_fadetobg(void)
 {
     u8 backgroundId;
@@ -1433,7 +1543,7 @@ static void Task_FadeToBg(u8 taskId)
         if (bgId == -1)
             LoadDefaultBg();
         else
-            LoadMoveBg(bgId);
+            LoadScriptMoveBg(bgId);
 
         BeginHardwarePaletteFade(0xE8, 0, 16, 0, 1);
         gTasks[taskId].tState++;
@@ -1524,7 +1634,7 @@ static void Cmd_waitbgfadein(void)
 static void Cmd_changebg(void)
 {
     sBattleAnimScriptPtr++;
-    LoadMoveBg(sBattleAnimScriptPtr[0]);
+    LoadScriptMoveBg(sBattleAnimScriptPtr[0]);
     sBattleAnimScriptPtr++;
 }
 

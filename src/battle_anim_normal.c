@@ -390,7 +390,9 @@ static void AnimConfusionDuck_Step(struct Sprite *sprite)
 static void AnimSimplePaletteBlend(struct Sprite *sprite)
 {
     u32 selectedPalettes = UnpackSelectedBattlePalettes(gBattleAnimArgs[0]);
-    BeginNormalPaletteFade(selectedPalettes, gBattleAnimArgs[1], gBattleAnimArgs[2], gBattleAnimArgs[3], gBattleAnimArgs[4]);
+    u16 color = gBattleAnimArgs[4];
+    // Keep neutral lighting cues. Only a colored flash takes the signature hue.
+    BeginNormalPaletteFade(selectedPalettes, gBattleAnimArgs[1], gBattleAnimArgs[2], gBattleAnimArgs[3], GetPrismaticSceneColor(color));
     sprite->invisible = TRUE;
     sprite->callback = AnimSimplePaletteBlend_Step;
 }
@@ -453,7 +455,7 @@ static void AnimComplexPaletteBlend(struct Sprite *sprite)
     sprite->data[7] = gBattleAnimArgs[0];
 
     selectedPalettes = UnpackSelectedBattlePalettes(sprite->data[7]);
-    BlendPalettes(selectedPalettes, gBattleAnimArgs[4], gBattleAnimArgs[3]);
+    BlendPalettes(selectedPalettes, gBattleAnimArgs[4], GetPrismaticSceneColor(gBattleAnimArgs[3]));
     sprite->invisible = TRUE;
     sprite->callback = AnimComplexPaletteBlend_Step1;
 }
@@ -479,9 +481,9 @@ static void AnimComplexPaletteBlend_Step1(struct Sprite *sprite)
 
     selectedPalettes = UnpackSelectedBattlePalettes(sprite->data[7]);
     if (sprite->data[1] & 0x100)
-        BlendPalettes(selectedPalettes, sprite->data[4], sprite->data[3]);
+        BlendPalettes(selectedPalettes, sprite->data[4], GetPrismaticSceneColor(sprite->data[3]));
     else
-        BlendPalettes(selectedPalettes, sprite->data[6], sprite->data[5]);
+        BlendPalettes(selectedPalettes, sprite->data[6], GetPrismaticSceneColor(sprite->data[5]));
 
     sprite->data[1] ^= 0x100;
     sprite->data[0] = sprite->data[1] & 0xFF;
@@ -550,7 +552,7 @@ static void BlendColorCycle(u8 taskId, u8 startBlendAmount, u8 targetBlendAmount
         gTasks[taskId].tDelay,
         startBlendAmount,
         targetBlendAmount,
-        gTasks[taskId].tBlendColor);
+        GetPrismaticSceneColor(gTasks[taskId].tBlendColor));
 
     gTasks[taskId].tNumBlends--;
     gTasks[taskId].tRestoreBlend ^= 1;
@@ -625,7 +627,7 @@ static void BlendColorCycleExclude(u8 taskId, u8 startBlendAmount, u8 targetBlen
         gTasks[taskId].tDelay,
         startBlendAmount,
         targetBlendAmount,
-        gTasks[taskId].tBlendColor);
+        GetPrismaticSceneColor(gTasks[taskId].tBlendColor));
 
     gTasks[taskId].tNumBlends--;
     gTasks[taskId].tRestoreBlend ^= 1;
@@ -686,7 +688,7 @@ static void BlendColorCycleByTag(u8 taskId, u8 startBlendAmount, u8 targetBlendA
         gTasks[taskId].tDelay,
         startBlendAmount,
         targetBlendAmount,
-        gTasks[taskId].tBlendColor);
+        GetPrismaticSceneColor(gTasks[taskId].tBlendColor));
 
     gTasks[taskId].tNumBlends--;
     gTasks[taskId].tRestoreBlend ^= 1;
@@ -755,7 +757,7 @@ void AnimTask_FlashAnimTagWithColor(u8 taskId)
         0,
         gBattleAnimArgs[4],
         gBattleAnimArgs[4],
-        gBattleAnimArgs[3]);
+        GetPrismaticSceneColor(gBattleAnimArgs[3]));
 
     gTasks[taskId].func = AnimTask_FlashAnimTagWithColor_Step1;
 }
@@ -787,7 +789,7 @@ static void AnimTask_FlashAnimTagWithColor_Step1(u8 taskId)
             0,
             gTasks[taskId].data[4],
             gTasks[taskId].data[4],
-            gTasks[taskId].data[3]);
+            GetPrismaticSceneColor(gTasks[taskId].data[3]));
     }
     else
     {
@@ -796,7 +798,7 @@ static void AnimTask_FlashAnimTagWithColor_Step1(u8 taskId)
             0,
             gTasks[taskId].data[6],
             gTasks[taskId].data[6],
-            gTasks[taskId].data[5]);
+            GetPrismaticSceneColor(gTasks[taskId].data[5]));
     }
 
     gTasks[taskId].data[1] ^= 0x100;
