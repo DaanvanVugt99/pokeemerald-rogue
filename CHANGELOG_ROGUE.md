@@ -5,6 +5,22 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Ponyta and Rapidash party icons follow the coat and mane split. Both Galarian forms now tint the pale coat separately from the teal and purple mane and tail.
+
+- Both Morpeko forms now tint the center coat separately from the ears and side panels on battle sprites and party icons.
+
+- Mime Jr., both Mr. Mime forms, and Mr. Rime now have separate costume and accent tints on battle sprites and party icons.
+
+- Frigibax, Arctibax, Baxcalibur, and Mega Baxcalibur now tint their bodies and icy features separately on battle sprites and party icons.
+
+- Meditite, Medicham, and Mega Medicham now tint their colored limbs or clothing separately from their pale features, including Meditite’s head highlights and the family’s party icons.
+
+- Clamperl, Huntail, and Gorebyss now tint the pearl, orange markings, and purple accents separately from their primary colors on battle sprites and party icons.
+
+- Bagon, Shelgon, Salamence, and Mega Salamence now have matching battle and party-icon tint splits for the helmet, shell, and wings.
+
+- Burmy and Wormadam now tint the cloak and head separately across all three forms, including the upper cloak trim with Wormadam’s head. Mothim separately tints its wing panels and markings. Party icons follow the same splits.
+
 - Petilil and both Lilligant forms now have matching battle and party-icon masks. Hisuian Lilligant’s secondary tint includes its flower, eyes, and socks.
 
 - Crabrawler and both Crabominable forms now have separate body and claw tints on battle sprites and party icons.

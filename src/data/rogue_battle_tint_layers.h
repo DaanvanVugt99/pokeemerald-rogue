@@ -1233,6 +1233,122 @@ static const u16 *GetBattleTintLayers(u16 species)
         [1] = RGB_RED, [5] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [10] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
         [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [15] = RGB_GREEN,
     };
+    static const u16 burmy_plant_cloak[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
+    };
+    static const u16 burmy_sandy_cloak[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [14] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
+    };
+    static const u16 burmy_trash_cloak[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [15] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
+    };
+    static const u16 wormadam_plant_cloak[16] = {
+        [9] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED,
+        [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN,
+    };
+    static const u16 wormadam_sandy_cloak[16] = {
+        [8] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN,
+    };
+    static const u16 wormadam_trash_cloak[16] = {
+        [8] = RGB_RED, [9] = RGB_RED, [11] = RGB_RED, [13] = RGB_RED,
+        [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN,
+    };
+    static const u16 mothim[16] = {
+        [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [7] = RGB_GREEN,
+    };
+    static const u16 bagon[16] = {
+        [7] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED,
+        [1] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [6] = RGB_GREEN,
+    };
+    static const u16 shelgon[16] = {
+        [1] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [14] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 salamence[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
+    };
+    static const u16 salamence_mega[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
+    };
+    static const u16 clamperl[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [8] = RGB_RED, [10] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [9] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 huntail[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [4] = RGB_RED, [10] = RGB_RED,
+        [5] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN,
+    };
+    static const u16 gorebyss[16] = {
+        [1] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [7] = RGB_RED, [12] = RGB_RED,
+        [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 meditite[16] = {
+        [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED,
+        [1] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 medicham[16] = {
+        [1] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [13] = RGB_RED,
+        [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 medicham_mega[16] = {
+        [1] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED,
+        [3] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [14] = RGB_GREEN,
+    };
+    static const u16 frigibax[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
+        [10] = RGB_GREEN, [11] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 arctibax[16] = {
+        [2] = RGB_RED, [4] = RGB_RED, [6] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED,
+        [1] = RGB_GREEN, [3] = RGB_GREEN, [5] = RGB_GREEN,
+    };
+    static const u16 baxcalibur[16] = {
+        [5] = RGB_RED, [6] = RGB_RED, [11] = RGB_RED,
+        [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [7] = RGB_GREEN,
+    };
+    static const u16 baxcalibur_mega[16] = {
+        [10] = RGB_RED, [11] = RGB_RED, [15] = RGB_RED,
+        [1] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 mime_jr[16] = {
+        [9] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN,
+    };
+    static const u16 mr_mime[16] = {
+        [11] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN,
+    };
+    static const u16 mr_mime_galarian[16] = {
+        [12] = RGB_RED, [13] = RGB_RED, [15] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN,
+    };
+    static const u16 mr_rime[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [4] = RGB_RED,
+        [6] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 morpeko_full_belly[16] = {
+        [7] = RGB_RED, [8] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN,
+    };
+    static const u16 morpeko_hangry[16] = {
+        [4] = RGB_RED, [5] = RGB_RED, [10] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN,
+    };
+    static const u16 ponyta_galarian[16] = {
+        [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 rapidash_galarian[16] = {
+        [6] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [5] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN,
+    };
     static const u16 togepi[16] = {
         [1] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
         [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [15] = RGB_GREEN,
@@ -1533,6 +1649,35 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_PETILIL: return petilil;
     case SPECIES_LILLIGANT: return lilligant;
     case SPECIES_LILLIGANT_HISUIAN: return lilligant_hisuian;
+    case SPECIES_BURMY_PLANT_CLOAK: return burmy_plant_cloak;
+    case SPECIES_BURMY_SANDY_CLOAK: return burmy_sandy_cloak;
+    case SPECIES_BURMY_TRASH_CLOAK: return burmy_trash_cloak;
+    case SPECIES_WORMADAM_PLANT_CLOAK: return wormadam_plant_cloak;
+    case SPECIES_WORMADAM_SANDY_CLOAK: return wormadam_sandy_cloak;
+    case SPECIES_WORMADAM_TRASH_CLOAK: return wormadam_trash_cloak;
+    case SPECIES_MOTHIM: return mothim;
+    case SPECIES_BAGON: return bagon;
+    case SPECIES_SHELGON: return shelgon;
+    case SPECIES_SALAMENCE: return salamence;
+    case SPECIES_SALAMENCE_MEGA: return salamence_mega;
+    case SPECIES_CLAMPERL: return clamperl;
+    case SPECIES_HUNTAIL: return huntail;
+    case SPECIES_GOREBYSS: return gorebyss;
+    case SPECIES_MEDITITE: return meditite;
+    case SPECIES_MEDICHAM: return medicham;
+    case SPECIES_MEDICHAM_MEGA: return medicham_mega;
+    case SPECIES_FRIGIBAX: return frigibax;
+    case SPECIES_ARCTIBAX: return arctibax;
+    case SPECIES_BAXCALIBUR: return baxcalibur;
+    case SPECIES_BAXCALIBUR_MEGA: return baxcalibur_mega;
+    case SPECIES_MIME_JR: return mime_jr;
+    case SPECIES_MR_MIME: return mr_mime;
+    case SPECIES_MR_MIME_GALARIAN: return mr_mime_galarian;
+    case SPECIES_MR_RIME: return mr_rime;
+    case SPECIES_MORPEKO_FULL_BELLY: return morpeko_full_belly;
+    case SPECIES_MORPEKO_HANGRY: return morpeko_hangry;
+    case SPECIES_PONYTA_GALARIAN: return ponyta_galarian;
+    case SPECIES_RAPIDASH_GALARIAN: return rapidash_galarian;
     case SPECIES_TOGEPI: return togepi;
     case SPECIES_TOGETIC: return togetic;
     case SPECIES_TOGEKISS: return togekiss;

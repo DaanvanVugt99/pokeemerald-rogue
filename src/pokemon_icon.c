@@ -1624,6 +1624,12 @@ static const u8 ALIGNED(4) sSilvallyTintIcon[] = INCBIN_U8("graphics/pokemon/sil
 
 static const u8 ALIGNED(4) sPalkiaTintIcon[] = INCBIN_U8("graphics/pokemon/palkia/icon_tinted.iconlz");
 static const u8 ALIGNED(4) sMegaCrabominableTintIcon[] = INCBIN_U8("graphics/pokemon/crabominable/mega/icon_tinted.iconlz");
+static const u8 ALIGNED(4) sWormadamPlantTintIcon[] = INCBIN_U8("graphics/pokemon/wormadam/icon_tinted.iconlz");
+static const u8 ALIGNED(4) sWormadamSandyTintIcon[] = INCBIN_U8("graphics/pokemon/wormadam/sandy_cloak/icon_tinted.iconlz");
+static const u8 ALIGNED(4) sWormadamTrashTintIcon[] = INCBIN_U8("graphics/pokemon/wormadam/trash_cloak/icon_tinted.iconlz");
+static const u8 ALIGNED(4) sGalarianMrMimeTintIcon[] = INCBIN_U8("graphics/pokemon/mr_mime/galarian/icon_tinted.iconlz");
+static const u8 ALIGNED(4) sMorpekoFullBellyTintIcon[] = INCBIN_U8("graphics/pokemon/morpeko/icon_tinted.iconlz");
+static const u8 ALIGNED(4) sShelgonTintIcon[] = INCBIN_U8("graphics/pokemon/shelgon/icon_tinted.iconlz");
 static const u8 ALIGNED(4) sPetililTintIcon[] = INCBIN_U8("graphics/pokemon/petilil/icon_tinted.iconlz");
 static const u8 ALIGNED(4) sLilligantTintIcon[] = INCBIN_U8("graphics/pokemon/lilligant/icon_tinted.iconlz");
 static const u8 ALIGNED(4) sHisuianLilligantTintIcon[] = INCBIN_U8("graphics/pokemon/lilligant/hisuian/icon_tinted.iconlz");
@@ -1635,7 +1641,7 @@ static const u8 ALIGNED(4) sKabutopsTintIcon[] = INCBIN_U8("graphics/pokemon/kab
 
 static const u8 *GetTintIcon(u16 species, u32 otId)
 {
-    if (otId == 0 || !(species == SPECIES_CRABOMINABLE_MEGA || species == SPECIES_PETILIL || species == SPECIES_LILLIGANT || species == SPECIES_LILLIGANT_HISUIAN || species == SPECIES_TOGEPI || species == SPECIES_PALKIA || species == SPECIES_FROSMOTH || species == SPECIES_COMBEE || species == SPECIES_VESPIQUEN || species == SPECIES_KABUTOPS || species == SPECIES_SILVALLY_NORMAL || (species >= SPECIES_SILVALLY_FIGHTING && species <= SPECIES_SILVALLY_FAIRY)))
+    if (otId == 0 || !(species == SPECIES_MORPEKO_FULL_BELLY || species == SPECIES_MR_MIME_GALARIAN || species == SPECIES_SHELGON || species == SPECIES_CRABOMINABLE_MEGA || species == SPECIES_WORMADAM_PLANT_CLOAK || species == SPECIES_WORMADAM_SANDY_CLOAK || species == SPECIES_WORMADAM_TRASH_CLOAK || species == SPECIES_PETILIL || species == SPECIES_LILLIGANT || species == SPECIES_LILLIGANT_HISUIAN || species == SPECIES_TOGEPI || species == SPECIES_PALKIA || species == SPECIES_FROSMOTH || species == SPECIES_COMBEE || species == SPECIES_VESPIQUEN || species == SPECIES_KABUTOPS || species == SPECIES_SILVALLY_NORMAL || (species >= SPECIES_SILVALLY_FIGHTING && species <= SPECIES_SILVALLY_FAIRY)))
         return NULL;
     u32 id = RogueGift_GetCustomMonIdBySpecies(species, otId);
     if (id && (RogueGift_GetCustomMonType(id, 0) != TYPE_NONE || RogueGift_GetCustomMonType(id, 1) != TYPE_NONE))
@@ -1646,6 +1652,18 @@ static const u8 *GetTintIcon(u16 species, u32 otId)
             return sPalkiaTintIcon;
         if (species == SPECIES_CRABOMINABLE_MEGA)
             return sMegaCrabominableTintIcon;
+        if (species == SPECIES_WORMADAM_PLANT_CLOAK)
+            return sWormadamPlantTintIcon;
+        if (species == SPECIES_WORMADAM_SANDY_CLOAK)
+            return sWormadamSandyTintIcon;
+        if (species == SPECIES_WORMADAM_TRASH_CLOAK)
+            return sWormadamTrashTintIcon;
+        if (species == SPECIES_MR_MIME_GALARIAN)
+            return sGalarianMrMimeTintIcon;
+        if (species == SPECIES_MORPEKO_FULL_BELLY)
+            return sMorpekoFullBellyTintIcon;
+        if (species == SPECIES_SHELGON)
+            return sShelgonTintIcon;
         if (species == SPECIES_PETILIL)
             return sPetililTintIcon;
         if (species == SPECIES_LILLIGANT)

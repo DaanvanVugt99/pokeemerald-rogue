@@ -3119,7 +3119,7 @@ static u16 GetFlowerTintColor(u16 species)
 
 static bool8 HasSharedTintRamps(u16 species)
 {
-    return species == SPECIES_SNOM || species == SPECIES_FROSMOTH
+    return species == SPECIES_SHELGON || species == SPECIES_SNOM || species == SPECIES_FROSMOTH
         || species == SPECIES_PALKIA || species == SPECIES_PALKIA_ORIGIN
         || species == SPECIES_GIRATINA_ALTERED || species == SPECIES_GIRATINA_ORIGIN
         || species == SPECIES_DIALGA || species == SPECIES_DIALGA_ORIGIN
@@ -3212,7 +3212,14 @@ static bool8 IsSquawkabillyPlumage(u16 species)
 
 static bool8 HasSharedSecondaryTintRamp(u16 species)
 {
-    return species == SPECIES_KABUTO || species == SPECIES_COFAGRIGUS || species == SPECIES_RUNERIGUS
+    return species == SPECIES_MEDITITE || species == SPECIES_MEDICHAM || species == SPECIES_MEDICHAM_MEGA
+        || species == SPECIES_BAGON || species == SPECIES_BURMY_PLANT_CLOAK
+        || species == SPECIES_BURMY_SANDY_CLOAK
+        || species == SPECIES_BURMY_TRASH_CLOAK
+        || species == SPECIES_WORMADAM_PLANT_CLOAK
+        || species == SPECIES_WORMADAM_SANDY_CLOAK
+        || species == SPECIES_WORMADAM_TRASH_CLOAK
+        || species == SPECIES_KABUTO || species == SPECIES_COFAGRIGUS || species == SPECIES_RUNERIGUS
         || species == SPECIES_GLAMEOW || species == SPECIES_PURUGLY
         || HasSharedTintRamps(species) || IsSquawkabillyPlumage(species) || species == SPECIES_PALPITOAD || species == SPECIES_BEARTIC || species == SPECIES_GLACEON || species == SPECIES_QUAGSIRE
         || species == SPECIES_ZAPDOS || species == SPECIES_CASTFORM_RAINY
@@ -3551,6 +3558,31 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
         memcpy(iconPalette, palette, sizeof(iconPalette));
         iconPalette[10] = palette[2];
         iconPalette[12] = palette[14];
+        palette = iconPalette;
+    }
+    else if (species == SPECIES_WORMADAM_PLANT_CLOAK || species == SPECIES_WORMADAM_SANDY_CLOAK || species == SPECIES_WORMADAM_TRASH_CLOAK)
+    {
+        memcpy(iconPalette, palette, sizeof(iconPalette));
+        iconPalette[7] = palette[species == SPECIES_WORMADAM_PLANT_CLOAK ? 4 : species == SPECIES_WORMADAM_SANDY_CLOAK ? 9 : 10];
+        palette = iconPalette;
+    }
+    else if (species == SPECIES_MR_MIME_GALARIAN)
+    {
+        memcpy(iconPalette, palette, sizeof(iconPalette));
+        iconPalette[4] = palette[8];
+        iconPalette[5] = palette[9];
+        palette = iconPalette;
+    }
+    else if (species == SPECIES_MORPEKO_FULL_BELLY)
+    {
+        memcpy(iconPalette, palette, sizeof(iconPalette));
+        iconPalette[4] = palette[7];
+        palette = iconPalette;
+    }
+    else if (species == SPECIES_SHELGON)
+    {
+        memcpy(iconPalette, palette, sizeof(iconPalette));
+        iconPalette[4] = palette[1];
         palette = iconPalette;
     }
     else if (species == SPECIES_PETILIL)
