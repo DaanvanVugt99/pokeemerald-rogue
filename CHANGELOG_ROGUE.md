@@ -5,11 +5,19 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Cofagrigus and Runerigus now use the rolled type hue for their secondary colors, including their spectral hands and arms.
+
+- Preserved Cofagrigus’s eye colors on primary Unique rolls in battle and on its party icon.
+
 - Updated Cacnea and Cacturne’s Unique battle and party-icon masks. Their secondary rolls pick out Cacnea’s flower and darker markings and Cacturne’s hat, chest diamonds, and spines.
 
 - Split Frillish and Jellicent’s Unique tints between their colored skin and pale frills on both sexes’ battle sprites and party icons.
 
 - Updated Nymble and Lokix’s Unique battle and party-icon masks. Both primary rolls color the armor. Nymble’s secondary picks out its pale markings, and Lokix’s colors its joints and orange accents.
+
+- Updated both Sandshrew families’ Unique battle and party-icon masks. Sandslash’s secondary highlights its spines, including Alolan Sandslash’s ice spines while preserving its back shoulder.
+
+- Updated Unique battle and party-icon masks for Grookey through Gigantamax Rillaboom. Both Rillaboom forms tint the leafy mane on primary rolls and the wooden drums and sticks on secondary rolls.
 
 - Split the Solosis line’s Unique battle and party-icon tints between outer gel and inner body, preserving Duosion’s white reflection.
 

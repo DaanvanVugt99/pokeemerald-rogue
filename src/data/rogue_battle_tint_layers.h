@@ -1087,6 +1087,38 @@ static const u16 *GetBattleTintLayers(u16 species)
         [1] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
         [5] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN,
     };
+    static const u16 sandshrew[16] = {
+        [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
+        [10] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 sandslash[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED,
+        [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN,
+    };
+    static const u16 sandshrewAlolan[16] = {
+        [1] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED,
+        [8] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 sandslashAlolan[16] = {
+        [3] = RGB_RED, [6] = RGB_RED, [9] = RGB_RED,
+        [5] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [12] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 grookey[16] = {
+        [1] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
+        [13] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 thwackey[16] = {
+        [4] = RGB_RED, [5] = RGB_RED,
+        [1] = RGB_GREEN, [3] = RGB_GREEN, [11] = RGB_GREEN, [13] = RGB_GREEN,
+    };
+    static const u16 rillaboom[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED,
+        [6] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 rillaboomGigantamax[16] = {
+        [2] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
+        [4] = RGB_GREEN, [7] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [12] = RGB_GREEN,
+    };
     static const u16 solosis[16] = {
         [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [13] = RGB_RED,
         [5] = RGB_GREEN, [6] = RGB_GREEN, [11] = RGB_GREEN, [15] = RGB_GREEN,
@@ -1268,6 +1300,14 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_JELLICENT: return jellicent;
     case SPECIES_NYMBLE: return nymble;
     case SPECIES_LOKIX: return lokix;
+    case SPECIES_SANDSHREW: return sandshrew;
+    case SPECIES_SANDSLASH: return sandslash;
+    case SPECIES_SANDSHREW_ALOLAN: return sandshrewAlolan;
+    case SPECIES_SANDSLASH_ALOLAN: return sandslashAlolan;
+    case SPECIES_GROOKEY: return grookey;
+    case SPECIES_THWACKEY: return thwackey;
+    case SPECIES_RILLABOOM: return rillaboom;
+    case SPECIES_RILLABOOM_GIGANTAMAX: return rillaboomGigantamax;
     case SPECIES_SOLOSIS: return solosis;
     case SPECIES_DUOSION: return duosion;
     case SPECIES_REUNICLUS: return reuniclus;

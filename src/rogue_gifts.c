@@ -2865,6 +2865,10 @@ static bool8 HasSharedTintRamps(u16 species)
         || species == SPECIES_CACNEA || species == SPECIES_CACTURNE
         || species == SPECIES_FRILLISH || species == SPECIES_JELLICENT
         || species == SPECIES_NYMBLE || species == SPECIES_LOKIX
+        || species == SPECIES_SANDSHREW || species == SPECIES_SANDSLASH
+        || species == SPECIES_SANDSHREW_ALOLAN || species == SPECIES_SANDSLASH_ALOLAN
+        || species == SPECIES_GROOKEY || species == SPECIES_THWACKEY
+        || species == SPECIES_RILLABOOM || species == SPECIES_RILLABOOM_GIGANTAMAX
         || species == SPECIES_SOLOSIS || species == SPECIES_DUOSION || species == SPECIES_REUNICLUS
         || species == SPECIES_HIPPOPOTAS || species == SPECIES_HIPPOWDON
         || species == SPECIES_ELECTABUZZ || species == SPECIES_ELECTIVIRE
@@ -2932,7 +2936,8 @@ static bool8 IsSquawkabillyPlumage(u16 species)
 
 static bool8 HasSharedSecondaryTintRamp(u16 species)
 {
-    return species == SPECIES_GLAMEOW || species == SPECIES_PURUGLY
+    return species == SPECIES_COFAGRIGUS || species == SPECIES_RUNERIGUS
+        || species == SPECIES_GLAMEOW || species == SPECIES_PURUGLY
         || HasSharedTintRamps(species) || IsSquawkabillyPlumage(species) || species == SPECIES_PALPITOAD || species == SPECIES_BEARTIC || species == SPECIES_GLACEON || species == SPECIES_QUAGSIRE
         || species == SPECIES_ZAPDOS || species == SPECIES_CASTFORM_RAINY
         || species == SPECIES_LYCANROC_MIDNIGHT || species == SPECIES_PERSIAN
@@ -3051,6 +3056,13 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
         else if (layers == NULL)
         {
             Rogue_GenerateLayerPaletteByHue(inputPal, inputPal, layerPal);
+            if (battleSpriteSpecies == SPECIES_COFAGRIGUS)
+            {
+                // Both eye shades can be grouped with the gold coffin.
+                for (u8 i = 10; i <= 11; ++i)
+                    if (layerPal[i] == RGB_RED)
+                        layerPal[i] = RGB_BLACK;
+            }
             layers = layerPal;
         }
         // Treat these differently hued materials as one shaded tint ramp.
@@ -3132,6 +3144,8 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
     bool8 wholeBody = GetWholeBodyTintMask(species) != 0;
     if (wholeBody)
         mask = (mask | (mask >> 16)) & 0xFFFF;
+    if (species == SPECIES_COFAGRIGUS)
+        mask &= ~((1u << 6) | (1u << 7)); // Preserve both eye shades.
     // Dragapult's darkest icon shade also outlines the entire silhouette.
     if (species == SPECIES_DRAGAPULT)
         mask &= ~(1u << 15);
