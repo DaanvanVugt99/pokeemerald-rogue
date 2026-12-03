@@ -1623,6 +1623,11 @@ static const u16 sSpriteImageSizes[3][4] =
 static const u8 ALIGNED(4) sSilvallyTintIcon[] = INCBIN_U8("graphics/pokemon/silvally/icon_tinted.iconlz");
 
 static const u8 ALIGNED(4) sPalkiaTintIcon[] = INCBIN_U8("graphics/pokemon/palkia/icon_tinted.iconlz");
+static const u8 ALIGNED(4) sMegaCrabominableTintIcon[] = INCBIN_U8("graphics/pokemon/crabominable/mega/icon_tinted.iconlz");
+static const u8 ALIGNED(4) sPetililTintIcon[] = INCBIN_U8("graphics/pokemon/petilil/icon_tinted.iconlz");
+static const u8 ALIGNED(4) sLilligantTintIcon[] = INCBIN_U8("graphics/pokemon/lilligant/icon_tinted.iconlz");
+static const u8 ALIGNED(4) sHisuianLilligantTintIcon[] = INCBIN_U8("graphics/pokemon/lilligant/hisuian/icon_tinted.iconlz");
+static const u8 ALIGNED(4) sTogepiTintIcon[] = INCBIN_U8("graphics/pokemon/togepi/icon_tinted.iconlz");
 static const u8 ALIGNED(4) sFrosmothTintIcon[] = INCBIN_U8("graphics/pokemon/frosmoth/icon_tinted.iconlz");
 static const u8 ALIGNED(4) sVespiquenTintIcon[] = INCBIN_U8("graphics/pokemon/vespiquen/icon_tinted.iconlz");
 static const u8 ALIGNED(4) sCombeeTintIcon[] = INCBIN_U8("graphics/pokemon/combee/icon_tinted.iconlz");
@@ -1630,7 +1635,7 @@ static const u8 ALIGNED(4) sKabutopsTintIcon[] = INCBIN_U8("graphics/pokemon/kab
 
 static const u8 *GetTintIcon(u16 species, u32 otId)
 {
-    if (otId == 0 || !(species == SPECIES_PALKIA || species == SPECIES_FROSMOTH || species == SPECIES_COMBEE || species == SPECIES_VESPIQUEN || species == SPECIES_KABUTOPS || species == SPECIES_SILVALLY_NORMAL || (species >= SPECIES_SILVALLY_FIGHTING && species <= SPECIES_SILVALLY_FAIRY)))
+    if (otId == 0 || !(species == SPECIES_CRABOMINABLE_MEGA || species == SPECIES_PETILIL || species == SPECIES_LILLIGANT || species == SPECIES_LILLIGANT_HISUIAN || species == SPECIES_TOGEPI || species == SPECIES_PALKIA || species == SPECIES_FROSMOTH || species == SPECIES_COMBEE || species == SPECIES_VESPIQUEN || species == SPECIES_KABUTOPS || species == SPECIES_SILVALLY_NORMAL || (species >= SPECIES_SILVALLY_FIGHTING && species <= SPECIES_SILVALLY_FAIRY)))
         return NULL;
     u32 id = RogueGift_GetCustomMonIdBySpecies(species, otId);
     if (id && (RogueGift_GetCustomMonType(id, 0) != TYPE_NONE || RogueGift_GetCustomMonType(id, 1) != TYPE_NONE))
@@ -1639,6 +1644,16 @@ static const u8 *GetTintIcon(u16 species, u32 otId)
             return sCombeeTintIcon;
         if (species == SPECIES_PALKIA)
             return sPalkiaTintIcon;
+        if (species == SPECIES_CRABOMINABLE_MEGA)
+            return sMegaCrabominableTintIcon;
+        if (species == SPECIES_PETILIL)
+            return sPetililTintIcon;
+        if (species == SPECIES_LILLIGANT)
+            return sLilligantTintIcon;
+        if (species == SPECIES_LILLIGANT_HISUIAN)
+            return sHisuianLilligantTintIcon;
+        if (species == SPECIES_TOGEPI)
+            return sTogepiTintIcon;
         if (species == SPECIES_FROSMOTH)
             return sFrosmothTintIcon;
         if (species == SPECIES_VESPIQUEN)
@@ -1932,7 +1947,7 @@ const u16 *GetColoredMonIconPalette(u16 species, u32 personality, u8 gender, boo
                 tintedPalette[4] = palette[3];
                 tintedPalette[5] = palette[14];
             }
-            else if (species != SPECIES_PALKIA && species != SPECIES_FROSMOTH && GetTintIcon(species, otId))
+            else if ((species == SPECIES_SILVALLY_NORMAL || (species >= SPECIES_SILVALLY_FIGHTING && species <= SPECIES_SILVALLY_FAIRY)) && GetTintIcon(species, otId))
             {
                 tintedPalette[1] = palette[2];
                 tintedPalette[4] = palette[3];

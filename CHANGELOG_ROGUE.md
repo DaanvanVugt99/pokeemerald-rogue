@@ -5,6 +5,12 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Petilil and both Lilligant forms now have matching battle and party-icon masks. Hisuian Lilligant’s secondary tint includes its flower, eyes, and socks.
+
+- Crabrawler and both Crabominable forms now have separate body and claw tints on battle sprites and party icons.
+
+- Togepi, Togetic, and Togekiss now tint their markings separately from their primary coloring on battle sprites and party icons.
+
 - Fixed party inspection flashing another Pokémon’s sprite for Summer, Autumn, and Winter Sawsbuck, Resolute Keldeo, Pirouette Meloetta, Neutral Xerneas, and Lurantis.
 
 - Pawmi, Pawmo, and Pawmot now tint their orange coats on primary rolls and their cream fur on secondary rolls, including on party icons.

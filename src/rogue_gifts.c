@@ -3123,6 +3123,8 @@ static bool8 HasSharedTintRamps(u16 species)
         || species == SPECIES_PALKIA || species == SPECIES_PALKIA_ORIGIN
         || species == SPECIES_GIRATINA_ALTERED || species == SPECIES_GIRATINA_ORIGIN
         || species == SPECIES_DIALGA || species == SPECIES_DIALGA_ORIGIN
+        || species == SPECIES_CRABRAWLER || species == SPECIES_CRABOMINABLE || species == SPECIES_CRABOMINABLE_MEGA
+        || species == SPECIES_TOGEPI || species == SPECIES_TOGETIC || species == SPECIES_TOGEKISS
         || species == SPECIES_SNIVY || species == SPECIES_SERVINE || species == SPECIES_SERPERIOR
         || species == SPECIES_COMBEE || species == SPECIES_VESPIQUEN
         || species == SPECIES_FIDOUGH || species == SPECIES_DACHSBUN
@@ -3542,6 +3544,39 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
         memcpy(iconPalette, palette, sizeof(iconPalette));
         iconPalette[4] = palette[8];
         iconPalette[5] = palette[12];
+        palette = iconPalette;
+    }
+    else if (species == SPECIES_CRABOMINABLE_MEGA)
+    {
+        memcpy(iconPalette, palette, sizeof(iconPalette));
+        iconPalette[10] = palette[2];
+        iconPalette[12] = palette[14];
+        palette = iconPalette;
+    }
+    else if (species == SPECIES_PETILIL)
+    {
+        memcpy(iconPalette, palette, sizeof(iconPalette));
+        iconPalette[7] = palette[4];
+        iconPalette[8] = palette[5];
+        iconPalette[9] = palette[14];
+        palette = iconPalette;
+    }
+    else if (species == SPECIES_LILLIGANT)
+    {
+        memcpy(iconPalette, palette, sizeof(iconPalette));
+        iconPalette[8] = palette[7];
+        palette = iconPalette;
+    }
+    else if (species == SPECIES_LILLIGANT_HISUIAN)
+    {
+        memcpy(iconPalette, palette, sizeof(iconPalette));
+        iconPalette[12] = palette[11];
+        palette = iconPalette;
+    }
+    else if (species == SPECIES_TOGEPI)
+    {
+        memcpy(iconPalette, palette, sizeof(iconPalette));
+        iconPalette[7] = palette[3];
         palette = iconPalette;
     }
     else if (species == SPECIES_PALKIA)

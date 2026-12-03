@@ -1209,6 +1209,42 @@ static const u16 *GetBattleTintLayers(u16 species)
         [1] = RGB_RED, [2] = RGB_RED, [5] = RGB_RED,
         [3] = RGB_GREEN, [4] = RGB_GREEN, [13] = RGB_GREEN,
     };
+    static const u16 crabrawler[16] = {
+        [9] = RGB_RED, [10] = RGB_RED, [13] = RGB_RED,
+        [3] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN, [8] = RGB_GREEN,
+    };
+    static const u16 crabominable[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [5] = RGB_RED,
+        [6] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 crabominable_mega[16] = {
+        [7] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [6] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN, [13] = RGB_GREEN,
+    };
+    static const u16 petilil[16] = {
+        [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED, [12] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN,
+    };
+    static const u16 lilligant[16] = {
+        [7] = RGB_RED, [8] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 lilligant_hisuian[16] = {
+        [1] = RGB_RED, [5] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [10] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED,
+        [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 togepi[16] = {
+        [1] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
+        [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 togetic[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 togekiss[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [10] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN,
+    };
     static const u16 serperior[16] = {
         [5] = RGB_RED, [6] = RGB_RED, [9] = RGB_RED, [11] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
         [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN,
@@ -1491,6 +1527,15 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_DIALGA_ORIGIN: return dialga_origin;
     case SPECIES_SNIVY: return snivy;
     case SPECIES_SERVINE: return servine;
+    case SPECIES_CRABRAWLER: return crabrawler;
+    case SPECIES_CRABOMINABLE: return crabominable;
+    case SPECIES_CRABOMINABLE_MEGA: return crabominable_mega;
+    case SPECIES_PETILIL: return petilil;
+    case SPECIES_LILLIGANT: return lilligant;
+    case SPECIES_LILLIGANT_HISUIAN: return lilligant_hisuian;
+    case SPECIES_TOGEPI: return togepi;
+    case SPECIES_TOGETIC: return togetic;
+    case SPECIES_TOGEKISS: return togekiss;
     case SPECIES_SERPERIOR: return serperior;
     case SPECIES_SNOM: return snom;
     case SPECIES_FROSMOTH: return frosmoth;
