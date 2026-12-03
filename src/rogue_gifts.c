@@ -3125,8 +3125,13 @@ static bool8 HasSharedTintRamps(u16 species)
         || species == SPECIES_NYMBLE || species == SPECIES_LOKIX
         || species == SPECIES_SANDSHREW || species == SPECIES_SANDSLASH
         || species == SPECIES_SANDSHREW_ALOLAN || species == SPECIES_SANDSLASH_ALOLAN
+        || species == SPECIES_TYPE_NULL || IsSilvallyTintForm(species)
         || IsArceusTintForm(species)
         || species == SPECIES_HAWLUCHA || species == SPECIES_HAWLUCHA_MEGA
+        || species == SPECIES_TIRTOUGA || species == SPECIES_CARRACOSTA
+        || species == SPECIES_PAWMI || species == SPECIES_PAWMO || species == SPECIES_PAWMOT
+        || species == SPECIES_HELIOPTILE || species == SPECIES_HELIOLISK
+        || species == SPECIES_KABUTOPS
         || species == SPECIES_MAGIKARP || species == SPECIES_GYARADOS || species == SPECIES_GYARADOS_MEGA
         || species == SPECIES_ROOKIDEE || species == SPECIES_CORVISQUIRE
         || species == SPECIES_CORVIKNIGHT || species == SPECIES_CORVIKNIGHT_GIGANTAMAX
@@ -3199,7 +3204,7 @@ static bool8 IsSquawkabillyPlumage(u16 species)
 
 static bool8 HasSharedSecondaryTintRamp(u16 species)
 {
-    return species == SPECIES_COFAGRIGUS || species == SPECIES_RUNERIGUS
+    return species == SPECIES_KABUTO || species == SPECIES_COFAGRIGUS || species == SPECIES_RUNERIGUS
         || species == SPECIES_GLAMEOW || species == SPECIES_PURUGLY
         || HasSharedTintRamps(species) || IsSquawkabillyPlumage(species) || species == SPECIES_PALPITOAD || species == SPECIES_BEARTIC || species == SPECIES_GLACEON || species == SPECIES_QUAGSIRE
         || species == SPECIES_ZAPDOS || species == SPECIES_CASTFORM_RAINY

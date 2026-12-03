@@ -1619,13 +1619,34 @@ static const u16 sSpriteImageSizes[3][4] =
     },
 };
 
-static u8 CreateMonIconInternal(u16 species, SpriteCallback callback, s16 x, s16 y, u8 subpriority, u32 personality, u8 gender, bool8 preloadFrames)
+// The tail fan uses the mane's two pale colors in the ordinary icon.
+static const u8 ALIGNED(4) sSilvallyTintIcon[] = INCBIN_U8("graphics/pokemon/silvally/icon_tinted.iconlz");
+
+static const u8 ALIGNED(4) sCombeeTintIcon[] = INCBIN_U8("graphics/pokemon/combee/icon_tinted.iconlz");
+static const u8 ALIGNED(4) sKabutopsTintIcon[] = INCBIN_U8("graphics/pokemon/kabutops/icon_tinted.iconlz");
+
+static const u8 *GetTintIcon(u16 species, u32 otId)
+{
+    if (otId == 0 || !(species == SPECIES_COMBEE || species == SPECIES_KABUTOPS || species == SPECIES_SILVALLY_NORMAL || (species >= SPECIES_SILVALLY_FIGHTING && species <= SPECIES_SILVALLY_FAIRY)))
+        return NULL;
+    u32 id = RogueGift_GetCustomMonIdBySpecies(species, otId);
+    if (id && (RogueGift_GetCustomMonType(id, 0) != TYPE_NONE || RogueGift_GetCustomMonType(id, 1) != TYPE_NONE))
+    {
+        if (species == SPECIES_COMBEE)
+            return sCombeeTintIcon;
+        return species == SPECIES_KABUTOPS ? sKabutopsTintIcon : sSilvallyTintIcon;
+    }
+    return NULL;
+}
+
+u8 CreateColoredMonIcon(u16 species, SpriteCallback callback, s16 x, s16 y, u8 subpriority, u32 personality, u8 gender, bool8 preloadFrames, u32 otId)
 {
     u8 spriteId;
+    const u8 *tintIcon = GetTintIcon(species, otId);
     struct MonIconSpriteTemplate iconTemplate =
     {
         .oam = &sMonIconOamData,
-        .image = GetMonIconData(GetIconSpecies(species, personality), gender),
+        .image = tintIcon ? tintIcon : GetMonIconData(GetIconSpecies(species, personality), gender),
         .anims = sMonIconAnims,
         .affineAnims = sMonIconAffineAnims,
         .callback = callback,
@@ -1653,12 +1674,12 @@ static u8 CreateMonIconInternal(u16 species, SpriteCallback callback, s16 x, s16
 
 u8 CreateMonIcon(u16 species, SpriteCallback callback, s16 x, s16 y, u8 subpriority, u32 personality, u8 gender)
 {
-    return CreateMonIconInternal(species, callback, x, y, subpriority, personality, gender, FALSE);
+    return CreateColoredMonIcon(species, callback, x, y, subpriority, personality, gender, FALSE, 0);
 }
 
-u8 CreatePartyMonIcon(u16 species, s16 x, s16 y, u32 personality, u8 gender)
+u8 CreatePartyMonIcon(u16 species, s16 x, s16 y, u32 personality, u8 gender, u32 otId)
 {
-    return CreateMonIconInternal(species, SpriteCB_MonIcon, x, y, 4, personality, gender, TRUE);
+    return CreateColoredMonIcon(species, SpriteCB_MonIcon, x, y, 4, personality, gender, TRUE, otId);
 }
 
 u8 CreateMonIconNoPersonality(u16 species, void (*callback)(struct Sprite *), s16 x, s16 y, u8 subpriority)
@@ -1887,7 +1908,24 @@ const u16 *GetColoredMonIconPalette(u16 species, u32 personality, u8 gender, boo
     {
         uniqueId = RogueGift_GetCustomMonIdBySpecies(species, otId);
         if (uniqueId != 0 && RogueGift_TryTintPartyIcon(uniqueId, shiny, palette, iconSpecies, gender, tintedPalette))
+        {
+            if (species == SPECIES_COMBEE)
+            {
+                tintedPalette[8] = palette[4];
+                tintedPalette[9] = palette[5];
+            }
+            else if (species == SPECIES_KABUTOPS)
+            {
+                tintedPalette[4] = palette[3];
+                tintedPalette[5] = palette[14];
+            }
+            else if (GetTintIcon(species, otId))
+            {
+                tintedPalette[1] = palette[2];
+                tintedPalette[4] = palette[3];
+            }
             return tintedPalette;
+        }
     }
 
     return palette;

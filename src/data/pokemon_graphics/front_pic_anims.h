@@ -8042,13 +8042,7 @@ static const union AnimCmd sAnim_KeldeoOrdinary_1[] =
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_KeldeoResolute_1[] =
-{
-    ANIMCMD_FRAME(0, 1),
-    ANIMCMD_FRAME(1, 36),
-    ANIMCMD_FRAME(0, 10),
-    ANIMCMD_END,
-};
+PLACEHOLDER_ANIM_SINGLE_FRAME(KeldeoResolute);
 #endif //P_FAMILY_KELDEO
 
 #if P_FAMILY_MELOETTA
@@ -8064,16 +8058,7 @@ static const union AnimCmd sAnim_MeloettaAria_1[] =
     ANIMCMD_END,
 };
 
-static const union AnimCmd sAnim_MeloettaPirouette_1[] =
-{
-    ANIMCMD_FRAME(1, 15),
-    ANIMCMD_FRAME(0, 15),
-    ANIMCMD_FRAME(1, 15),
-    ANIMCMD_FRAME(0, 15),
-    ANIMCMD_FRAME(1, 15),
-    ANIMCMD_FRAME(0, 15),
-    ANIMCMD_END,
-};
+PLACEHOLDER_ANIM_SINGLE_FRAME(MeloettaPirouette);
 #endif //P_FAMILY_MELOETTA
 
 #if P_FAMILY_GENESECT

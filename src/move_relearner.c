@@ -1248,7 +1248,7 @@ static void CreateUISprites(void)
             u16 species = GetMonData(mon, MON_DATA_SPECIES);
             u32 personality = GetMonData(mon, MON_DATA_PERSONALITY);
             u8 gender = GetMonGender(mon);
-            u8 id = CreatePartyMonIcon(species, 28, 16, personality, gender);
+            u8 id = CreatePartyMonIcon(species, 28, 16, personality, gender, GetMonData(mon, MON_DATA_OT_ID));
             sMoveRelearnerStruct->partySpriteIds[i] = id;
             if (id != MAX_SPRITES)
             {

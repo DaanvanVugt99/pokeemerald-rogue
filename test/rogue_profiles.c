@@ -1,4 +1,6 @@
 #include "global.h"
+#include "decompress.h"
+#include "sprite.h"
 #include "text.h"
 #include "window.h"
 #include "string_util.h"
@@ -613,6 +615,36 @@ TEST("Pokedex Inspect text fits the split stat and Ability columns")
                 EXPECT(GetStringWidth(FONT_SMALL_NARROW, text, 0) <= 66
                     || GetStringWidth(FONT_NARROWER, text, 0) <= 66);
             }
+        }
+    }
+}
+
+TEST("Front animations only select frames present in the Pokemon sprite sheet")
+{
+    u32 species;
+    for (species = 0; species < NUM_SPECIES; ++species)
+    {
+        const struct SpeciesInfo *info = &gSpeciesInfo[species];
+        const union AnimCmd *const *anims = info->frontAnimFrames;
+        u32 frameCount, anim;
+
+        if (info->frontPic == NULL)
+            continue;
+        if (anims == NULL)
+            anims = gSpeciesInfo[SPECIES_NONE].frontAnimFrames;
+        frameCount = GetDecompressedDataSize(info->frontPic) / MON_PIC_SIZE;
+        if (info->frontPicFemale != NULL)
+        {
+            u32 femaleCount = GetDecompressedDataSize(info->frontPicFemale) / MON_PIC_SIZE;
+            if (femaleCount < frameCount)
+                frameCount = femaleCount;
+        }
+        for (anim = 0; anim < 2; ++anim)
+        {
+            const union AnimCmd *cmd;
+            for (cmd = anims[anim]; cmd->type != -1; ++cmd)
+                if (cmd->type >= 0 && cmd->frame.imageValue >= frameCount)
+                    Test_ExitWithResult(TEST_RESULT_FAIL, "Species %d requests frame %d of %d", species, cmd->frame.imageValue, frameCount);
         }
     }
 }

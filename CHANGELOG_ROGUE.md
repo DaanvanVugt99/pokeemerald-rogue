@@ -5,9 +5,25 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Fixed party inspection flashing another Pokémon’s sprite for Summer, Autumn, and Winter Sawsbuck, Resolute Keldeo, Pirouette Meloetta, Neutral Xerneas, and Lurantis.
+
+- Pawmi, Pawmo, and Pawmot now tint their orange coats on primary rolls and their cream fur on secondary rolls, including on party icons.
+
 - All 18 Arceus forms now share a Unique tint split on battle sprites and party icons. The primary colors the body and the secondary colors the eye, ring, and plate accents.
 
 - Hawlucha and Mega Hawlucha now tint the red plumage and orange crest together, with teal feathers on the secondary roll.
+
+- Tirtouga and Carracosta now tint the body and flippers on primary rolls and the dark shell and armor on secondary rolls.
+
+- Helioptile and Heliolisk now tint their yellow bodies on primary rolls and their charcoal markings on secondary rolls.
+
+- Type: Null and all Silvally forms now split helmet or mane from limb markings and tail edging. Silvally retains its Memory accents.
+
+- Kabuto’s secondary roll colors its red eyes. Kabutops separates its brown shell and limbs from its scythes, chest plates, and toe claws.
+
+- Smoliv, Dolliv, and Arboliva retain their natural face colors and matching pale shading on both Unique tint rolls, including on party icons.
+
+- Combee’s Unique colors now tint only its three faces, including on the party icon.
 
 - Updated Magikarp, Gyarados, and Mega Gyarados battle and party-icon masks to separate scales from gold fins and cream belly plates.
 

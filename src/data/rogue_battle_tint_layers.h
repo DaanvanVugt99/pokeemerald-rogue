@@ -109,6 +109,11 @@ static const u16 *GetPichuFamilyTintLayers(u16 species)
     }
 }
 
+static bool8 IsSilvallyTintForm(u16 species)
+{
+    return species == SPECIES_SILVALLY_NORMAL || (species >= SPECIES_SILVALLY_FIGHTING && species <= SPECIES_SILVALLY_FAIRY);
+}
+
 static bool8 IsArceusTintForm(u16 species)
 {
     return species == SPECIES_ARCEUS_NORMAL || (species >= SPECIES_ARCEUS_FIGHTING && species <= SPECIES_ARCEUS_FAIRY);
@@ -1116,6 +1121,63 @@ static const u16 *GetBattleTintLayers(u16 species)
         [1] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [8] = RGB_RED,
         [6] = RGB_GREEN, [10] = RGB_GREEN,
     };
+    static const u16 tirtouga[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [5] = RGB_RED, [9] = RGB_RED,
+        [4] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 carracosta[16] = {
+        [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED, [8] = RGB_RED, [12] = RGB_RED, [13] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [7] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 pawmi[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [5] = RGB_RED, [9] = RGB_RED, [11] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [14] = RGB_GREEN,
+    };
+    static const u16 pawmo[16] = {
+        [1] = RGB_RED, [3] = RGB_RED, [5] = RGB_RED, [7] = RGB_RED,
+        [8] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 pawmot[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [5] = RGB_RED,
+        [11] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 helioptile[16] = {
+        [6] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [13] = RGB_RED,
+        [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
+    };
+    static const u16 heliolisk[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
+        [4] = RGB_GREEN, [5] = RGB_GREEN,
+    };
+    static const u16 typeNull[16] = {
+        [3] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
+        [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 silvally[16] = {
+        [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
+        [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 kabuto[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
+        [8] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 kabutops[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [5] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 smoliv[16] = {
+        [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN,
+    };
+    static const u16 dolliv[16] = {
+        [2] = RGB_RED, [4] = RGB_RED, [7] = RGB_RED,
+        [5] = RGB_GREEN, [6] = RGB_GREEN,
+    };
+    static const u16 arboliva[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
+        [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN,
+    };
+    static const u16 combee[16] = { [14] = RGB_RED, [15] = RGB_RED };
     static const u16 magikarp[16] = {
         [3] = RGB_RED, [4] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [12] = RGB_RED, [14] = RGB_RED,
         [1] = RGB_GREEN, [2] = RGB_GREEN, [15] = RGB_GREEN,
@@ -1312,6 +1374,8 @@ static const u16 *GetBattleTintLayers(u16 species)
         [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
         [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN,
     };
+    if (IsSilvallyTintForm(species))
+        return silvally;
     if (IsArceusTintForm(species))
         return arceus;
 
@@ -1355,6 +1419,20 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_SANDSLASH_ALOLAN: return sandslashAlolan;
     case SPECIES_HAWLUCHA: return hawlucha;
     case SPECIES_HAWLUCHA_MEGA: return hawluchaMega;
+    case SPECIES_TIRTOUGA: return tirtouga;
+    case SPECIES_CARRACOSTA: return carracosta;
+    case SPECIES_PAWMI: return pawmi;
+    case SPECIES_PAWMO: return pawmo;
+    case SPECIES_PAWMOT: return pawmot;
+    case SPECIES_HELIOPTILE: return helioptile;
+    case SPECIES_HELIOLISK: return heliolisk;
+    case SPECIES_TYPE_NULL: return typeNull;
+    case SPECIES_KABUTO: return kabuto;
+    case SPECIES_KABUTOPS: return kabutops;
+    case SPECIES_SMOLIV: return smoliv;
+    case SPECIES_DOLLIV: return dolliv;
+    case SPECIES_ARBOLIVA: return arboliva;
+    case SPECIES_COMBEE: return combee;
     case SPECIES_MAGIKARP: return magikarp;
     case SPECIES_GYARADOS: return gyarados;
     case SPECIES_GYARADOS_MEGA: return gyaradosMega;

@@ -3912,7 +3912,7 @@ static void MonInfo_CreateSprites(bool8 includeType)
 #endif
         );
 
-        sPokedexMenu->pageSprites[MON_SPRITE_ICON] = CreateMonIcon(sPokedexMenu->viewBaseSpecies, SpriteCallbackDummy, 48, 8, 0, mon ? personality : 0, mon ? gender : MON_MALE);
+        sPokedexMenu->pageSprites[MON_SPRITE_ICON] = CreateColoredMonIcon(sPokedexMenu->viewBaseSpecies, SpriteCallbackDummy, 48, 8, 0, mon ? personality : 0, mon ? gender : MON_MALE, FALSE, mon ? otId : 0);
         if (mon && sPokedexMenu->pageSprites[MON_SPRITE_ICON] < MAX_SPRITES)
         {
             u16 tinted[16];

@@ -156,6 +156,20 @@ ICON_REGION_OVERRIDES = {
     "SPECIES_SANDSLASH_ALOLAN": ((12, 13), (8, 9)),
     "SPECIES_HAWLUCHA": ((6, 7), (13,)),
     "SPECIES_HAWLUCHA_MEGA": ((6, 7), (12, 13)),
+    "SPECIES_TIRTOUGA": ((4, 5), (1, 14)),
+    "SPECIES_CARRACOSTA": ((4, 5), (1, 14)),
+    "SPECIES_PAWMI": ((6, 7), (4, 11)),
+    "SPECIES_PAWMO": ((6, 7), (4, 11)),
+    "SPECIES_PAWMOT": ((6, 7), (4, 11)),
+    "SPECIES_HELIOPTILE": ((8, 9), (14,)),
+    "SPECIES_HELIOLISK": ((8, 9), (14,)),
+    "SPECIES_TYPE_NULL": ((4,), (8, 9, 13)),
+    "SPECIES_KABUTO": ((6, 7, 8, 9, 14), (10,)),
+    "SPECIES_KABUTOPS": ((6, 7), (1, 2, 3, 14)),
+    "SPECIES_SMOLIV": ((4, 5), (9, 12)),
+    "SPECIES_DOLLIV": ((4, 6), (9, 10)),
+    "SPECIES_ARBOLIVA": ((5, 6, 12), (7, 8)),
+    "SPECIES_COMBEE": ((4, 5), ()),
     "SPECIES_MAGIKARP": ((6, 7, 10, 11), (4, 5)),
     "SPECIES_GYARADOS": ((8, 9, 12, 13), (4, 5)),
     "SPECIES_GYARADOS_MEGA": ((8, 9, 12), (4, 5)),
@@ -415,7 +429,9 @@ def generate(classify):
                             visible_layers[layers[slot]].add(slot)
             override = ICON_REGION_OVERRIDES.get(name + "_FEMALE") if suffix else None
             override = override or ICON_REGION_OVERRIDES.get(name)
-            if fields["iconSprite"] == "gMonIcon_Arceus":
+            if fields["iconSprite"] == "gMonIcon_Silvally":
+                override = ((2, 3), (8, 9, 13))
+            elif fields["iconSprite"] == "gMonIcon_Arceus":
                 override = ((1, 2, 3), (4, 5, 9, 10, 13))
             if override:
                 primary, secondary = override

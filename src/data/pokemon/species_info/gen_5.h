@@ -5210,7 +5210,6 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .trainerScale = 326,                                                            \
         .trainerOffset = 4,                                                             \
         .frontPicYOffset = 0,                                                           \
-        .frontAnimFrames = sAnims_Sawsbuck,                                             \
         .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,                                        \
         .backPicYOffset = 5,                                                            \
         .backAnimId = BACK_ANIM_DIP_RIGHT_SIDE,                                         \
@@ -5226,6 +5225,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
             "of spring because the plants growing on\n"
             "its horns change according to the season.\n"
             "The leader possesses magnificent horns."),
+        .frontAnimFrames = sAnims_Sawsbuck,
         FRONT_PIC(SawsbuckSpring, 56, 64),
         BACK_PIC(SawsbuckSpring, 48, 64),
         PALETTES(SawsbuckSpring),
@@ -5240,6 +5240,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
             "branches and leaves on its antlers, the\n"
             "more majestic the Sawsbuck is thought\n"
             "to be."),
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
         FRONT_PIC(SawsbuckSummer, 64, 64),
         BACK_PIC(SawsbuckSummer, 64, 64),
         PALETTES(SawsbuckSummer),
@@ -5254,6 +5255,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
             "known for having very short\n"
             "tempers. The males fight each other\n"
             "incessantly."),
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
         FRONT_PIC(SawsbuckAutumn, 64, 64),
         BACK_PIC(SawsbuckAutumn, 64, 64),
         PALETTES(SawsbuckAutumn),
@@ -5268,6 +5270,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
             "for Sawsbuck as a species, this\n"
             "seasonal form in particular is not\n"
             "very popular."),
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
         FRONT_PIC(SawsbuckWinter, 56, 64),
         BACK_PIC(SawsbuckWinter, 48, 64),
         PALETTES(SawsbuckWinter),

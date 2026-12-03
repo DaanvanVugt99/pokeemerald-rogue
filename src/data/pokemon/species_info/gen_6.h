@@ -4059,7 +4059,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
 #endif //P_FAMILY_NOIBAT
 
 #if P_FAMILY_XERNEAS
-#define XERNEAS_MISC_INFO(Form)                                                         \
+#define XERNEAS_MISC_INFO(Form, Frames)                                                      \
     {                                                                                   \
         .baseHP        = 126,                                                           \
         .baseAttack    = 131,                                                           \
@@ -4091,7 +4091,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .trainerOffset = 0,                                                             \
         FRONT_PIC(Xerneas##Form, 64, 64),                                               \
         .frontPicYOffset = 0,                                                           \
-        .frontAnimFrames = sAnims_Xerneas,                                              \
+        .frontAnimFrames = Frames,                                                      \
         .frontAnimId = ANIM_GROW_VIBRATE,                                               \
         BACK_PIC(Xerneas##Form, 64, 64),                                                \
         .backPicYOffset = 0,                                                            \
@@ -4105,8 +4105,8 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .isLegendary = TRUE,                                                            \
     }
 
-    [SPECIES_XERNEAS_NEUTRAL] = XERNEAS_MISC_INFO(Neutral),
-    [SPECIES_XERNEAS_ACTIVE]  = XERNEAS_MISC_INFO(Active),
+    [SPECIES_XERNEAS_NEUTRAL] = XERNEAS_MISC_INFO(Neutral, sAnims_SingleFramePlaceHolder),
+    [SPECIES_XERNEAS_ACTIVE]  = XERNEAS_MISC_INFO(Active, sAnims_Xerneas),
 #endif //P_FAMILY_XERNEAS
 
 #if P_FAMILY_YVELTAL

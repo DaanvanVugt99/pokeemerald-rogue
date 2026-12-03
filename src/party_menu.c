@@ -5066,7 +5066,7 @@ static void CreatePartyMonIconSpriteParameterized(u16 species, u32 pid, u8 gende
         u16 tintedPalette[16];
         struct SpritePalette palette;
 
-        menuBox->monSpriteId = CreatePartyMonIcon(species, menuBox->spriteCoords[0], menuBox->spriteCoords[1], pid, gender);
+        menuBox->monSpriteId = CreatePartyMonIcon(species, menuBox->spriteCoords[0], menuBox->spriteCoords[1], pid, gender, otId);
         if (menuBox->monSpriteId == MAX_SPRITES)
             return;
 
