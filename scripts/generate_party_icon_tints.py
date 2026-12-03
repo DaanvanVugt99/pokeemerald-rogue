@@ -154,6 +154,15 @@ ICON_REGION_OVERRIDES = {
     "SPECIES_SANDSLASH": ((8, 9), (6,)),
     "SPECIES_SANDSHREW_ALOLAN": ((8, 12), (2, 3)),
     "SPECIES_SANDSLASH_ALOLAN": ((12, 13), (8, 9)),
+    "SPECIES_HAWLUCHA": ((6, 7), (13,)),
+    "SPECIES_HAWLUCHA_MEGA": ((6, 7), (12, 13)),
+    "SPECIES_MAGIKARP": ((6, 7, 10, 11), (4, 5)),
+    "SPECIES_GYARADOS": ((8, 9, 12, 13), (4, 5)),
+    "SPECIES_GYARADOS_MEGA": ((8, 9, 12), (4, 5)),
+    "SPECIES_ROOKIDEE": ((8, 9), (5,)),
+    "SPECIES_CORVISQUIRE": ((8, 9, 12), (1, 14)),
+    "SPECIES_CORVIKNIGHT": ((8, 9, 12, 14), (1, 6)),
+    "SPECIES_CORVIKNIGHT_GIGANTAMAX": ((8, 9, 12), (6,)),
     "SPECIES_GROOKEY": ((4, 5), (13,)),
     "SPECIES_THWACKEY": ((9, 10), (4, 5, 7, 13)),
     "SPECIES_RILLABOOM": ((4, 5), (2, 9)),
@@ -406,6 +415,8 @@ def generate(classify):
                             visible_layers[layers[slot]].add(slot)
             override = ICON_REGION_OVERRIDES.get(name + "_FEMALE") if suffix else None
             override = override or ICON_REGION_OVERRIDES.get(name)
+            if fields["iconSprite"] == "gMonIcon_Arceus":
+                override = ((1, 2, 3), (4, 5, 9, 10, 13))
             if override:
                 primary, secondary = override
                 mask = sum(1 << slot for slot in primary) | sum(1 << (16 + slot) for slot in secondary)

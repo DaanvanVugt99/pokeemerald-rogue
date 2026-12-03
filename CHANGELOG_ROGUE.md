@@ -5,6 +5,14 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- All 18 Arceus forms now share a Unique tint split on battle sprites and party icons. The primary colors the body and the secondary colors the eye, ring, and plate accents.
+
+- Hawlucha and Mega Hawlucha now tint the red plumage and orange crest together, with teal feathers on the secondary roll.
+
+- Updated Magikarp, Gyarados, and Mega Gyarados battle and party-icon masks to separate scales from gold fins and cream belly plates.
+
+- Updated the Rookidee family’s battle and party-icon masks. Regular Corviknight highlights its eyes, lower beak, and legs on secondary rolls. Gigantamax highlights its glowing markings and flying blades.
+
 - Retyped Prismatic exotic moves use their rolled shade for animation particles, temporary move backgrounds, cycling effect colors, and colored flashes. White highlights and neutral lighting retain their contrast.
 
 - Prismatics roll their Unique Ability first, then two new compatible types. Move-linked abilities get a starting trigger, including Milk Drink for Pasturized, while all four signature moves use the two rolled types.

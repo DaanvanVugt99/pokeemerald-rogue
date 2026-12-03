@@ -3125,6 +3125,11 @@ static bool8 HasSharedTintRamps(u16 species)
         || species == SPECIES_NYMBLE || species == SPECIES_LOKIX
         || species == SPECIES_SANDSHREW || species == SPECIES_SANDSLASH
         || species == SPECIES_SANDSHREW_ALOLAN || species == SPECIES_SANDSLASH_ALOLAN
+        || IsArceusTintForm(species)
+        || species == SPECIES_HAWLUCHA || species == SPECIES_HAWLUCHA_MEGA
+        || species == SPECIES_MAGIKARP || species == SPECIES_GYARADOS || species == SPECIES_GYARADOS_MEGA
+        || species == SPECIES_ROOKIDEE || species == SPECIES_CORVISQUIRE
+        || species == SPECIES_CORVIKNIGHT || species == SPECIES_CORVIKNIGHT_GIGANTAMAX
         || species == SPECIES_GROOKEY || species == SPECIES_THWACKEY
         || species == SPECIES_RILLABOOM || species == SPECIES_RILLABOOM_GIGANTAMAX
         || species == SPECIES_SOLOSIS || species == SPECIES_DUOSION || species == SPECIES_REUNICLUS
@@ -3410,6 +3415,10 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
             {
                 u16 color = inputPal[i];
                 u8 value = max(GET_R(color), max(GET_G(color), GET_B(color)));
+                // Lower beak and legs use slots 9/13 in battle and slot 1 on the icon.
+                if (battleSpriteSpecies == SPECIES_CORVIKNIGHT && valueLayer == RGB_GREEN && layers[i] == RGB_GREEN
+                    && (i == 9 || i == 13 || i == 1))
+                    value += (31 - value) / 3;
                 // The back stripe shares the original black ink but needs its own tintable shadow.
                 if (battleSpriteSpecies == SPECIES_ELECTABUZZ && valueLayer == RGB_GREEN && i == 15)
                     value = 6;

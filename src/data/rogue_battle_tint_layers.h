@@ -109,6 +109,11 @@ static const u16 *GetPichuFamilyTintLayers(u16 species)
     }
 }
 
+static bool8 IsArceusTintForm(u16 species)
+{
+    return species == SPECIES_ARCEUS_NORMAL || (species >= SPECIES_ARCEUS_FIGHTING && species <= SPECIES_ARCEUS_FAIRY);
+}
+
 static const u16 *GetBattleTintLayers(u16 species)
 {
     static const u16 fidough[16] = {
@@ -1103,6 +1108,42 @@ static const u16 *GetBattleTintLayers(u16 species)
         [3] = RGB_RED, [6] = RGB_RED, [9] = RGB_RED,
         [5] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [12] = RGB_GREEN, [15] = RGB_GREEN,
     };
+    static const u16 hawlucha[16] = {
+        [2] = RGB_RED, [4] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED,
+        [5] = RGB_GREEN, [6] = RGB_GREEN, [7] = RGB_GREEN,
+    };
+    static const u16 hawluchaMega[16] = {
+        [1] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [8] = RGB_RED,
+        [6] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 magikarp[16] = {
+        [3] = RGB_RED, [4] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [12] = RGB_RED, [14] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 gyarados[16] = {
+        [3] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED, [9] = RGB_RED,
+        [10] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 gyaradosMega[16] = {
+        [1] = RGB_RED, [4] = RGB_RED, [6] = RGB_RED,
+        [3] = RGB_GREEN, [5] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 rookidee[16] = {
+        [3] = RGB_RED, [4] = RGB_RED, [9] = RGB_RED,
+        [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
+    static const u16 corvisquire[16] = {
+        [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [14] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [6] = RGB_GREEN,
+    };
+    static const u16 corviknight[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED,
+        [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [13] = RGB_GREEN,
+    };
+    static const u16 corviknightGigantamax[16] = {
+        [1] = RGB_RED, [3] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED,
+        [4] = RGB_GREEN, [5] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
     static const u16 grookey[16] = {
         [1] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
         [13] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
@@ -1266,6 +1307,14 @@ static const u16 *GetBattleTintLayers(u16 species)
         return sneasel;
     if (species == SPECIES_WEAVILE)
         return weavile;
+    static const u16 arceus[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [15] = RGB_RED,
+        [6] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+        [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN,
+    };
+    if (IsArceusTintForm(species))
+        return arceus;
+
     switch (species)
     {
     case SPECIES_DREEPY: return dreepy;
@@ -1304,6 +1353,15 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_SANDSLASH: return sandslash;
     case SPECIES_SANDSHREW_ALOLAN: return sandshrewAlolan;
     case SPECIES_SANDSLASH_ALOLAN: return sandslashAlolan;
+    case SPECIES_HAWLUCHA: return hawlucha;
+    case SPECIES_HAWLUCHA_MEGA: return hawluchaMega;
+    case SPECIES_MAGIKARP: return magikarp;
+    case SPECIES_GYARADOS: return gyarados;
+    case SPECIES_GYARADOS_MEGA: return gyaradosMega;
+    case SPECIES_ROOKIDEE: return rookidee;
+    case SPECIES_CORVISQUIRE: return corvisquire;
+    case SPECIES_CORVIKNIGHT: return corviknight;
+    case SPECIES_CORVIKNIGHT_GIGANTAMAX: return corviknightGigantamax;
     case SPECIES_GROOKEY: return grookey;
     case SPECIES_THWACKEY: return thwackey;
     case SPECIES_RILLABOOM: return rillaboom;
