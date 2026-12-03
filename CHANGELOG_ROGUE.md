@@ -5,6 +5,10 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- All six Regis have coordinated battle and party icon masks. Regigigas and Regice use grayscale primary rolls, and Registeel uses grayscale on both rolls with silver armor highlights in primary and the dark-metal shine spot in secondary.
+
+- Torchic, Combusken, Blaziken, and Mega Blaziken use coordinated plumage masks on battle sprites and party icons. Mega Blaziken separates the red plumage and outer flames from its pale feathers.
+
 - Ponyta and Rapidash party icons follow the coat and mane split. Both Galarian forms now tint the pale coat separately from the teal and purple mane and tail.
 
 - Both Morpeko forms now tint the center coat separately from the ears and side panels on battle sprites and party icons.

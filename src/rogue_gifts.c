@@ -3117,9 +3117,14 @@ static u16 GetFlowerTintColor(u16 species)
     }
 }
 
+static bool8 HasRegiPrimaryTintRamp(u16 species)
+{
+    return species == SPECIES_REGIGIGAS || species == SPECIES_REGICE;
+}
+
 static bool8 HasSharedTintRamps(u16 species)
 {
-    return species == SPECIES_SHELGON || species == SPECIES_SNOM || species == SPECIES_FROSMOTH
+    return species == SPECIES_REGISTEEL || species == SPECIES_SHELGON || species == SPECIES_SNOM || species == SPECIES_FROSMOTH
         || species == SPECIES_PALKIA || species == SPECIES_PALKIA_ORIGIN
         || species == SPECIES_GIRATINA_ALTERED || species == SPECIES_GIRATINA_ORIGIN
         || species == SPECIES_DIALGA || species == SPECIES_DIALGA_ORIGIN
@@ -3418,7 +3423,7 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
         // Treat these differently hued materials as one shaded tint ramp.
         u16 valuePalette[16];
         u16 valueLayer = RGB_BLACK;
-        if (colorsToApply[0] != RGB_ALPHA && (normalizePrimary || battleSpriteSpecies == SPECIES_SABLEYE || battleSpriteSpecies == SPECIES_PURUGLY || IsGengarForm(battleSpriteSpecies) || battleSpriteSpecies == SPECIES_URSALUNA_BLOODMOON
+        if (colorsToApply[0] != RGB_ALPHA && (normalizePrimary || HasRegiPrimaryTintRamp(battleSpriteSpecies) || battleSpriteSpecies == SPECIES_SABLEYE || battleSpriteSpecies == SPECIES_PURUGLY || IsGengarForm(battleSpriteSpecies) || battleSpriteSpecies == SPECIES_URSALUNA_BLOODMOON
          || battleSpriteSpecies == SPECIES_BLITZLE || battleSpriteSpecies == SPECIES_ZEBSTRIKA
          || battleSpriteSpecies == SPECIES_PERSIAN_ALOLAN || HasSharedTintRamps(battleSpriteSpecies) || battleSpriteSpecies == SPECIES_QUAGSIRE || battleSpriteSpecies == SPECIES_BEARTIC
          || battleSpriteSpecies == SPECIES_CLEFAIRY || battleSpriteSpecies == SPECIES_ABSOL || battleSpriteSpecies == SPECIES_PYUKUMUKU
@@ -3543,7 +3548,7 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
             layers[i] = RGB_BLACK;
     }
     // These icon layers also mix neutral and colored shades of one material.
-    u16 tintSpecies = HasSharedSecondaryTintRamp(species) ? species : SPECIES_NONE;
+    u16 tintSpecies = (HasSharedSecondaryTintRamp(species) || HasRegiPrimaryTintRamp(species)) ? species : SPECIES_NONE;
     // Separate the facial frills from identically colored feathers in the party icon.
     u16 iconPalette[16];
     if (species == SPECIES_FROSMOTH)
