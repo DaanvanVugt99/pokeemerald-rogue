@@ -1177,7 +1177,58 @@ static const u16 *GetBattleTintLayers(u16 species)
         [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
         [9] = RGB_GREEN, [10] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN,
     };
-    static const u16 combee[16] = { [14] = RGB_RED, [15] = RGB_RED };
+    static const u16 palkia[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [7] = RGB_RED,
+        [8] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 palkia_origin[16] = {
+        [1] = RGB_RED, [3] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
+        [9] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 giratina_altered[16] = {
+        [2] = RGB_RED, [8] = RGB_RED, [10] = RGB_RED, [11] = RGB_RED, [14] = RGB_RED,
+        [3] = RGB_GREEN, [5] = RGB_GREEN, [7] = RGB_GREEN, [9] = RGB_GREEN, [13] = RGB_GREEN,
+    };
+    static const u16 giratina_origin[16] = {
+        [2] = RGB_RED, [7] = RGB_RED, [11] = RGB_RED, [12] = RGB_RED, [15] = RGB_RED,
+        [6] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN, [13] = RGB_GREEN,
+    };
+    static const u16 dialga[16] = {
+        [5] = RGB_RED, [6] = RGB_RED, [10] = RGB_RED, [15] = RGB_RED,
+        [1] = RGB_GREEN, [3] = RGB_GREEN, [4] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 dialga_origin[16] = {
+        [2] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
+        [1] = RGB_GREEN, [3] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN,
+    };
+    static const u16 snivy[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [13] = RGB_RED,
+        [4] = RGB_GREEN, [8] = RGB_GREEN,
+    };
+    static const u16 servine[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [5] = RGB_RED,
+        [3] = RGB_GREEN, [4] = RGB_GREEN, [13] = RGB_GREEN,
+    };
+    static const u16 serperior[16] = {
+        [5] = RGB_RED, [6] = RGB_RED, [9] = RGB_RED, [11] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN,
+    };
+    static const u16 snom[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED,
+        [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
+    };
+    static const u16 frosmoth[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
+        [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN,
+    };
+    static const u16 combee[16] = {
+        [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [12] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
+        [3] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN,
+    };
+    static const u16 vespiquen[16] = {
+        [6] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
+        [4] = RGB_GREEN, [7] = RGB_GREEN,
+    };
     static const u16 magikarp[16] = {
         [3] = RGB_RED, [4] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [12] = RGB_RED, [14] = RGB_RED,
         [1] = RGB_GREEN, [2] = RGB_GREEN, [15] = RGB_GREEN,
@@ -1432,7 +1483,19 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_SMOLIV: return smoliv;
     case SPECIES_DOLLIV: return dolliv;
     case SPECIES_ARBOLIVA: return arboliva;
+    case SPECIES_PALKIA: return palkia;
+    case SPECIES_PALKIA_ORIGIN: return palkia_origin;
+    case SPECIES_GIRATINA_ALTERED: return giratina_altered;
+    case SPECIES_GIRATINA_ORIGIN: return giratina_origin;
+    case SPECIES_DIALGA: return dialga;
+    case SPECIES_DIALGA_ORIGIN: return dialga_origin;
+    case SPECIES_SNIVY: return snivy;
+    case SPECIES_SERVINE: return servine;
+    case SPECIES_SERPERIOR: return serperior;
+    case SPECIES_SNOM: return snom;
+    case SPECIES_FROSMOTH: return frosmoth;
     case SPECIES_COMBEE: return combee;
+    case SPECIES_VESPIQUEN: return vespiquen;
     case SPECIES_MAGIKARP: return magikarp;
     case SPECIES_GYARADOS: return gyarados;
     case SPECIES_GYARADOS_MEGA: return gyaradosMega;

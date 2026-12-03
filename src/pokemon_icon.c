@@ -1622,18 +1622,27 @@ static const u16 sSpriteImageSizes[3][4] =
 // The tail fan uses the mane's two pale colors in the ordinary icon.
 static const u8 ALIGNED(4) sSilvallyTintIcon[] = INCBIN_U8("graphics/pokemon/silvally/icon_tinted.iconlz");
 
+static const u8 ALIGNED(4) sPalkiaTintIcon[] = INCBIN_U8("graphics/pokemon/palkia/icon_tinted.iconlz");
+static const u8 ALIGNED(4) sFrosmothTintIcon[] = INCBIN_U8("graphics/pokemon/frosmoth/icon_tinted.iconlz");
+static const u8 ALIGNED(4) sVespiquenTintIcon[] = INCBIN_U8("graphics/pokemon/vespiquen/icon_tinted.iconlz");
 static const u8 ALIGNED(4) sCombeeTintIcon[] = INCBIN_U8("graphics/pokemon/combee/icon_tinted.iconlz");
 static const u8 ALIGNED(4) sKabutopsTintIcon[] = INCBIN_U8("graphics/pokemon/kabutops/icon_tinted.iconlz");
 
 static const u8 *GetTintIcon(u16 species, u32 otId)
 {
-    if (otId == 0 || !(species == SPECIES_COMBEE || species == SPECIES_KABUTOPS || species == SPECIES_SILVALLY_NORMAL || (species >= SPECIES_SILVALLY_FIGHTING && species <= SPECIES_SILVALLY_FAIRY)))
+    if (otId == 0 || !(species == SPECIES_PALKIA || species == SPECIES_FROSMOTH || species == SPECIES_COMBEE || species == SPECIES_VESPIQUEN || species == SPECIES_KABUTOPS || species == SPECIES_SILVALLY_NORMAL || (species >= SPECIES_SILVALLY_FIGHTING && species <= SPECIES_SILVALLY_FAIRY)))
         return NULL;
     u32 id = RogueGift_GetCustomMonIdBySpecies(species, otId);
     if (id && (RogueGift_GetCustomMonType(id, 0) != TYPE_NONE || RogueGift_GetCustomMonType(id, 1) != TYPE_NONE))
     {
         if (species == SPECIES_COMBEE)
             return sCombeeTintIcon;
+        if (species == SPECIES_PALKIA)
+            return sPalkiaTintIcon;
+        if (species == SPECIES_FROSMOTH)
+            return sFrosmothTintIcon;
+        if (species == SPECIES_VESPIQUEN)
+            return sVespiquenTintIcon;
         return species == SPECIES_KABUTOPS ? sKabutopsTintIcon : sSilvallyTintIcon;
     }
     return NULL;
@@ -1911,15 +1920,19 @@ const u16 *GetColoredMonIconPalette(u16 species, u32 personality, u8 gender, boo
         {
             if (species == SPECIES_COMBEE)
             {
-                tintedPalette[8] = palette[4];
-                tintedPalette[9] = palette[5];
+                tintedPalette[8] = palette[14];
+            }
+            else if (species == SPECIES_VESPIQUEN)
+            {
+                tintedPalette[8] = palette[1];
+                tintedPalette[9] = palette[14];
             }
             else if (species == SPECIES_KABUTOPS)
             {
                 tintedPalette[4] = palette[3];
                 tintedPalette[5] = palette[14];
             }
-            else if (GetTintIcon(species, otId))
+            else if (species != SPECIES_PALKIA && species != SPECIES_FROSMOTH && GetTintIcon(species, otId))
             {
                 tintedPalette[1] = palette[2];
                 tintedPalette[4] = palette[3];

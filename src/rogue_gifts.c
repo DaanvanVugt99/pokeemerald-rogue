@@ -3119,7 +3119,13 @@ static u16 GetFlowerTintColor(u16 species)
 
 static bool8 HasSharedTintRamps(u16 species)
 {
-    return species == SPECIES_FIDOUGH || species == SPECIES_DACHSBUN
+    return species == SPECIES_SNOM || species == SPECIES_FROSMOTH
+        || species == SPECIES_PALKIA || species == SPECIES_PALKIA_ORIGIN
+        || species == SPECIES_GIRATINA_ALTERED || species == SPECIES_GIRATINA_ORIGIN
+        || species == SPECIES_DIALGA || species == SPECIES_DIALGA_ORIGIN
+        || species == SPECIES_SNIVY || species == SPECIES_SERVINE || species == SPECIES_SERPERIOR
+        || species == SPECIES_COMBEE || species == SPECIES_VESPIQUEN
+        || species == SPECIES_FIDOUGH || species == SPECIES_DACHSBUN
         || species == SPECIES_CACNEA || species == SPECIES_CACTURNE
         || species == SPECIES_FRILLISH || species == SPECIES_JELLICENT
         || species == SPECIES_NYMBLE || species == SPECIES_LOKIX
@@ -3459,6 +3465,13 @@ bool8 RogueGift_TryApplyPaletteModify(u32 id, bool8 isShiny, u16 const* inputPal
     u16 mask = GetWholeBodyTintMask(battleSpriteSpecies);
     u16 coatLayers[16];
     const u16 *layers = GetBattleTintLayers(battleSpriteSpecies);
+    // The lower face marking matches the comb on males in both regular and shiny palettes.
+    if (battleSpriteSpecies == SPECIES_COMBEE && inputPal[10] == inputPal[13])
+    {
+        memcpy(coatLayers, layers, sizeof(coatLayers));
+        coatLayers[10] = coatLayers[13] = RGB_RED;
+        layers = coatLayers;
+    }
     if (mask)
     {
         for (u8 i = 0; i < ARRAY_COUNT(coatLayers); ++i)
@@ -3522,6 +3535,26 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
     }
     // These icon layers also mix neutral and colored shades of one material.
     u16 tintSpecies = HasSharedSecondaryTintRamp(species) ? species : SPECIES_NONE;
+    // Separate the facial frills from identically colored feathers in the party icon.
+    u16 iconPalette[16];
+    if (species == SPECIES_FROSMOTH)
+    {
+        memcpy(iconPalette, palette, sizeof(iconPalette));
+        iconPalette[4] = palette[8];
+        iconPalette[5] = palette[12];
+        palette = iconPalette;
+    }
+    else if (species == SPECIES_PALKIA)
+    {
+        // The head shares colors with the claws and stripes in the ordinary icon.
+        memcpy(iconPalette, palette, sizeof(iconPalette));
+        iconPalette[4] = palette[2];
+        iconPalette[5] = palette[3];
+        iconPalette[6] = palette[13];
+        iconPalette[7] = palette[14];
+        iconPalette[8] = palette[15];
+        palette = iconPalette;
+    }
     bool8 applied = ApplyPaletteTint(id, shiny, palette, tintSpecies, layers, GetIndependentSecondaryMask(species, TRUE), wholeBody, normalizePrimary, output);
     if (applied && species == SPECIES_SABLEYE && RogueGift_GetCustomMonType(id, 1) != TYPE_NONE)
         ShadeSableyeEyeGems(palette, output, TRUE);

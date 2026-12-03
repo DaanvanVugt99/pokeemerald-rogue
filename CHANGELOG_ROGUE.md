@@ -23,7 +23,17 @@ Format follows Keep a Changelog loosely:
 
 - Smoliv, Dolliv, and Arboliva retain their natural face colors and matching pale shading on both Unique tint rolls, including on party icons.
 
-- Combee’s Unique colors now tint only its three faces, including on the party icon.
+- Both Palkia forms tint the pale body and magenta markings separately. Regular Palkia includes the pale head crest on its primary roll in battle and on the party icon.
+
+- Both Giratina forms tint the gray body and dark wing or tendril shading on primary rolls and the gold armor on secondary rolls, including on party icons. The red markings retain their original colors.
+
+- Both Dialga forms tint the deep-blue body on primary rolls and the armor and pale markings on secondary rolls, including on party icons.
+
+- Snivy, Servine, and Serperior tint their green scales and leaves on primary rolls and their gold markings on secondary rolls, including on party icons.
+
+- Snom uses a grayscale whole-body tint. Frosmoth tints its body and wings together, with mint facial frills on secondary and the original blue eyes, including on party icons.
+
+- Combee’s Unique rolls tint its yellow comb and wings separately. Vespiquen’s rolls separate the gold honeycomb skirt from its black bands and limbs, including on party icons.
 
 - Updated Magikarp, Gyarados, and Mega Gyarados battle and party-icon masks to separate scales from gold fins and cream belly plates.
 
