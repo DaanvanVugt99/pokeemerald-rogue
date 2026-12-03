@@ -2862,6 +2862,12 @@ static u16 GetFlowerTintColor(u16 species)
 static bool8 HasSharedTintRamps(u16 species)
 {
     return species == SPECIES_FIDOUGH || species == SPECIES_DACHSBUN
+        || species == SPECIES_CACNEA || species == SPECIES_CACTURNE
+        || species == SPECIES_FRILLISH || species == SPECIES_JELLICENT
+        || species == SPECIES_NYMBLE || species == SPECIES_LOKIX
+        || species == SPECIES_SOLOSIS || species == SPECIES_DUOSION || species == SPECIES_REUNICLUS
+        || species == SPECIES_HIPPOPOTAS || species == SPECIES_HIPPOWDON
+        || species == SPECIES_ELECTABUZZ || species == SPECIES_ELECTIVIRE
         || species == SPECIES_KRICKETOT || species == SPECIES_KRICKETUNE
         || GetFlowerTintColor(species) != RGB_ALPHA || species == SPECIES_FLOETTE_ETERNAL_FLOWER || species == SPECIES_FLOETTE_MEGA
         || species == SPECIES_TURTWIG || species == SPECIES_GROTLE || species == SPECIES_TORTERRA
@@ -3067,6 +3073,9 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
             {
                 u16 color = inputPal[i];
                 u8 value = max(GET_R(color), max(GET_G(color), GET_B(color)));
+                // The back stripe shares the original black ink but needs its own tintable shadow.
+                if (battleSpriteSpecies == SPECIES_ELECTABUZZ && valueLayer == RGB_GREEN && i == 15)
+                    value = 6;
                 // The ruby facets share a red peak but have distinct brightness.
                 if (valueLayer == RGB_GREEN && battleSpriteSpecies == SPECIES_SABLEYE_MEGA)
                     value = (2 * GET_R(color) + 3 * GET_G(color) + GET_B(color)) / 6;

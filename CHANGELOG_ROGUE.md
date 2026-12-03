@@ -5,6 +5,18 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Updated Cacnea and Cacturne’s Unique battle and party-icon masks. Their secondary rolls pick out Cacnea’s flower and darker markings and Cacturne’s hat, chest diamonds, and spines.
+
+- Split Frillish and Jellicent’s Unique tints between their colored skin and pale frills on both sexes’ battle sprites and party icons.
+
+- Updated Nymble and Lokix’s Unique battle and party-icon masks. Both primary rolls color the armor. Nymble’s secondary picks out its pale markings, and Lokix’s colors its joints and orange accents.
+
+- Split the Solosis line’s Unique battle and party-icon tints between outer gel and inner body, preserving Duosion’s white reflection.
+
+- Split Hippopotas’s Unique rolls between its hide and patches. Hippowdon’s secondary now colors its head, back, and sand, with matching markings on both sexes’ party icons.
+
+- Split the Elekid line’s Unique battle and party-icon colors between the yellow coat and dark markings, including Electabuzz’s back stripes and Electivire’s chest.
+
 - Updated Fidough and Dachsbun’s Unique masks and party icons. Fidough’s golden ears and collar and Dachsbun’s lighter chest and tail are now secondary accents.
 
 - Updated Kricketot and Kricketune’s Unique battle and icon masks. Both use a red-body primary, with Kricketune’s secondary covering its moustache and wing panels as well as the cream markings.
