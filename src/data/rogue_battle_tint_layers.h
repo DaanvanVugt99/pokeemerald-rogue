@@ -1058,6 +1058,42 @@ static const u16 *GetBattleTintLayers(u16 species)
         [12] = RGB_RED, [15] = RGB_RED,
         [1] = RGB_GREEN, [2] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN, [14] = RGB_GREEN,
     };
+    static const u16 beedrill[16] = {
+        [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
+        [1] = RGB_GREEN, [7] = RGB_GREEN, [8] = RGB_GREEN, [9] = RGB_GREEN, [10] = RGB_GREEN,
+    };
+    static const u16 beedrill_mega[16] = {
+        [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED, [15] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [5] = RGB_GREEN,
+    };
+    static const u16 zorua[16] = {
+        [3] = RGB_RED, [4] = RGB_RED, [6] = RGB_RED, [10] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN,
+    };
+    static const u16 zoroark[16] = {
+        [2] = RGB_RED, [3] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED,
+        [4] = RGB_GREEN, [5] = RGB_GREEN, [6] = RGB_GREEN,
+    };
+    static const u16 zorua_hisuian[16] = {
+        [9] = RGB_RED, [11] = RGB_RED, [15] = RGB_RED,
+        [1] = RGB_GREEN, [2] = RGB_GREEN, [3] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 zoroark_hisuian[16] = {
+        [8] = RGB_RED, [11] = RGB_RED, [14] = RGB_RED,
+        [1] = RGB_GREEN, [3] = RGB_GREEN, [5] = RGB_GREEN, [7] = RGB_GREEN, [13] = RGB_GREEN,
+    };
+    static const u16 grubbin[16] = {
+        [1] = RGB_RED, [3] = RGB_RED, [7] = RGB_RED, [10] = RGB_RED, [13] = RGB_RED,
+        [2] = RGB_GREEN, [4] = RGB_GREEN, [5] = RGB_GREEN, [11] = RGB_GREEN, [12] = RGB_GREEN,
+    };
+    static const u16 charjabug[16] = {
+        [1] = RGB_RED, [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
+        [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN,
+    };
+    static const u16 vikavolt[16] = {
+        [1] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED,
+        [10] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN, [15] = RGB_GREEN,
+    };
     static const u16 weedle[16] = {
         [6] = RGB_RED, [7] = RGB_RED, [8] = RGB_RED, [9] = RGB_RED, [10] = RGB_RED,
         [11] = RGB_GREEN, [12] = RGB_GREEN, [13] = RGB_GREEN, [14] = RGB_GREEN,
@@ -1495,8 +1531,8 @@ static const u16 *GetBattleTintLayers(u16 species)
         [9] = RGB_GREEN,
     };
     static const u16 kakuna[16] = {
-        [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED,
-        [7] = RGB_RED,
+        [2] = RGB_RED, [3] = RGB_RED, [4] = RGB_RED, [5] = RGB_RED, [6] = RGB_RED, [7] = RGB_RED,
+        [10] = RGB_GREEN, [11] = RGB_GREEN,
     };
     static const u16 vulpix[16] = {
         [12] = RGB_RED, [13] = RGB_RED, [14] = RGB_RED, [15] = RGB_RED,
@@ -1627,6 +1663,15 @@ static const u16 *GetBattleTintLayers(u16 species)
     case SPECIES_CINDERACE_GIGANTAMAX: return cinderaceGigantamax;
     case SPECIES_CHIEN_PAO: return chienPao;
     case SPECIES_SAWSBUCK_WINTER: return sawsbuckWinter;
+    case SPECIES_BEEDRILL: return beedrill;
+    case SPECIES_BEEDRILL_MEGA: return beedrill_mega;
+    case SPECIES_ZORUA: return zorua;
+    case SPECIES_ZOROARK: return zoroark;
+    case SPECIES_ZORUA_HISUIAN: return zorua_hisuian;
+    case SPECIES_ZOROARK_HISUIAN: return zoroark_hisuian;
+    case SPECIES_GRUBBIN: return grubbin;
+    case SPECIES_CHARJABUG: return charjabug;
+    case SPECIES_VIKAVOLT: return vikavolt;
     case SPECIES_WEEDLE: return weedle;
     case SPECIES_DRATINI: return dratini;
     case SPECIES_RIBOMBEE: return ribombee;

@@ -1637,15 +1637,21 @@ static const u8 ALIGNED(4) sTogepiTintIcon[] = INCBIN_U8("graphics/pokemon/togep
 static const u8 ALIGNED(4) sFrosmothTintIcon[] = INCBIN_U8("graphics/pokemon/frosmoth/icon_tinted.iconlz");
 static const u8 ALIGNED(4) sVespiquenTintIcon[] = INCBIN_U8("graphics/pokemon/vespiquen/icon_tinted.iconlz");
 static const u8 ALIGNED(4) sCombeeTintIcon[] = INCBIN_U8("graphics/pokemon/combee/icon_tinted.iconlz");
+static const u8 ALIGNED(4) sHisuianZoruaTintIcon[] = INCBIN_U8("graphics/pokemon/zorua/hisuian/icon_tinted.iconlz");
+static const u8 ALIGNED(4) sHisuianZoroarkTintIcon[] = INCBIN_U8("graphics/pokemon/zoroark/hisuian/icon_tinted.iconlz");
 static const u8 ALIGNED(4) sKabutopsTintIcon[] = INCBIN_U8("graphics/pokemon/kabutops/icon_tinted.iconlz");
 
 static const u8 *GetTintIcon(u16 species, u32 otId)
 {
-    if (otId == 0 || !(species == SPECIES_MORPEKO_FULL_BELLY || species == SPECIES_MR_MIME_GALARIAN || species == SPECIES_SHELGON || species == SPECIES_CRABOMINABLE_MEGA || species == SPECIES_WORMADAM_PLANT_CLOAK || species == SPECIES_WORMADAM_SANDY_CLOAK || species == SPECIES_WORMADAM_TRASH_CLOAK || species == SPECIES_PETILIL || species == SPECIES_LILLIGANT || species == SPECIES_LILLIGANT_HISUIAN || species == SPECIES_TOGEPI || species == SPECIES_PALKIA || species == SPECIES_FROSMOTH || species == SPECIES_COMBEE || species == SPECIES_VESPIQUEN || species == SPECIES_KABUTOPS || species == SPECIES_SILVALLY_NORMAL || (species >= SPECIES_SILVALLY_FIGHTING && species <= SPECIES_SILVALLY_FAIRY)))
+    if (otId == 0 || !(species == SPECIES_ZOROARK_HISUIAN || species == SPECIES_ZORUA_HISUIAN || species == SPECIES_MORPEKO_FULL_BELLY || species == SPECIES_MR_MIME_GALARIAN || species == SPECIES_SHELGON || species == SPECIES_CRABOMINABLE_MEGA || species == SPECIES_WORMADAM_PLANT_CLOAK || species == SPECIES_WORMADAM_SANDY_CLOAK || species == SPECIES_WORMADAM_TRASH_CLOAK || species == SPECIES_PETILIL || species == SPECIES_LILLIGANT || species == SPECIES_LILLIGANT_HISUIAN || species == SPECIES_TOGEPI || species == SPECIES_PALKIA || species == SPECIES_FROSMOTH || species == SPECIES_COMBEE || species == SPECIES_VESPIQUEN || species == SPECIES_KABUTOPS || species == SPECIES_SILVALLY_NORMAL || (species >= SPECIES_SILVALLY_FIGHTING && species <= SPECIES_SILVALLY_FAIRY)))
         return NULL;
     u32 id = RogueGift_GetCustomMonIdBySpecies(species, otId);
     if (id && (RogueGift_GetCustomMonType(id, 0) != TYPE_NONE || RogueGift_GetCustomMonType(id, 1) != TYPE_NONE))
     {
+        if (species == SPECIES_ZORUA_HISUIAN)
+            return sHisuianZoruaTintIcon;
+        if (species == SPECIES_ZOROARK_HISUIAN)
+            return sHisuianZoroarkTintIcon;
         if (species == SPECIES_COMBEE)
             return sCombeeTintIcon;
         if (species == SPECIES_PALKIA)

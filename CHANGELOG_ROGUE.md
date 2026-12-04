@@ -5,6 +5,12 @@ This file tracks project-specific work on this fork. Keep upstream
 
 Format follows Keep a Changelog loosely:
 
+- Grubbin, Charjabug, and Vikavolt have coordinated battle and party icon masks. Grubbin’s pale body uses grayscale before the primary tint.
+
+- Zorua and Zoroark separate their coat and red markings on battle sprites and party icons. Both Hisuian forms keep the white mane outside the face and body tint.
+
+- Weedle, Kakuna, Beedrill, and Mega Beedrill use matching battle and party icon splits. Both Beedrill forms grayscale the wings and stingers before applying their secondary tint.
+
 - All six Regis have coordinated battle and party icon masks. Regigigas and Regice use grayscale primary rolls, and Registeel uses grayscale on both rolls with silver armor highlights in primary and the dark-metal shine spot in secondary.
 
 - Torchic, Combusken, Blaziken, and Mega Blaziken use coordinated plumage masks on battle sprites and party icons. Mega Blaziken separates the red plumage and outer flames from its pale feathers.

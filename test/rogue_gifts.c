@@ -89,7 +89,7 @@ static RogueGiftId DynamicTypeCustomMonId(u32 type, u32 typeSlot, u32 typeMoveCh
         | (rarity << 26) | (TEST_FORMAT_MON_TYPE << 28), move1, move2);
 }
 
-TEST("Kakuna uses the full shell for either Unique tint slot")
+TEST("Kakuna separates its shell and eyes in battle and on party icons")
 {
     u16 battle[2][16], icon[2][16];
     for (u8 layer = 0; layer < 2; ++layer)
@@ -99,8 +99,10 @@ TEST("Kakuna uses the full shell for either Unique tint slot")
         EXPECT(Rogue_ModifyPaletteDecompress(source, battle[layer]));
         EXPECT(GetColoredMonIconPalette(SPECIES_KAKUNA, 0, MON_MALE, FALSE, id, icon[layer]) == icon[layer]);
     }
-    EXPECT(battle[1][3] != RGB(30, 25, 6));
-    EXPECT(icon[1][9] != gMonIconPaletteTable[2].data[9]);
+    EXPECT_EQ(battle[1][3], RGB(30, 25, 6));
+    EXPECT(battle[0][10] != battle[1][10]);
+    EXPECT_EQ(icon[1][9], gMonIconPaletteTable[2].data[9]);
+    EXPECT(icon[0][14] != icon[1][14]);
     EXPECT(battle[0][3] != battle[1][3]);
     EXPECT(icon[0][9] != icon[1][9]);
     EXPECT_EQ(icon[0][3], icon[1][3]); // Eye highlight.

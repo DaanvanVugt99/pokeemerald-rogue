@@ -3117,9 +3117,9 @@ static u16 GetFlowerTintColor(u16 species)
     }
 }
 
-static bool8 HasRegiPrimaryTintRamp(u16 species)
+static bool8 HasPrimaryOnlyTintRamp(u16 species)
 {
-    return species == SPECIES_REGIGIGAS || species == SPECIES_REGICE;
+    return species == SPECIES_GRUBBIN || species == SPECIES_REGIGIGAS || species == SPECIES_REGICE;
 }
 
 static bool8 HasSharedTintRamps(u16 species)
@@ -3217,7 +3217,8 @@ static bool8 IsSquawkabillyPlumage(u16 species)
 
 static bool8 HasSharedSecondaryTintRamp(u16 species)
 {
-    return species == SPECIES_MEDITITE || species == SPECIES_MEDICHAM || species == SPECIES_MEDICHAM_MEGA
+    return species == SPECIES_BEEDRILL || species == SPECIES_BEEDRILL_MEGA
+        || species == SPECIES_MEDITITE || species == SPECIES_MEDICHAM || species == SPECIES_MEDICHAM_MEGA
         || species == SPECIES_BAGON || species == SPECIES_BURMY_PLANT_CLOAK
         || species == SPECIES_BURMY_SANDY_CLOAK
         || species == SPECIES_BURMY_TRASH_CLOAK
@@ -3423,7 +3424,7 @@ static bool8 ApplyPaletteTint(u32 id, bool8 isShiny, u16 const* inputPal, u16 ba
         // Treat these differently hued materials as one shaded tint ramp.
         u16 valuePalette[16];
         u16 valueLayer = RGB_BLACK;
-        if (colorsToApply[0] != RGB_ALPHA && (normalizePrimary || HasRegiPrimaryTintRamp(battleSpriteSpecies) || battleSpriteSpecies == SPECIES_SABLEYE || battleSpriteSpecies == SPECIES_PURUGLY || IsGengarForm(battleSpriteSpecies) || battleSpriteSpecies == SPECIES_URSALUNA_BLOODMOON
+        if (colorsToApply[0] != RGB_ALPHA && (normalizePrimary || HasPrimaryOnlyTintRamp(battleSpriteSpecies) || battleSpriteSpecies == SPECIES_SABLEYE || battleSpriteSpecies == SPECIES_PURUGLY || IsGengarForm(battleSpriteSpecies) || battleSpriteSpecies == SPECIES_URSALUNA_BLOODMOON
          || battleSpriteSpecies == SPECIES_BLITZLE || battleSpriteSpecies == SPECIES_ZEBSTRIKA
          || battleSpriteSpecies == SPECIES_PERSIAN_ALOLAN || HasSharedTintRamps(battleSpriteSpecies) || battleSpriteSpecies == SPECIES_QUAGSIRE || battleSpriteSpecies == SPECIES_BEARTIC
          || battleSpriteSpecies == SPECIES_CLEFAIRY || battleSpriteSpecies == SPECIES_ABSOL || battleSpriteSpecies == SPECIES_PYUKUMUKU
@@ -3548,10 +3549,27 @@ bool8 RogueGift_TryTintPartyIcon(u32 id, bool8 shiny, const u16 *palette, u16 sp
             layers[i] = RGB_BLACK;
     }
     // These icon layers also mix neutral and colored shades of one material.
-    u16 tintSpecies = (HasSharedSecondaryTintRamp(species) || HasRegiPrimaryTintRamp(species)) ? species : SPECIES_NONE;
+    u16 tintSpecies = (HasSharedSecondaryTintRamp(species) || HasPrimaryOnlyTintRamp(species)) ? species : SPECIES_NONE;
     // Separate the facial frills from identically colored feathers in the party icon.
     u16 iconPalette[16];
-    if (species == SPECIES_FROSMOTH)
+    if (species == SPECIES_ZOROARK_HISUIAN)
+    {
+        memcpy(iconPalette, palette, sizeof(iconPalette));
+        iconPalette[4] = palette[1];
+        iconPalette[7] = palette[2];
+        iconPalette[8] = palette[3];
+        iconPalette[9] = palette[14];
+        palette = iconPalette;
+    }
+    else if (species == SPECIES_ZORUA_HISUIAN)
+    {
+        memcpy(iconPalette, palette, sizeof(iconPalette));
+        iconPalette[1] = palette[2];
+        iconPalette[4] = palette[3];
+        iconPalette[5] = palette[14];
+        palette = iconPalette;
+    }
+    else if (species == SPECIES_FROSMOTH)
     {
         memcpy(iconPalette, palette, sizeof(iconPalette));
         iconPalette[4] = palette[8];
